@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://thiengiafood.vercel.app/sitemap.xml
+Sitemap: https://www.thiengiafood.com/sitemap.xml
