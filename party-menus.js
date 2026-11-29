@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="menu-detail__body"><p class="party-menu-card__caption">${caption}</p><div class="menu-detail__head"><h2 id="modalTitle">${menu.name}</h2><p class="menu-detail__price">${menu.totalPrice}/bàn</p></div>
       <ol class="menu-detail__dishes">${menu.dishes.map(dish => `<li><span>${publicDishName(dish.dishName)}</span><strong>${dish.dishPrice}</strong></li>`).join('')}</ol>
       <p class="menu-detail__total"><span>Tổng giá món tính lại</span><span>${money(dishTotal)}</span></p>
-      <p class="menu-detail__note">Có thể trao đổi điều chỉnh món theo nhu cầu thực tế. Giá và phạm vi phục vụ cần được Thiên Gia Food xác nhận trước khi đặt.</p>
+      <p class="menu-detail__note">Có thể trao đổi điều chỉnh món theo nhu cầu thực tế. Giá chưa gồm VAT, giá chốt được ghi rõ trong báo giá trước khi đặt cọc.</p>
       <div class="menu-detail__actions"><button class="btn btn--primary" type="button" data-select="${menu.number}">Nhận Menu &amp; Báo Giá</button><button class="btn btn--outline" type="button" data-adjust="${menu.number}">Tư Vấn Điều Chỉnh Món</button></div></div>`;
   };
 
@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!form.checkValidity()) { status.textContent = 'Vui lòng điền đầy đủ các trường bắt buộc.'; form.reportValidity(); return; }
     const phone = document.getElementById('mfPhone').value.trim().replace(/[\s.-]/g, '');
     if (!/^(0|\+84)[0-9]{9,10}$/.test(phone)) { status.textContent = 'Số điện thoại chưa đúng định dạng.'; document.getElementById('mfPhone').focus(); return; }
-    if (!config.leadEndpoint) { status.textContent = 'Hệ thống tiếp nhận đang được cấu hình. Vui lòng liên hệ hotline hoặc Zalo.'; return; }
+    if (!config.leadEndpoint) { window.showLeadFallback(status, Object.fromEntries(new FormData(form).entries())); return; }
     const data = Object.fromEntries(new FormData(form).entries());
     data.pageUrl = window.location.href; data.formStartedAt = startedAt;
     submit.disabled = true; submit.textContent = 'Đang gửi...'; status.textContent = 'Đang gửi yêu cầu tư vấn.';
@@ -169,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || 'Không thể gửi yêu cầu lúc này.');
       status.textContent = 'Thiên Gia Food đã nhận thông tin và sẽ liên hệ tư vấn.'; form.reset();
-    } catch (error) { status.textContent = error.message || 'Không thể gửi yêu cầu. Vui lòng liên hệ hotline hoặc Zalo.'; }
+    } catch (error) { window.showLeadFallback(status, data); }
     finally { submit.disabled = false; submit.textContent = 'Nhận Menu & Báo Giá'; }
   });
 

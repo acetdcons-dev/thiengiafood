@@ -10,15 +10,23 @@
   <meta property="og:site_name" content="Thiên Gia Food">
   <meta property="og:title" content="Thiên Gia Food | Tiệc tại nhà chỉn chu">
   <meta property="og:description" content="Từ chọn món, chuẩn bị bàn ghế, phục vụ đến thu dọn - Thiên Gia Food lo trọn gói.">
-  <meta property="og:image" content="assets/images/ai/social/og-thien-gia-food-ai-v1.webp">
+  <meta property="og:image" content="https://thiengiafood.vercel.app/assets/images/og-thien-gia-food-logo.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Bàn tiệc gia đình Việt Nam với nhân viên phục vụ">
+  <meta property="og:image:alt" content="Logo Thiên Gia Food - nấu tiệc tại nhà">
+  <link rel="canonical" href="https://thiengiafood.vercel.app/">
+  <meta property="og:url" content="https://thiengiafood.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FoodEstablishment","name":"Thiên Gia Food","url":"https://thiengiafood.vercel.app/","logo":"https://thiengiafood.vercel.app/assets/logo/thiengiafood-icon-512.png","image":"https://thiengiafood.vercel.app/assets/images/og-thien-gia-food-logo.jpg","telephone":"+84374665808","email":"thiengiafood@gmail.com","servesCuisine":"Vietnamese","priceRange":"1.500.000đ - 11.450.000đ / bàn","address":{"@type":"PostalAddress","streetAddress":"21 Hà Huy Giáp","addressLocality":"Phường An Phú Đông","addressRegion":"TP. Hồ Chí Minh","addressCountry":"VN"},"areaServed":["TP. Hồ Chí Minh","Đồng Nai","Bình Dương","Bình Phước","Tây Ninh"],"sameAs":["https://www.facebook.com/thiengiafood"],"parentOrganization":{"@type":"Organization","name":"Công ty TNHH Sản Xuất Thương Mại Dịch Vụ Tư Vấn Naifood","taxID":"0317768263","url":"https://naifood.com/"}}
+  </script>
 </head>
 <body>
   <a class="skip-link" id="top" href="#main-content">Bỏ qua menu, đến nội dung chính</a>
@@ -31,7 +39,7 @@
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="#main-content" class="logo" aria-label="Thiên Gia Food - Trang chủ">
-        <span class="logo__mark" aria-hidden="true">TG</span>
+        <span class="logo__mark" aria-hidden="true"><img src="assets/logo/thiengiafood-icon.svg" alt="" width="44" height="44"></span>
         <span class="logo__text">Thiên Gia <em>Food</em></span>
       </a>
       <nav class="nav" id="nav" aria-label="Điều hướng chính">
@@ -42,7 +50,7 @@
           <button type="button" class="nav__dropdown-toggle" aria-expanded="false">Tiện Ích <span class="nav__caret" aria-hidden="true">▾</span></button>
           <div class="nav__dropdown-menu">
             <a href="thiep-moi.html">Thiệp Mời Online</a>
-            <a href="ghep-anh-cuoi.html">Ghép Ảnh Cưới AI</a>
+            
           </div>
         </div>
         <a href="tin-tuc.html">Tin Tức</a>
@@ -89,6 +97,22 @@
       </div>
     </section>
 
+
+    <section class="trust" id="uy-tin" aria-labelledby="trust-title">
+      <div class="container">
+        <span class="section-label section-label--center">Thương hiệu thuộc Naifood</span>
+        <h2 class="section-title section-title--center" id="trust-title">Kinh nghiệm nấu tiệc tại nhà từ năm 2017</h2>
+        <p class="section-subtitle">Thiên Gia Food là thương hiệu của Công ty TNHH Sản Xuất Thương Mại Dịch Vụ Tư Vấn Naifood, đơn vị nấu tiệc tại nhà trọn gói tại TP. Hồ Chí Minh và các tỉnh lân cận.</p>
+        <div class="trust__grid">
+          <div class="trust__item"><strong>Từ 2017</strong><span>Kinh nghiệm nấu tiệc gia đình</span></div>
+          <div class="trust__item"><strong>200-300</strong><span>Tiệc mỗi tháng</span></div>
+          <div class="trust__item"><strong>4,8★</strong><span>Đánh giá trên Google Maps</span></div>
+          <div class="trust__item"><strong>57</strong><span>Doanh nghiệp ký hợp đồng (01/2025-10/2026)</span></div>
+        </div>
+        <p class="trust__note">Số liệu của công ty chủ quản Naifood. Có giấy chứng nhận an toàn thực phẩm, hợp đồng rõ ràng và xuất hóa đơn VAT khi cần.</p>
+      </div>
+    </section>
+
     <section class="services" id="loai-tiec">
       <div class="container">
         <span class="section-label section-label--center">Các loại tiệc</span>
@@ -109,7 +133,7 @@
       <div class="container">
         <span class="section-label section-label--center">Menu theo ngân sách</span>
         <h2 class="section-title section-title--center">Một số thực đơn nổi bật</h2>
-        <p class="section-subtitle">Giá và món đang được cập nhật theo điều kiện phục vụ thực tế. Vui lòng liên hệ để xác nhận trước khi đặt tiệc.</p>
+        <p class="section-subtitle">Giá tham khảo cho bàn 10 khách, chưa gồm VAT. Món có thể đổi theo khẩu vị, giá chốt được ghi rõ trong báo giá trước khi đặt cọc.</p>
         <div class="home-menu-grid" id="homeFeaturedMenus"></div>
         <div class="section-action"><a href="thuc-don-dai-tiec.html" class="btn btn--primary btn--lg">Xem Tất Cả Thực Đơn</a></div>
       </div>
@@ -198,7 +222,7 @@
           <article class="faq__item"><button class="faq__question" aria-expanded="false">Báo giá có gồm bàn ghế và phục vụ không? <span>+</span></button><div class="faq__answer"><p>Có. Thiên Gia Food có đầy đủ bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn sau tiệc. Báo giá sẽ liệt kê rõ hạng mục theo nhu cầu cụ thể.</p></div></article>
           <article class="faq__item"><button class="faq__question" aria-expanded="false">Thiên Gia Food phục vụ ở khu vực nào? <span>+</span></button><div class="faq__answer"><p>Thiên Gia Food nhận phục vụ tại TP. Hồ Chí Minh, Đồng Nai, Bình Dương, Bình Phước và Tây Ninh.</p></div></article>
           <article class="faq__item"><button class="faq__question" aria-expanded="false">Có nhận tiệc chỉ một bàn không? <span>+</span></button><div class="faq__answer"><p>Có. Thiên Gia Food nhận tiệc từ 1 bàn.</p></div></article>
-          <article class="faq__item"><button class="faq__question" aria-expanded="false">Cần đặt tiệc trước bao lâu? <span>+</span></button><div class="faq__answer"><p>Thời gian nhận tiệc tùy vào lịch đã xác nhận. Khách hàng gửi ngày tổ chức để Thiên Gia Food kiểm tra lịch và tư vấn thêm.</p></div></article>
+          <article class="faq__item"><button class="faq__question" aria-expanded="false">Cần đặt tiệc trước bao lâu? <span>+</span></button><div class="faq__answer"><p>Tiệc tại TP. Hồ Chí Minh nên đặt trước ít nhất 24 giờ, tiệc ở tỉnh lân cận ít nhất 48 giờ. Tiệc cưới và tiệc đông khách nên đặt sớm để giữ lịch. Chi tiết xem <a href="chinh-sach.html">chính sách đặt tiệc</a>.</p></div></article>
         </div>
       </div>
     </section>
@@ -222,16 +246,16 @@
     <section class="utilities" id="tien-ich">
       <div class="container"><span class="section-label section-label--center">Tiện ích</span><h2 class="section-title section-title--center">Chuẩn bị thêm cho ngày vui</h2><div class="utilities__grid">
         <article class="utility"><h3>Thiệp Mời Online</h3><p>Tạo thiệp, xem trước, tải ảnh hoặc chia sẻ đường dẫn ngay trên trình duyệt.</p><a href="thiep-moi.html" class="btn btn--outline">Mở Công Cụ Thiệp</a></article>
-        <article class="utility"><h3>Ghép Ảnh Cưới AI</h3><p>Tạo ảnh cưới từ hai ảnh chân dung khi dịch vụ AI đã được cấu hình.</p><a href="ghep-anh-cuoi.html" class="btn btn--outline">Mở Công Cụ Ảnh</a></article>
       </div></div>
     </section>
 
     <section class="final-cta"><div class="container"><h2>Tiệc tại nhà chỉn chu — chủ nhà thảnh thơi tiếp khách.</h2><p>Từ chọn món, chuẩn bị bàn ghế, phục vụ đến thu dọn — Thiên Gia Food lo trọn gói.</p><a href="#dat-tiec" class="btn btn--primary btn--lg">Nhận Menu &amp; Báo Giá</a></div></section>
   </main>
 
-  <footer class="footer"><div class="container footer__inner"><div class="footer__brand"><a href="#top" class="logo logo--footer"><span class="logo__mark" aria-hidden="true">TG</span><span class="logo__text">Thiên Gia <em>Food</em></span></a><p>Tiệc tại nhà chỉn chu — chủ nhà thảnh thơi tiếp khách.</p></div><div class="footer__col"><h4>Khám phá</h4><p><a href="#loai-tiec">Các loại tiệc</a></p><p><a href="#menu">Menu theo ngân sách</a></p><p><a href="#ban-ghe">Dịch vụ bàn ghế</a></p><p><a href="#tin-tuc">Tin tức</a></p><p><a href="#quy-trinh">Quy trình</a></p></div><div class="footer__col"><h4>Tiện ích</h4><p><a href="thiep-moi.html">Thiệp mời online</a></p><p><a href="ghep-anh-cuoi.html">Ghép ảnh cưới AI</a></p><p><a id="footerFacebook" href="#" target="_blank" rel="noopener">Facebook</a></p></div><div class="footer__col"><h4>Liên hệ</h4><p><a id="footerPhone" href="#"></a></p><p><a id="footerEmail" href="#"></a></p><p id="footerAddress"></p></div></div><div class="footer__bottom"><div class="container">© <span id="year"></span> Thiên Gia Food.</div></div></footer>
+  <footer class="footer"><div class="container footer__inner"><div class="footer__brand"><a href="#top" class="logo logo--footer"><span class="logo__mark" aria-hidden="true"><img src="assets/logo/thiengiafood-icon.svg" alt="" width="44" height="44"></span><span class="logo__text">Thiên Gia <em>Food</em></span></a><p>Tiệc tại nhà chỉn chu — chủ nhà thảnh thơi tiếp khách.</p></div><div class="footer__col"><h4>Khám phá</h4><p><a href="#loai-tiec">Các loại tiệc</a></p><p><a href="#menu">Menu theo ngân sách</a></p><p><a href="#ban-ghe">Dịch vụ bàn ghế</a></p><p><a href="#tin-tuc">Tin tức</a></p><p><a href="#quy-trinh">Quy trình</a></p></div><div class="footer__col"><h4>Tiện ích</h4><p><a href="thiep-moi.html">Thiệp mời online</a></p><p><a id="footerFacebook" href="#" target="_blank" rel="noopener">Facebook</a></p></div><div class="footer__col"><h4>Liên hệ</h4><p><a id="footerPhone" href="#"></a></p><p><a id="footerEmail" href="#"></a></p><p id="footerAddress"></p></div></div><div class="footer__bottom"><div class="container">© <span id="year"></span> Thiên Gia Food. Thương hiệu thuộc Công ty TNHH SX TM DV Tư Vấn Naifood · MST 0317768263 · <a href="chinh-sach.html">Chính sách đặt tiệc</a></div></div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="site-config.js"></script>
+  <script src="lead-fallback.js"></script>
   <script src="data/party-menus.js"></script>
   <script src="script.js"></script>
 </body>

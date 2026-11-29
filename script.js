@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     if (!config.leadEndpoint) {
-      bookingStatus.textContent = 'Hệ thống tiếp nhận đang được cấu hình. Vui lòng liên hệ qua hotline hoặc Zalo.';
+      window.showLeadFallback(bookingStatus, Object.fromEntries(new FormData(bookingForm).entries()));
       return;
     }
 
@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
       bookingStatus.textContent = 'Thiên Gia Food đã nhận thông tin và sẽ liên hệ tư vấn.';
       bookingForm.reset();
     } catch (error) {
-      bookingStatus.textContent = error.message || 'Không thể gửi yêu cầu. Vui lòng liên hệ qua hotline hoặc Zalo.';
+      window.showLeadFallback(bookingStatus, data);
     } finally {
       bookingSubmit.disabled = false;
       bookingSubmit.textContent = 'Gửi Yêu Cầu Tư Vấn';

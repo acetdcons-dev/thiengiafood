@@ -48,7 +48,7 @@
     [38,11450000, [['Khai vị 4 món: Gỏi ngó sen tôm thịt + Khoai môn lệ phố+ Chả giò hải sản + Cua lột sốt trứng muối',900000],['Tôm càng xanh sốt trứng muối',700000],['Cá Chình nướng muối ớt',900000],['Đùi Dê nướng',1000000],['Lẩu cua Hoàng Đế + bún',7500000],['Nho Mỹ nhập khẩu',450000]]]
   ];
 
-  const money = value => `${value.toLocaleString('en-US')}đ`;
+  const money = value => `${value.toLocaleString('vi-VN')}đ`;
   const tier = value => value < 2000000 ? 'Dưới 2 triệu' : value < 3000000 ? 'Từ 2 đến dưới 3 triệu' : value < 5000000 ? 'Từ 3 đến dưới 5 triệu' : 'Từ 5 triệu trở lên';
   const normalizeDishName = name => name
     .replace(/\bSoup\b/g, 'Súp')
