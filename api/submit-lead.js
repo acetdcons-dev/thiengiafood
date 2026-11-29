@@ -12,7 +12,11 @@ module.exports = async (req, res) => {
 
   const webhookUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
   const webhookSecret = process.env.LEAD_WEBHOOK_SECRET;
-  if (!webhookUrl || !webhookSecret) {
+  const supabaseUrl = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
+  const supabaseKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const hasSheet = Boolean(webhookUrl && webhookSecret);
+  const hasSupabase = Boolean(supabaseUrl && supabaseKey);
+  if (!hasSheet && !hasSupabase) {
     res.status(501).json({ error: 'not_configured', message: 'Hệ thống tiếp nhận đang được cấu hình. Vui lòng liên hệ qua hotline hoặc Zalo.' });
     return;
   }
@@ -58,16 +62,48 @@ module.exports = async (req, res) => {
     return;
   }
 
-  try {
-    const upstream = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...lead, secret: webhookSecret })
-    });
-    const result = await upstream.json().catch(() => ({}));
-    if (!upstream.ok || result.ok !== true) throw new Error('Lead webhook rejected request');
+  const deliveries = [];
+  if (hasSupabase) deliveries.push(saveToSupabase(supabaseUrl, supabaseKey, lead));
+  if (hasSheet) deliveries.push(sendToSheet(webhookUrl, webhookSecret, lead));
+  const results = await Promise.allSettled(deliveries);
+  results.filter(r => r.status === 'rejected').forEach(r => console.error('lead delivery failed:', r.reason && r.reason.message));
+  if (results.some(r => r.status === 'fulfilled')) {
     res.status(200).json({ ok: true });
-  } catch (error) {
-    res.status(502).json({ error: 'delivery_failed', message: 'Chưa thể gửi yêu cầu. Vui lòng liên hệ qua hotline hoặc Zalo.' });
+    return;
   }
+  res.status(502).json({ error: 'delivery_failed', message: 'Chưa thể gửi yêu cầu. Vui lòng liên hệ qua hotline hoặc Zalo.' });
 };
+
+async function saveToSupabase(baseUrl, key, lead) {
+  const headers = { 'Content-Type': 'application/json', apikey: key, Prefer: 'return=minimal' };
+  // Khoá cũ (JWT service_role) cần thêm Authorization; khoá mới sb_secret_ chỉ cần apikey.
+  if (key.startsWith('eyJ')) headers.Authorization = `Bearer ${key}`;
+  const response = await fetch(`${baseUrl}/rest/v1/leads`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      name: lead.name,
+      phone: lead.phone,
+      event_date: lead.eventDate,
+      area: lead.area,
+      event_type: lead.eventType,
+      guest_count: lead.guestCount,
+      budget: lead.budget || null,
+      selected_menu: lead.selectedMenu || null,
+      dish_changes: lead.dishChanges || null,
+      note: lead.note || null,
+      page_url: lead.pageUrl || null
+    })
+  });
+  if (!response.ok) throw new Error(`Supabase ${response.status}: ${(await response.text()).slice(0, 200)}`);
+}
+
+async function sendToSheet(webhookUrl, webhookSecret, lead) {
+  const upstream = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...lead, secret: webhookSecret })
+  });
+  const result = await upstream.json().catch(() => ({}));
+  if (!upstream.ok || result.ok !== true) throw new Error('Lead webhook rejected request');
+}
