@@ -61,6 +61,10 @@ body { font-size: 16px; }
 .menu-scope { color: #655750; font-size: .83rem; line-height: 1.6; margin: 14px 0; }
 .gallery { background: #fffaf2; }
 .gallery__grid img { aspect-ratio: 3/2; }
+.gallery__grid figure a { display: block; height: 100%; }
+.gallery__grid figcaption { padding: 12px 2px 4px; margin: 0; }
+.gallery__grid figcaption strong { display: block; font-size: 1rem; color: #62131b; margin-bottom: 5px; }
+.gallery__grid figcaption span { display: block; font-weight: 400; line-height: 1.6; font-size: .87rem; }
 .process__num { background: #f7ecdc; color: #62131b; box-shadow: none; }
 .booking { background: #3f0f15; }
 .booking__form { border-radius: 14px; box-shadow: none; }
