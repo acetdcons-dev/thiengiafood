@@ -20,7 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const publicDishName = name => name.replace(/Naifood/gi, '[tên món chờ xác nhận]');
   const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   const money = value => `${value.toLocaleString('vi-VN')}đ`;
-  const caption = 'Hình ảnh món ăn tham khảo từ mẫu thực đơn nguồn.';
 
   [...new Set(menus.map(menu => menu.priceTier))].forEach(tier => priceFilter.add(new Option(tier, tier)));
   [...new Set(menus.map(menu => menu.dishes.length))].sort((a, b) => a - b).forEach(count => dishCountFilter.add(new Option(`${count} món`, count)));
@@ -31,7 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <img src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="900" loading="lazy" decoding="async">
         ${menu.featured ? '<span class="party-menu-card__badge">Nổi bật</span>' : ''}
       </div>
-      <p class="party-menu-card__caption">${caption}</p>
       <div class="party-menu-card__body">
         <div class="party-menu-card__heading"><h3>${menu.name}</h3><p class="party-menu-card__price">${menu.totalPrice}/bàn</p></div>
         <p class="party-menu-card__meta">${menu.dishes.length} món · Bàn 10 khách · Chưa gồm VAT</p>
@@ -68,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalTemplate = menu => {
     const dishTotal = menu.dishes.reduce((total, dish) => total + dish.dishPriceNumeric, 0);
     return `<img class="menu-detail__image" src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="900" decoding="async">
-      <div class="menu-detail__body"><p class="party-menu-card__caption">${caption}</p><div class="menu-detail__head"><h2 id="modalTitle">${menu.name}</h2><p class="menu-detail__price">${menu.totalPrice}/bàn</p></div>
+      <div class="menu-detail__body"><div class="menu-detail__head"><h2 id="modalTitle">${menu.name}</h2><p class="menu-detail__price">${menu.totalPrice}/bàn</p></div>
       <ol class="menu-detail__dishes">${menu.dishes.map(dish => `<li><span>${publicDishName(dish.dishName)}</span><strong>${dish.dishPrice}</strong></li>`).join('')}</ol>
       <p class="menu-detail__total"><span>Tổng giá món tính lại</span><span>${money(dishTotal)}</span></p>
       <p class="menu-detail__note">Có thể trao đổi điều chỉnh món theo nhu cầu thực tế. Giá chưa gồm VAT, giá chốt được ghi rõ trong báo giá trước khi đặt cọc.</p>

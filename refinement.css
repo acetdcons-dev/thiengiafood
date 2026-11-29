@@ -93,6 +93,18 @@ body { font-size: 16px; }
 .compare-shortcut { position: fixed; right: 20px; bottom: 22px; z-index: 1200; box-shadow: 0 4px 18px rgba(54,25,22,.14); }
 .menus-hero { background: #3f0f15; }
 .menus-hero .section-label { color: #e9c26e; }
+.process__steps { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 18px; align-items: stretch; }
+.process__step { padding: 0; overflow: hidden; text-align: left; }
+.process__image { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
+.process__content { padding: 20px 18px 24px; }
+.process__content .process__num { float: none; width: 34px; height: 34px; font-size: .85rem; margin: 0 0 14px; }
+.process__content h3 { line-height: 1.45; font-size: 1rem; margin-bottom: 10px; }
+.process__content p { font-size: .85rem; line-height: 1.7; }
+@media (min-width:769px) and (max-width:1100px) {
+  .process__steps { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .process__step { grid-column: span 2; }
+  .process__step:nth-child(4) { grid-column: 2 / span 2; }
+}
 .menu-consult .btn--primary { background: #e9c26e; color: #2b0a0e; }
 @media (max-width:1100px) {
   .hero__inner { grid-template-columns: 1fr; gap: 32px; }
@@ -121,7 +133,9 @@ body { font-size: 16px; }
   .gallery__grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 12px; }
   .gallery__grid figcaption { font-size: .78rem; }
   .process__steps { grid-template-columns: 1fr; }
-  .process__step { text-align: left; padding: 18px; }
+  .process__step { text-align: left; padding: 0; display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); }
+  .process__image { height: 100%; min-height: 190px; aspect-ratio: auto; }
+  .process__content { padding: 18px 16px; }
   .process__num { float: left; margin-right: 16px; }
   .process__media { display: none; }
   .float-actions { display: none; }
@@ -133,4 +147,8 @@ body { font-size: 16px; }
   .comparison-scroll th, .comparison-scroll td { padding: 12px; }
   .menu-modal__dialog { max-height: 100dvh; min-height: 0; }
   .compare-shortcut { bottom: calc(82px + env(safe-area-inset-bottom,0px)); right: 12px; font-size: .85rem; min-height: 44px; padding: 10px 16px; }
+}
+@media (max-width:520px) {
+  .process__step { grid-template-columns: 1fr; }
+  .process__image { height: auto; min-height: 0; aspect-ratio: 3/2; }
 }
