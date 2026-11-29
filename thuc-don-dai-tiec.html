@@ -22,19 +22,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="party-menus.css">
+  <link rel="stylesheet" href="/refinement.css?v=20261129">
 </head>
 <body class="menus-page">
   <a class="skip-link" href="#main-content">Bỏ qua menu, đến nội dung chính</a>
   <header class="header is-scrolled" id="header">
     <div class="container header__inner">
       <a href="index.html" class="logo" aria-label="Thiên Gia Food - Trang chủ"><span class="logo__mark" aria-hidden="true"><img src="assets/logo/thiengiafood-icon.svg" alt="" width="44" height="44"></span><span class="logo__text">Thiên Gia <em>Food</em></span></a>
-      <nav class="nav" id="nav" aria-label="Điều hướng chính">
-        <div class="nav__dropdown"><button type="button" class="nav__dropdown-toggle" aria-expanded="false">Dịch Vụ <span class="nav__caret" aria-hidden="true">▾</span></button><div class="nav__dropdown-menu"><a href="index.html#loai-tiec">Tiệc Gia Đình</a><a href="index.html#loai-tiec">Cưới Hỏi Tại Nhà</a><a href="index.html#loai-tiec">Tân Gia &amp; Khai Trương</a><a href="index.html#loai-tiec">Đám Giỗ &amp; Ma Chay</a><a href="index.html#loai-tiec">BBQ &amp; Tiệc Công Ty</a><a href="index.html#loai-tiec">Sinh Nhật &amp; Kỷ Niệm</a></div></div>
-        <a href="thuc-don-dai-tiec.html" aria-current="page">Thực Đơn</a><a href="index.html#ban-ghe">Bàn Ghế</a>
-        <div class="nav__dropdown"><button type="button" class="nav__dropdown-toggle" aria-expanded="false">Tiện Ích <span class="nav__caret" aria-hidden="true">▾</span></button><div class="nav__dropdown-menu"><a href="thiep-moi.html">Thiệp Mời Online</a></div></div>
-        <a href="tin-tuc.html">Tin Tức</a><a href="index.html#faq">FAQ</a>
-        <a href="#nhan-tu-van" class="nav__cta btn btn--primary">Nhận Menu &amp; Báo Giá</a>
-      </nav>
+      <nav class="nav" id="nav" aria-label="Điều hướng chính"><a href="/index.html#loai-tiec">Dịch vụ</a><a href="/thuc-don-dai-tiec.html">Thực đơn</a><a href="/index.html#tiec-thuc-te">Phong cách tiệc</a><a href="/index.html#uy-tin">Về chúng tôi</a><a href="/index.html#dat-tiec">Liên hệ</a><a href="/index.html#dat-tiec" class="nav__cta btn btn--primary">Nhận tư vấn</a></nav>
       <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -50,6 +45,7 @@
       </div>
     </section>
 
+<section class="menu-planner container" aria-labelledby="plannerTitle"><div><span class="section-label">Dự trù bữa tiệc</span><h2 id="plannerTitle">Chọn món, biết trước tiền thực đơn</h2><p>Chọn theo ngân sách, so sánh tối đa 3 thực đơn rồi trao đổi các hạng mục phục vụ.</p></div><div class="planner-fields"><label for="estimateMenu">Thực đơn<select id="estimateMenu"></select></label><label for="estimateTables">Số bàn (10 khách/bàn)<input id="estimateTables" type="number" min="1" max="1000" value="5" step="1" inputmode="numeric"></label></div><div id="estimateSummary" class="estimate-summary" role="status" aria-live="polite"></div><a class="btn btn--primary" href="#nhan-tu-van" id="estimateSelect">Tư vấn thực đơn này</a><p class="menu-scope">Đây là dự toán tiền món, chưa phải tổng báo giá. Bàn ghế, dụng cụ, nhân sự, vận chuyển, phụ phí tiệc ít bàn và VAT: chờ xác nhận theo nhu cầu.</p></section><section class="menu-comparison container" id="menuComparison" hidden aria-labelledby="comparisonTitle"><h2 id="comparisonTitle">So sánh thực đơn</h2><p id="compareStatus" role="status" aria-live="polite"></p><div id="comparisonTable" class="comparison-scroll" tabindex="0" role="region" aria-label="Bảng so sánh thực đơn"></div><button type="button" id="clearComparison" class="btn btn--outline">Xóa so sánh</button></section>
     <section class="menu-catalog" aria-labelledby="catalogTitle">
       <div class="container">
         <div class="catalog-heading"><div><span class="section-label">Danh sách thực đơn</span><h2 id="catalogTitle">Chọn theo nhu cầu của gia đình</h2></div><p id="resultCount" role="status" aria-live="polite"></p></div>
@@ -68,17 +64,19 @@
 
     <section class="menu-consult" id="nhan-tu-van">
       <div class="container menu-consult__inner">
-        <div><span class="section-label">Nhận tư vấn</span><h2>Chọn Thực Đơn, Sau Đó Điều Chỉnh Theo Buổi Tiệc</h2><p>Để trao đổi nhanh hơn, gia đình vui lòng chuẩn bị ngày tổ chức, khu vực, loại tiệc và số bàn.</p></div>
+        <div><span class="section-label">Nhận tư vấn</span><h2>Chọn Thực Đơn, Sau Đó Điều Chỉnh Theo Buổi Tiệc</h2><p>Để trao đổi nhanh hơn, bạn có thể bổ sung ngày tổ chức, khu vực và số bàn nếu đã có kế hoạch. Chỉ tên và số điện thoại là bắt buộc.</p></div>
         <form class="booking__form" id="menuBookingForm" novalidate>
           <div class="form-row"><div class="form-group"><label for="mfName">Họ tên *</label><input id="mfName" name="name" autocomplete="name" required></div><div class="form-group"><label for="mfPhone">Số điện thoại *</label><input id="mfPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div></div>
-          <div class="form-row"><div class="form-group"><label for="mfDate">Ngày tổ chức *</label><input id="mfDate" name="eventDate" type="date" required></div><div class="form-group"><label for="mfArea">Khu vực *</label><input id="mfArea" name="area" list="menuServiceAreas" required><datalist id="menuServiceAreas"></datalist></div></div>
-          <div class="form-row"><div class="form-group"><label for="mfType">Loại tiệc *</label><select id="mfType" name="eventType" required><option value="">Chọn loại tiệc</option></select></div><div class="form-group"><label for="mfTables">Số bàn *</label><input id="mfTables" name="tableCount" placeholder="Ví dụ: 8 bàn" required></div></div>
           <div class="form-group"><label for="mfMenu">Thực đơn đã chọn</label><input id="mfMenu" name="selectedMenu" readonly placeholder="Chọn từ danh sách phía trên"></div>
+          <details class="form-extras"><summary>Bổ sung kế hoạch tiệc (không bắt buộc)</summary>
+          <div class="form-row"><div class="form-group"><label for="mfDate">Ngày tổ chức (nếu đã có)</label><input id="mfDate" name="eventDate" type="date"></div><div class="form-group"><label for="mfArea">Khu vực (nếu đã có)</label><input id="mfArea" name="area" list="menuServiceAreas"><datalist id="menuServiceAreas"></datalist></div></div>
+          <div class="form-row"><div class="form-group"><label for="mfType">Loại tiệc (nếu đã có)</label><select id="mfType" name="eventType"><option value="">Chọn loại tiệc</option></select></div><div class="form-group"><label for="mfTables">Số bàn (nếu đã có)</label><input id="mfTables" name="tableCount" placeholder="Ví dụ: 8 bàn"></div></div>
           <div class="form-group"><label for="mfChanges">Yêu cầu đổi món</label><textarea id="mfChanges" name="dishChanges" rows="3"></textarea></div>
           <div class="form-group"><label for="mfNote">Ghi chú</label><textarea id="mfNote" name="note" rows="3"></textarea></div>
+          </details>
           <div class="form-trap" aria-hidden="true"><label for="mfWebsite">Website</label><input id="mfWebsite" name="website" tabindex="-1" autocomplete="off"></div>
           <button class="btn btn--primary btn--block" id="menuBookingSubmit" type="submit">Nhận Menu &amp; Báo Giá</button>
-          <p class="booking__privacy" id="menuBookingStatus" role="status" aria-live="polite">Thông tin chỉ được gửi khi bạn bấm nút xác nhận.</p>
+          <p class="booking__privacy" id="menuBookingStatus" role="status" aria-live="polite">Chỉ tên và số điện thoại là bắt buộc. Thông tin dùng để liên hệ tư vấn.</p>
         </form>
       </div>
     </section>
@@ -92,11 +90,12 @@
     </section>
   </div>
 
-  <footer class="footer"><div class="container footer__inner"><div class="footer__brand"><a href="index.html" class="logo logo--footer"><span class="logo__mark" aria-hidden="true"><img src="assets/logo/thiengiafood-icon.svg" alt="" width="44" height="44"></span><span class="logo__text">Thiên Gia <em>Food</em></span></a><p>Tiệc tại nhà chỉn chu — chủ nhà thảnh thơi tiếp khách.</p></div><div class="footer__col"><h4>Khám phá</h4><p><a href="index.html#loai-tiec">Các loại tiệc</a></p><p><a href="thuc-don-dai-tiec.html">38 thực đơn</a></p><p><a href="index.html#quy-trinh">Quy trình</a></p></div><div class="footer__col"><h4>Tiện ích</h4><p><a href="thiep-moi.html">Thiệp mời online</a></p><p><a id="footerFacebook" href="#" target="_blank" rel="noopener">Facebook</a></p></div><div class="footer__col"><h4>Liên hệ</h4><p><a id="footerPhone" href="#"></a></p><p><a id="footerEmail" href="#"></a></p><p id="footerAddress"></p></div></div><div class="footer__bottom"><div class="container">© <span id="year"></span> Thiên Gia Food · <a href="chinh-sach.html">Chính sách đặt tiệc</a></div></div></footer>
+  <footer class="footer"><div class="container footer__inner"><div class="footer__brand"><a href="index.html" class="logo logo--footer"><span class="logo__mark" aria-hidden="true"><img src="assets/logo/thiengiafood-icon.svg" alt="" width="44" height="44"></span><span class="logo__text">Thiên Gia <em>Food</em></span></a><p>Tiệc tại nhà chỉn chu - chủ nhà thảnh thơi tiếp khách.</p></div><div class="footer__col"><h4>Khám phá</h4><p><a href="index.html#loai-tiec">Các loại tiệc</a></p><p><a href="thuc-don-dai-tiec.html">38 thực đơn</a></p><p><a href="index.html#quy-trinh">Quy trình</a></p></div><div class="footer__col"><h4>Tiện ích</h4><p><a href="thiep-moi.html">Thiệp mời online</a></p><p><a id="footerFacebook" href="#" target="_blank" rel="noopener">Facebook</a></p></div><div class="footer__col"><h4>Liên hệ</h4><p><a id="footerPhone" href="#"></a></p><p><a id="footerEmail" href="#"></a></p><p id="footerAddress"></p></div></div><div class="footer__bottom"><div class="container">© <span id="year"></span> Thiên Gia Food · <a href="chinh-sach.html">Chính sách đặt tiệc</a></div></div></footer>
 
   <script src="site-config.js"></script>
   <script src="lead-fallback.js"></script>
   <script src="data/party-menus.js"></script>
-  <script src="party-menus.js"></script>
+  <script src="party-menus.js"></script><script src="menu-planner.js"></script>
+<nav class="mobile-contact" aria-label="Liên hệ nhanh"><a href="tel:0374665808">Gọi tư vấn</a><a href="https://zalo.me/0374665808" target="_blank" rel="noopener">Nhắn Zalo</a><a class="mobile-contact__primary" href="/thuc-don-dai-tiec.html">Xem thực đơn</a></nav>
 </body>
 </html>

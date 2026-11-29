@@ -58,6 +58,7 @@ function head({ title, description, url, image = OG, type = 'website', extra = '
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/refinement.css?v=20261129">
   <link rel="stylesheet" href="/news.css">
   ${extra}
 </head>`;
@@ -69,7 +70,7 @@ function header(current) {
   <a class="skip-link" href="#main-content">Bỏ qua menu, đến nội dung chính</a>
   <header class="header is-scrolled" id="header"><div class="container header__inner">
     <a href="/" class="logo" aria-label="Thiên Gia Food - Trang chủ"><span class="logo__mark" aria-hidden="true"><img src="/assets/logo/thiengiafood-icon.svg" alt="" width="44" height="44"></span><span class="logo__text">Thiên Gia <em>Food</em></span></a>
-    <nav class="nav" id="nav" aria-label="Điều hướng chính"><a href="/dich-vu/nau-tiec-tai-nha-tphcm.html"${cur('dich-vu')}>Dịch Vụ</a><a href="/thuc-don-dai-tiec.html">Thực Đơn</a><a href="/#ban-ghe">Bàn Ghế</a><a href="/thiep-moi.html">Tiện Ích</a><a href="/tin-tuc.html"${cur('tin-tuc')}>Tin Tức</a><a href="/#faq">FAQ</a><a href="/#dat-tiec" class="nav__cta btn btn--primary">Nhận Báo Giá</a></nav>
+    <nav class="nav" id="nav" aria-label="Điều hướng chính"><a href="/index.html#loai-tiec">Dịch vụ</a><a href="/thuc-don-dai-tiec.html">Thực đơn</a><a href="/index.html#tiec-thuc-te">Phong cách tiệc</a><a href="/index.html#uy-tin">Về chúng tôi</a><a href="/index.html#dat-tiec">Liên hệ</a><a href="/index.html#dat-tiec" class="nav__cta btn btn--primary">Nhận tư vấn</a></nav>
     <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div></header>`;
 }
@@ -89,6 +90,7 @@ function footer() {
     <div class="footer__col"><h4>Liên hệ</h4><p><a href="tel:${PHONE}">${PHONE_DISPLAY}</a></p><p><a href="mailto:${EMAIL}">${EMAIL}</a></p><p>${ADDRESS}</p></div>
   </div><div class="footer__bottom"><div class="container">© ${new Date().getFullYear()} Thiên Gia Food · <a href="/chinh-sach.html">Chính sách đặt tiệc</a></div></div></footer>
   <script src="/page-nav.js" defer></script>
+<nav class="mobile-contact" aria-label="Liên hệ nhanh"><a href="tel:0374665808">Gọi tư vấn</a><a href="https://zalo.me/0374665808" target="_blank" rel="noopener">Nhắn Zalo</a><a class="mobile-contact__primary" href="/thuc-don-dai-tiec.html">Xem thực đơn</a></nav>
 </body>
 </html>
 `;

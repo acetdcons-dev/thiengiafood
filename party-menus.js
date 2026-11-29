@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let lastFocused = null;
 
   const publicDishName = name => name.replace(/Naifood/gi, '[tên món chờ xác nhận]');
-  const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
   const money = value => `${value.toLocaleString('vi-VN')}đ`;
   const caption = 'Hình ảnh món ăn tham khảo từ mẫu thực đơn nguồn.';
 
@@ -34,12 +34,12 @@ document.addEventListener('DOMContentLoaded', () => {
       <p class="party-menu-card__caption">${caption}</p>
       <div class="party-menu-card__body">
         <div class="party-menu-card__heading"><h3>${menu.name}</h3><p class="party-menu-card__price">${menu.totalPrice}/bàn</p></div>
-        <p class="party-menu-card__meta">${menu.dishes.length} món · Giá cần xác nhận theo điều kiện phục vụ</p>
+        <p class="party-menu-card__meta">${menu.dishes.length} món · Bàn 10 khách · Chưa gồm VAT</p>
         <ol class="party-menu-card__dishes">${menu.dishes.map(dish => `<li><span>${publicDishName(dish.dishName)}</span><strong>${dish.dishPrice}</strong></li>`).join('')}</ol>
         <div class="party-menu-card__actions">
           <button class="btn btn--outline" type="button" data-detail="${menu.number}">Xem Chi Tiết</button>
           <button class="btn btn--primary" type="button" data-select="${menu.number}">Chọn Thực Đơn Này</button>
-          <button class="btn btn--ghost" type="button" data-adjust="${menu.number}">Tư Vấn Điều Chỉnh Món</button>
+          <button class="btn btn--outline" type="button" data-compare="${menu.number}" aria-pressed="false">So sánh</button><button class="btn btn--ghost" type="button" data-adjust="${menu.number}">Tư Vấn Điều Chỉnh Món</button>
         </div>
       </div>
     </article>`;
@@ -99,10 +99,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const selectMenu = (number, adjust = false) => {
     const menu = menus.find(item => item.number === Number(number));
     if (!menu) return;
+    document.dispatchEvent(new CustomEvent('menu-selected', { detail: menu.number }));
     document.getElementById('mfMenu').value = `${menu.name} - ${menu.totalPrice}/bàn`;
     closeModal();
     document.getElementById('nhan-tu-van').scrollIntoView({ behavior: 'smooth' });
-    if (adjust) setTimeout(() => document.getElementById('mfChanges').focus(), 450);
+    if (adjust) {
+      document.getElementById('mfChanges').closest('details').open = true;
+      setTimeout(() => document.getElementById('mfChanges').focus(), 450);
+    }
   };
 
   filters.addEventListener('input', render);
@@ -168,12 +172,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const response = await fetch(config.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || 'Không thể gửi yêu cầu lúc này.');
-      status.textContent = 'Thiên Gia Food đã nhận thông tin và sẽ liên hệ tư vấn.'; form.reset();
+      status.textContent = `Đã nhận yêu cầu của ${data.name}, số điện thoại ${data.phone}. Thực đơn: ${data.selectedMenu || 'cần tư vấn'}. Thiên Gia Food sẽ liên hệ xác nhận, bạn chưa cần đặt cọc ở bước này.`; form.reset();
     } catch (error) { window.showLeadFallback(status, data); }
     finally { submit.disabled = false; submit.textContent = 'Nhận Menu & Báo Giá'; }
   });
 
   render();
+  document.dispatchEvent(new Event('menu-catalog-ready'));
   const directMenu = Number(new URLSearchParams(window.location.search).get('menu'));
   if (directMenu >= 1 && directMenu <= 38) openModal(directMenu, false);
 

@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const featuredMenuGrid = document.getElementById('homeFeaturedMenus');
   if (featuredMenuGrid && window.PARTY_MENUS) {
-    featuredMenuGrid.innerHTML = window.PARTY_MENUS.filter(menu => menu.featured).map(menu => `<article class="home-menu-card"><div class="home-menu-card__media"><img src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="900" loading="lazy" decoding="async"></div><div class="home-menu-card__body"><h3>${menu.name}</h3><p>${menu.totalPrice}/bàn</p><a class="btn btn--outline btn--block" href="thuc-don-dai-tiec.html?menu=${menu.number}">Xem Chi Tiết</a></div></article>`).join('');
+    featuredMenuGrid.innerHTML = [4, 14, 24].map(number => window.PARTY_MENUS.find(menu => menu.number === number)).filter(Boolean).map(menu => `<article class="home-menu-card"><div class="home-menu-card__media"><img src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="900" loading="lazy" decoding="async"></div><div class="home-menu-card__body"><h3>${menu.name}</h3><p>${menu.totalPrice}/bàn</p><small>${menu.dishes.length} món · 10 khách · Chưa gồm VAT</small><ul class="home-menu-dishes">${menu.dishes.map(dish => `<li>${dish.dishName}</li>`).join('')}</ul><p class="menu-scope">Bàn ghế, phục vụ, vận chuyển và các phụ phí được xác nhận trong báo giá.</p><a class="btn btn--outline btn--block" href="thuc-don-dai-tiec.html?menu=${menu.number}">Xem và chọn thực đơn</a></div></article>`).join('');
   }
 
   const onScroll = () => {
@@ -137,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.message || 'Không thể gửi yêu cầu lúc này.');
-      bookingStatus.textContent = 'Thiên Gia Food đã nhận thông tin và sẽ liên hệ tư vấn.';
+      bookingStatus.textContent = `Đã nhận yêu cầu của ${data.name}, số điện thoại ${data.phone}. Thiên Gia Food sẽ liên hệ để xác nhận món và hạng mục phục vụ. Bạn chưa cần đặt cọc ở bước này.`;
       bookingForm.reset();
     } catch (error) {
       window.showLeadFallback(bookingStatus, data);

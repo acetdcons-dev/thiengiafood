@@ -1,4 +1,4 @@
-const REQUIRED_FIELDS = ['name', 'phone', 'eventDate', 'area', 'eventType', 'guestCount'];
+const REQUIRED_FIELDS = ['name', 'phone'];
 
 function clean(value, maxLength = 300) {
   return String(value || '').trim().slice(0, maxLength);
