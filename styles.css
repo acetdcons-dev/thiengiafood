@@ -937,3 +937,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 /* Tiêu đề không để rớt một chữ lẻ xuống dòng */
 .section-title, .hero__text h1 { text-wrap: balance; }
 @media (max-width: 1240px) { .services .section-title { white-space: normal; } }
+
+/* Dòng mùa vụ trên hero (tiệc tất niên) */
+.hero__season { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 18px; padding: 9px 16px; border: 1px solid rgba(214,174,92,.55); border-radius: 999px; background: rgba(214,174,92,.12); color: var(--cream-100); font-size: .92rem; text-decoration: none; transition: background .2s ease; }
+.hero__season strong { color: var(--gold-400, #e3c27a); }
+.hero__season:hover { background: rgba(214,174,92,.22); }
