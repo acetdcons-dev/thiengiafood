@@ -12,8 +12,8 @@ module.exports = async (req, res) => {
 
   const webhookUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
   const webhookSecret = process.env.LEAD_WEBHOOK_SECRET;
-  const supabaseUrl = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
-  const supabaseKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseUrl = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
+  const supabaseKey = (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
   const hasSheet = Boolean(webhookUrl && webhookSecret);
   const hasSupabase = Boolean(supabaseUrl && supabaseKey);
   if (!hasSheet && !hasSupabase) {
@@ -71,7 +71,9 @@ module.exports = async (req, res) => {
     res.status(200).json({ ok: true });
     return;
   }
-  res.status(502).json({ error: 'delivery_failed', message: 'Chưa thể gửi yêu cầu. Vui lòng liên hệ qua hotline hoặc Zalo.' });
+  // Chỉ trả mã lỗi ngắn (không lộ key) để chẩn đoán nhanh khi cấu hình sai.
+  const reasons = results.filter(r => r.status === 'rejected').map(r => (r.reason && (r.reason.code || (r.reason.cause && r.reason.cause.code) || r.reason.name)) || 'unknown');
+  res.status(502).json({ error: 'delivery_failed', reasons, message: 'Chưa thể gửi yêu cầu. Vui lòng liên hệ qua hotline hoặc Zalo.' });
 };
 
 async function saveToSupabase(baseUrl, key, lead) {
@@ -95,7 +97,14 @@ async function saveToSupabase(baseUrl, key, lead) {
       page_url: lead.pageUrl || null
     })
   });
-  if (!response.ok) throw new Error(`Supabase ${response.status}: ${(await response.text()).slice(0, 200)}`);
+  if (!response.ok) {
+    const text = (await response.text()).slice(0, 200);
+    let pg = '';
+    try { pg = JSON.parse(text).code || ''; } catch (e) {}
+    const err = new Error(`Supabase ${response.status}: ${text}`);
+    err.code = `supabase_${response.status}${pg ? '_' + pg : ''}`;
+    throw err;
+  }
 }
 
 async function sendToSheet(webhookUrl, webhookSecret, lead) {
