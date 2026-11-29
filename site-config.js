@@ -1,6 +1,7 @@
 /* Dữ liệu kinh doanh đã được Thiên Gia Food xác nhận. */
 window.THIEN_GIA_CONFIG = Object.freeze({
   brandName: 'Thiên Gia Food',
+  siteUrl: 'https://thiengiafood.vercel.app',
   positioning: 'Tiệc tại nhà chỉn chu — chủ nhà thảnh thơi tiếp khách.',
   contact: {
     phone: '0374665808',
