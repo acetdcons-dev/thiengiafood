@@ -10,14 +10,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>Tạo Thiệp Mời Online Miễn Phí | Thiên Gia Food</title>
-<meta name="description" content="Tạo thiệp mời online miễn phí cho đám cưới, ăn hỏi, thôi nôi, sinh nhật, tân gia, khai trương. Thiết kế đẹp, có ngay link chia sẻ qua Zalo, Messenger.">
-<link rel="icon" href="data:,">
+<meta name="description" content="Tạo và chia sẻ thiệp mời miễn phí cho cưới hỏi, sinh nhật, thôi nôi, đám giỗ, tang lễ, tất niên, tân niên và sự kiện.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="invite.css">
-  <link rel="stylesheet" href="/refinement.css?v=20261129">
+<link rel="stylesheet" href="/refinement.css?v=20261129">
+<link rel="stylesheet" href="invite.css?v=2">
 </head>
 <body>
 
@@ -27,7 +26,7 @@
       <span class="logo__mark" aria-hidden="true"><img src="assets/logo/thiengiafood-icon.svg" alt="" width="44" height="44"></span>
       <span class="logo__text">Thiên Gia <em>Food</em></span>
     </a>
-    <a href="index.html" class="btn btn--ghost btn--sm">← Về Trang Chủ</a>
+    <a href="index.html" class="btn btn--ghost btn--sm">Về trang chủ</a>
   </div>
 </header>
 
@@ -36,137 +35,157 @@
 
     <!-- ===== THƯ VIỆN MẪU THIỆP ===== -->
     <section id="galleryMode">
-      <div class="invite-intro">
-        <span class="section-label section-label--center">Miễn Phí - Không Cần Đăng Ký</span>
-        <h1 class="section-title section-title--center">Mẫu Thiệp Đẹp Cho Mọi Dịp</h1>
-        <p class="section-subtitle">Chọn mẫu theo phong cách của bạn - chỉ cần thay tên và thông tin. Có ngay link thiệp riêng để gửi Zalo, Messenger, hoặc tải ảnh về máy.</p>
+      <div class="invite-hero">
+        <div class="invite-hero__copy">
+          <p class="invite-hero__free">Miễn phí · Không cần tài khoản</p>
+          <h1>Tạo thiệp mời online</h1>
+          <p>Thiệp cưới, thôi nôi, tiệc công ty và những dịp bạn muốn mời người thân. Chọn mẫu, điền thông tin rồi gửi thiệp.</p>
+          <a class="btn invite-hero__action" href="#mau-thiep">Chọn mẫu thiệp</a>
+          <button type="button" class="invite-resume" id="resumeDraft" hidden>Mở bản nháp</button>
+        </div>
+        <img src="assets/images/invite-stationery.webp" alt="" width="1100" height="733" fetchpriority="high">
       </div>
-      <div class="invite-pills" id="categoryPills"></div>
+      <h2 class="invite-gallery-title" id="mau-thiep">Mẫu thiệp theo dịp</h2>
+      <div class="invite-pills" id="categoryPills" role="group" aria-label="Lọc mẫu theo dịp"></div>
       <div class="template-grid" id="templateGrid"></div>
       <div class="invite-gallery-footer">
-        <button type="button" class="btn btn--outline" id="btnFreeDesign">✎ Hoặc Tự Thiết Kế Từ Đầu</button>
+        <button type="button" class="btn btn--outline" id="btnFreeDesign">Tạo thiệp từ đầu</button>
       </div>
     </section>
 
     <!-- ===== MẪU DEMO PHÓNG TO ===== -->
-    <div class="demo-modal" id="demoModal" hidden>
-      <div class="demo-modal__backdrop" id="demoBackdrop"></div>
+    <dialog class="demo-modal" id="demoModal" aria-label="Xem mẫu thiệp">
       <div class="demo-modal__panel">
         <button type="button" class="demo-modal__close" id="demoClose" aria-label="Đóng">✕</button>
         <div class="invite-card invite-card--large" id="demoCard"></div>
-        <button type="button" class="btn btn--primary btn--lg" id="demoUseBtn">Dùng Mẫu Này</button>
+        <button type="button" class="btn btn--primary btn--lg" id="demoUseBtn">Dùng mẫu này</button>
       </div>
-    </div>
+    </dialog>
 
     <!-- ===== CHẾ ĐỘ TẠO THIỆP ===== -->
     <section id="createMode" hidden>
-      <button type="button" class="btn btn--ghost-red btn--sm invite-back-btn" id="btnBackGallery">← Xem Mẫu Khác</button>
-      <div class="invite-intro">
-        <span class="section-label section-label--center">Miễn Phí - Không Cần Đăng Ký</span>
-        <h1 class="section-title section-title--center">Tạo Thiệp Mời Online</h1>
-        <p class="section-subtitle">Chọn loại thiệp, điền thông tin, nhận ngay link thiệp đẹp để gửi Zalo, Messenger cho khách mời - hoặc tải ảnh về máy.</p>
+      <div class="invite-editor-heading">
+        <button type="button" class="btn btn--ghost-red btn--sm" id="btnBackGallery">‹ Chọn mẫu khác</button>
+        <div>
+          <h1 id="editorTitle" tabindex="-1">Soạn thiệp của bạn</h1>
+          <p id="draftStatus" role="status"></p>
+          <a href="#ban-xem-truoc" class="invite-preview-jump">Xem trước thiệp ↓</a>
+        </div>
       </div>
 
       <div class="invite-layout">
         <form class="invite-form" id="inviteForm">
+          <h2>Thông tin buổi tiệc</h2>
           <div class="form-group">
-            <label>Loại thiệp</label>
-            <div class="invite-type-grid" id="typeGrid"></div>
+            <label for="eventType">Loại thiệp</label>
+            <select id="eventType"></select>
           </div>
-
-          <div class="form-group">
-            <label>Màu sắc</label>
-            <div class="invite-palette-grid" id="paletteGrid"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Kiểu trình bày</label>
-            <div class="invite-layout-grid" id="layoutGrid"></div>
-          </div>
-
-          <div class="form-group">
-            <label>Ảnh cá nhân (tuỳ chọn)</label>
-            <div class="invite-photo-upload">
-              <div class="invite-photo-preview" id="photoPreview" aria-hidden="true"></div>
-              <div class="invite-photo-actions">
-                <label for="photoInput" class="btn btn--outline btn--sm">Chọn Ảnh</label>
-                <input type="file" id="photoInput" accept="image/*" hidden>
-                <button type="button" class="btn btn--ghost-red btn--sm" id="btnRemovePhoto" hidden>Xoá Ảnh</button>
-              </div>
-            </div>
-          </div>
-
           <div class="form-row" id="nameRow">
             <div class="form-group">
-              <label id="name1Label">Tên chú rể</label>
-              <input type="text" id="name1" placeholder="Văn A">
+              <label id="name1Label" for="name1">Tên chú rể</label>
+              <input type="text" id="name1" maxlength="80" required placeholder="Văn A">
             </div>
             <div class="form-group" id="name2Group">
-              <label>Tên cô dâu</label>
-              <input type="text" id="name2" placeholder="Thị B">
+              <label for="name2">Tên cô dâu</label>
+              <input type="text" id="name2" maxlength="80" placeholder="Thị B">
             </div>
           </div>
 
-          <div class="form-row">
+          <div class="form-row invite-date-row">
             <div class="form-group">
-              <label>Ngày tổ chức</label>
-              <input type="date" id="eventDate">
+              <label for="eventDate">Ngày tổ chức</label>
+              <input type="date" id="eventDate" required>
             </div>
             <div class="form-group">
-              <label>Giờ</label>
-              <input type="time" id="eventTime" value="18:00">
+              <label for="eventTime">Giờ</label>
+              <input type="time" id="eventTime">
             </div>
           </div>
 
           <div class="form-group">
-            <label>Địa điểm</label>
-            <input type="text" id="venue" placeholder="VD: Nhà hàng ABC / Tư gia">
+            <label for="venue">Địa điểm</label>
+            <input type="text" id="venue" maxlength="100" placeholder="VD: Nhà hàng ABC / Tư gia">
           </div>
-          <div class="form-group">
-            <label>Địa chỉ chi tiết (tuỳ chọn)</label>
-            <input type="text" id="address" placeholder="123 Nguyễn Văn Linh, Quận 7, TP.HCM">
-          </div>
-          <div class="form-group">
-            <label>Lời mời (tuỳ chọn - để trống dùng mẫu có sẵn)</label>
-            <textarea id="message" rows="2"></textarea>
-          </div>
-          <div class="form-group">
-            <label>Người mời (tuỳ chọn)</label>
-            <input type="text" id="hostName" placeholder="VD: Gia đình hai họ">
-          </div>
+          <details class="invite-options">
+            <summary>Lời mời và thông tin thêm</summary>
+            <div class="form-group">
+              <label for="address">Địa chỉ chi tiết (tuỳ chọn)</label>
+              <input type="text" id="address" maxlength="180" placeholder="123 Nguyễn Văn Linh, Quận 7, TP.HCM">
+            </div>
+            <div class="form-group">
+              <label for="message">Lời mời (tuỳ chọn - để trống dùng mẫu có sẵn)</label>
+              <textarea id="message" maxlength="320" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="hostName">Người mời (tuỳ chọn)</label>
+              <input type="text" id="hostName" maxlength="100" placeholder="VD: Gia đình hai họ">
+            </div>
 
+              <div class="form-group">
+              <label for="eventNotes" id="eventNotesLabel">Ghi chú cho khách (tùy chọn)</label>
+              <textarea id="eventNotes" rows="2" maxlength="200"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="guestName">Tên khách mời (tùy chọn)</label>
+                <input type="text" id="guestName" maxlength="80" placeholder="VD: Gia đình chị Linh">
+                <small>Thêm tên để tạo một link riêng cho khách này.</small>
+              </div>
+              <div class="form-group">
+                <label for="contact">Số Zalo nhận xác nhận tham dự (tùy chọn)</label>
+                <input type="tel" id="contact" maxlength="20" placeholder="VD: 0901234567">
+                <small>Số này sẽ xuất hiện dưới dạng nút liên hệ trên thiệp online.</small>
+              </div>
+          </details>
+          <details class="invite-options">
+            <summary>Màu sắc, bố cục và ảnh</summary>
+            <div class="form-group">
+              <label id="paletteLabel">Màu sắc</label>
+              <div class="invite-palette-grid" id="paletteGrid" role="group" aria-labelledby="paletteLabel"></div>
+            </div>
+
+            <div class="form-group">
+              <label id="layoutLabel">Kiểu trình bày</label>
+              <div class="invite-layout-grid" id="layoutGrid" role="group" aria-labelledby="layoutLabel"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="photoInput">Ảnh cá nhân (tùy chọn)</label>
+              <div class="invite-photo-upload">
+                <div class="invite-photo-preview" id="photoPreview" aria-hidden="true"></div>
+                <div class="invite-photo-actions">
+                  <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
+                  <button type="button" class="btn btn--ghost-red btn--sm" id="btnRemovePhoto" hidden>Xóa ảnh</button>
+                </div>
+              </div>
+            </div>
+
+              <small>Ảnh cá nhân hiển thị trong bản xem trước và ảnh PNG.</small>
+          </details>
           <div class="invite-actions">
-            <button type="button" class="btn btn--outline" id="btnDownload">⬇ Tải Ảnh Thiệp</button>
-            <button type="button" class="btn btn--primary" id="btnShare">🔗 Tạo Link Chia Sẻ</button>
+            <button type="button" class="btn btn--outline" id="btnDownload">Tải ảnh PNG</button>
+            <button type="button" class="btn btn--primary" id="btnShare">Tạo link chia sẻ</button>
           </div>
           <div class="invite-share-result" id="shareResult" hidden>
-            <input type="text" id="shareLink" readonly>
-            <button type="button" class="btn btn--primary" id="btnCopy">Sao Chép</button>
+            <label for="shareLink">Link thiệp online</label>
+            <div class="invite-link-row">
+              <input type="url" id="shareLink" readonly>
+              <button type="button" class="btn btn--primary" id="btnCopy">Sao chép</button>
+            </div>
+            <div class="invite-link-actions">
+              <a id="openShare" target="_blank" rel="noopener">Mở thiệp</a>
+              <button type="button" id="nativeShare" hidden>Gửi qua ứng dụng</button>
+            </div>
+            <small>Ai có link đều có thể xem thiệp. Nếu sửa nội dung, tạo link mới để gửi lại.</small>
+            <small id="sharePhotoNote" hidden>Để gửi kèm ảnh cá nhân, hãy gửi thêm ảnh PNG.</small>
           </div>
-
-          <div class="invite-ai-box">
-            <div class="invite-ai-box__head">
-              <span class="invite-ai-box__badge">✨ AI</span>
-              <h3>Tự Thiết Kế Nền Thiệp Theo Ý Bạn</h3>
-            </div>
-            <p class="invite-ai-box__desc">Mô tả phong cách bạn muốn (màu sắc, hoa văn, chủ đề...), AI sẽ vẽ riêng một nền thiệp theo đúng ý tưởng đó.</p>
-            <div class="form-group">
-              <label>Mô tả ý tưởng của bạn</label>
-              <textarea id="aiPrompt" rows="2" placeholder="VD: tông hồng pastel, hoa hồng và lá bạc hà, phong cách vintage nhẹ nhàng"></textarea>
-            </div>
-            <div class="form-group">
-              <label>Số điện thoại / Zalo (để nhận lượt tạo miễn phí)</label>
-              <input type="tel" id="aiPhone" placeholder="09xx xxx xxx">
-            </div>
-            <button type="button" class="btn btn--primary" id="btnGenerateAI">🎨 Tạo Nền AI</button>
-            <button type="button" class="btn btn--outline" id="btnResetAI" hidden>↺ Dùng Lại Mẫu Gốc</button>
-            <p class="invite-ai-box__status" id="aiStatus"></p>
-          </div>
+          <button type="button" id="clearDraft" class="invite-clear">Xóa bản nháp trên thiết bị</button>
         </form>
 
-        <div class="invite-preview-wrap">
+        <aside class="invite-preview-wrap" id="ban-xem-truoc" aria-label="Xem trước thiệp">
+          <p class="invite-preview-label">Xem trước</p>
           <div class="invite-card layout-classic" id="inviteCard"></div>
-        </div>
+          <a href="#editorTitle" class="invite-preview-jump">↑ Quay lại chỉnh thiệp</a>
+        </aside>
       </div>
     </section>
 
@@ -175,10 +194,10 @@
       <div class="invite-view-card-wrap">
         <div class="invite-card invite-card--large" id="viewCard"></div>
       </div>
+      <div class="invite-view-tools" id="guestTools" aria-label="Thông tin dành cho khách mời"></div>
       <div class="invite-view-cta">
-        <p>Thiệp mời này được tạo miễn phí bởi <strong>Thiên Gia Food</strong> - dịch vụ đặt tiệc tại nhà trọn gói TP.HCM &amp; các tỉnh lân cận.</p>
-        <a href="thiep-moi.html" class="btn btn--outline">Tạo Thiệp Của Riêng Bạn</a>
-        <a href="index.html#dat-tiec" class="btn btn--primary">Đặt Tiệc Ngay</a>
+        <p>Thiệp được tạo miễn phí với <strong>Thiên Gia Food</strong>.</p>
+        <a href="thiep-moi.html" class="btn btn--outline">Tạo thiệp của bạn</a>
       </div>
     </section>
 
@@ -187,9 +206,9 @@
 
 <canvas id="renderCanvas" width="1000" height="1400" style="display:none;"></canvas>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
-<script src="invite.js"></script>
+<script src="invite.js?v=2"></script>
 <nav class="mobile-contact" aria-label="Liên hệ nhanh"><a href="tel:0374665808">Gọi tư vấn</a><a href="https://zalo.me/0374665808" target="_blank" rel="noopener">Nhắn Zalo</a><a class="mobile-contact__primary" href="/thuc-don-dai-tiec.html">Xem thực đơn</a></nav>
 </body>
 </html>

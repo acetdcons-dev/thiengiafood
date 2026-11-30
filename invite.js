@@ -1,6 +1,10 @@
-/* Thiên Gia Food — invite.js (Thiệp Mời Online) */
+/* Thiên Gia Food - invite.js (Thiệp Mời Online) */
 
 const EVENT_TYPES = {
+  tatnien: { palette: 'noir', label: 'Tất niên', eyebrow: 'TIỆC TẤT NIÊN', name1Label: 'Tên công ty hoặc đơn vị', defaultMsg: 'Trân trọng kính mời quý anh chị đến dự buổi tiệc cuối năm.', defaultHost: 'Ban tổ chức' },
+  tannien: { palette: 'ruby', label: 'Tân niên', eyebrow: 'TIỆC TÂN NIÊN', name1Label: 'Tên công ty hoặc đơn vị', defaultMsg: 'Trân trọng kính mời quý anh chị dự tiệc và cùng chúc một năm mới thuận lợi.', defaultHost: 'Ban tổ chức' },
+  sukien: { palette: 'royal', label: 'Sự kiện', eyebrow: 'THƯ MỜI THAM DỰ', name1Label: 'Tên sự kiện', defaultMsg: 'Trân trọng kính mời quý khách đến tham dự chương trình.', defaultHost: 'Ban tổ chức' },
+  tang: { palette: 'solemn', label: 'Ma chay', eyebrow: 'CÁO PHÓ', name1Label: 'Họ tên người đã khuất', defaultMsg: 'Gia đình kính báo và kính mời thân bằng quyến thuộc đến viếng.', defaultHost: 'Tang gia' },
   cuoi: {
     palette: 'ruby', label: 'Đám Cưới', eyebrow: 'THIỆP MỜI',
     name1Label: 'Tên Chú Rể', name2Label: 'Tên Cô Dâu', showName2: true,
@@ -52,6 +56,8 @@ const EVENT_TYPES = {
 };
 
 const COLOR_PALETTES = {
+  cloud: { name: 'Xanh mây', bgFrom: '#eff7fd', bgTo: '#dae9f6', accent: '#245370', text: '#173e58', sub: '#315975' },
+  paper: { name: 'Trắng ngà', bgFrom: '#f8f5ee', bgTo: '#ebe6db', accent: '#494640', text: '#252520', sub: '#494640' },
   ruby:       { name: 'Đỏ Ruby',        bgFrom: '#3f0f15', bgTo: '#2b0a0e', accent: '#e9c26e', text: '#fdf6ea', sub: 'rgba(253,246,234,0.85)' },
   gold:       { name: 'Vàng Gold',      bgFrom: '#6b4a12', bgTo: '#3d2a08', accent: '#fdf6ea', text: '#fdf6ea', sub: 'rgba(253,246,234,0.85)' },
   pastel:     { name: 'Hồng Pastel',    bgFrom: '#fdf1f4', bgTo: '#f5d8e0', accent: '#c77b96', text: '#7a2f45', sub: 'rgba(122,47,69,0.75)' },
@@ -71,53 +77,54 @@ const LAYOUT_STYLES = {
 };
 
 const CATEGORIES = [
-  { key: 'all', label: 'Tất cả', short: '' },
-  { key: 'cuoihoi', label: '💍 Cưới & Ăn Hỏi', short: 'Cưới & Ăn Hỏi' },
-  { key: 'thoinoisinhnhat', label: '🎂 Thôi Nôi & Sinh Nhật', short: 'Thôi Nôi & Sinh Nhật' },
-  { key: 'congty', label: '🏢 Tiệc Công Ty', short: 'Tiệc Công Ty' },
-  { key: 'sukien', label: '🎉 Tân Gia & Khai Trương', short: 'Tân Gia & Khai Trương' },
-  { key: 'tangle', label: '🕯️ Tang Lễ & Giỗ Chạp', short: 'Tang Lễ & Giỗ Chạp' }
-];
+  ['all', 'Tất cả'], ['cuoihoi', 'Cưới hỏi'], ['treem', 'Sinh nhật & thôi nôi'],
+  ['congty', 'Tất niên & tân niên'], ['sukien', 'Sự kiện & khai trương'],
+  ['giadinh', 'Tân gia'], ['tuongniem', 'Đám giỗ & ma chay']
+].map(([key, label]) => ({ key, label }));
 
-// Danh sách mẫu thiệp cho thư viện chọn mẫu. Mỗi mẫu = 1 tổ hợp loại thiệp +
-// màu + kiểu trình bày có sẵn. Trường "thumbnail" hiện để trống (null) nên
-// gallery tự vẽ bản xem trước "sống" bằng đúng hệ màu/kiểu chữ thật của
-// thiệp. KHI CÓ ẢNH MẪU THIẾT KẾ RIÊNG: chỉ cần điền đường dẫn ảnh vào
-// "thumbnail" (ví dụ: 'assets/img/templates/cuoi-ruby.jpg') — ảnh đó sẽ tự
-// động thay thế bản xem trước, không cần sửa gì khác.
 const TEMPLATES = [
-  { id: 'cuoi-ruby',        type: 'cuoi',       palette: 'ruby',       layout: 'classic', category: 'cuoihoi',          name: 'Cổ Điển — Đỏ Ruby',        desc: 'Sang trọng, ấm cúng, tông đỏ ruby ánh vàng truyền thống.', sample1: 'Văn A', sample2: 'Thị B', thumbnail: null },
-  { id: 'cuoi-ivory',       type: 'cuoi',       palette: 'ivory',      layout: 'floral',  category: 'cuoihoi',          name: 'Hoa Văn — Kem Thanh Lịch', desc: 'Nền kem nhẹ nhàng, hoạ tiết góc tinh tế, hiện đại.',       sample1: 'Văn A', sample2: 'Thị B', thumbnail: null },
-  { id: 'hoi-terracotta',   type: 'hoi',        palette: 'terracotta', layout: 'classic', category: 'cuoihoi',          name: 'Lễ Ăn Hỏi — Cam Đất',      desc: 'Tông cam đất ấm áp, phong cách truyền thống.',             sample1: 'Văn A', sample2: 'Thị B', thumbnail: null },
-  { id: 'thoinoi-pastel',   type: 'thoinoi',    palette: 'pastel',     layout: 'floral',  category: 'thoinoisinhnhat',  name: 'Thôi Nôi — Hồng Pastel',   desc: 'Dịu dàng, đáng yêu, phù hợp cho bé trai lẫn bé gái.',      sample1: 'Bé Bin', sample2: '', thumbnail: null },
-  { id: 'sinhnhat-gold',    type: 'sinhnhat',   palette: 'gold',       layout: 'classic', category: 'thoinoisinhnhat',  name: 'Sinh Nhật — Vàng Rực Rỡ',  desc: 'Nổi bật, vui tươi, hợp mọi lứa tuổi.',                     sample1: 'Minh Khuê', sample2: '', thumbnail: null },
-  { id: 'sinhnhat-lavender',type: 'sinhnhat',   palette: 'lavender',   layout: 'minimal', category: 'thoinoisinhnhat',  name: 'Sinh Nhật — Tím Lavender', desc: 'Phong cách tối giản, hiện đại, thanh lịch.',               sample1: 'Minh Khuê', sample2: '', thumbnail: null },
-  { id: 'congty-noir',      type: 'congty',     palette: 'noir',       layout: 'classic', category: 'congty',           name: 'Gala Cuối Năm — Đen Sang Trọng', desc: 'Trang trọng, chuyên nghiệp cho tiệc tổng kết, gala công ty.', sample1: 'Công Ty ABC', sample2: '', thumbnail: null },
-  { id: 'congty-royal',     type: 'congty',     palette: 'royal',      layout: 'minimal', category: 'congty',           name: 'Hội Nghị — Xanh Hoàng Gia', desc: 'Hiện đại, tối giản cho hội nghị, team building.',         sample1: 'Công Ty ABC', sample2: '', thumbnail: null },
-  { id: 'tangia-jade',      type: 'tangia',     palette: 'jade',       layout: 'classic', category: 'sukien',           name: 'Tân Gia — Xanh Ngọc',      desc: 'Tươi mới, mang ý nghĩa an khang thịnh vượng.',             sample1: 'Gia Đình Anh Khoa', sample2: '', thumbnail: null },
-  { id: 'khaitruong-royal', type: 'khaitruong', palette: 'royal',      layout: 'classic', category: 'sukien',           name: 'Khai Trương — Hoàng Gia',  desc: 'Sang trọng, chuyên nghiệp cho cửa hàng/công ty mới.',      sample1: 'Cửa Hàng ABC', sample2: '', thumbnail: null },
-  { id: 'khaitruong-noir',  type: 'khaitruong', palette: 'noir',       layout: 'minimal', category: 'sukien',           name: 'Khai Trương — Đen Sang Trọng', desc: 'Tối giản, đẳng cấp, hiện đại.',                        sample1: 'Công Ty XYZ', sample2: '', thumbnail: null },
-  { id: 'damgio-solemn',    type: 'damgio',     palette: 'solemn',     layout: 'minimal', category: 'tangle',           name: 'Đám Giỗ — Xám Trang Nghiêm', desc: 'Trang nghiêm, thanh tịnh, phù hợp lễ giỗ, tưởng niệm.',   sample1: 'Cụ Nguyễn Văn C', sample2: '', thumbnail: null },
-  { id: 'damgio-ivory',     type: 'damgio',     palette: 'ivory',      layout: 'minimal', category: 'tangle',           name: 'Giỗ Chạp — Kem Thanh Nhã', desc: 'Nhẹ nhàng, ấm cúng cho ngày giỗ gia tiên.',                sample1: 'Cụ Nguyễn Văn C', sample2: '', thumbnail: null }
-];
+  ['hien-hoa', 'cuoi', 'ivory', 'floral', 'cuoihoi', 'Hiên hoa', 'Minh Khang', 'Ngọc Anh'],
+  ['may-xanh', 'thoinoi', 'cloud', 'minimal', 'treem', 'Mây xanh', 'Bé Tiểu Vy'],
+  ['dem-vang', 'tatnien', 'noir', 'classic', 'congty', 'Đêm vàng', 'Công ty An Phúc'],
+  ['giay-nga', 'tang', 'paper', 'minimal', 'tuongniem', 'Giấy ngà', 'Nguyễn Văn Minh'],
+  ['song-hy', 'cuoi', 'ruby', 'classic', 'cuoihoi', 'Song hỷ', 'Quốc Anh', 'Thảo Nguyên'],
+  ['nang-dat', 'hoi', 'terracotta', 'floral', 'cuoihoi', 'Nắng đất', 'Gia Huy', 'Minh Thư'],
+  ['vuon-keo', 'sinhnhat', 'pastel', 'floral', 'treem', 'Vườn kẹo', 'Bé Khánh Linh'],
+  ['tiec-sao', 'sinhnhat', 'lavender', 'minimal', 'treem', 'Tiệc sao', 'Minh Khuê'],
+  ['xuan-sang', 'tannien', 'ruby', 'floral', 'congty', 'Xuân sang', 'Công ty Bình An'],
+  ['xanh-dem', 'congty', 'royal', 'minimal', 'congty', 'Xanh đêm', 'Họp mặt công ty'],
+  ['anh-den', 'sukien', 'royal', 'classic', 'sukien', 'Ánh đèn', 'Lễ ra mắt sản phẩm'],
+  ['ngay-moi', 'khaitruong', 'terracotta', 'minimal', 'sukien', 'Ngày mới', 'Lễ khai trương'],
+  ['hien-nha', 'tangia', 'jade', 'classic', 'giadinh', 'Hiên nhà', 'Gia đình anh Khoa'],
+  ['nha-moi', 'tangia', 'ivory', 'minimal', 'giadinh', 'Nhà mới', 'Gia đình chị Hạnh'],
+  ['nho-ve', 'damgio', 'paper', 'classic', 'tuongniem', 'Nhớ về', 'Nguyễn Văn Minh'],
+  ['lang', 'damgio', 'solemn', 'minimal', 'tuongniem', 'Lặng', 'Trần Thị Hòa']
+].map(([id, type, palette, layout, category, name, sample1, sample2]) =>
+  ({ id, type, palette, layout, category, name, sample1, sample2 })
+);
+
+const EVENT_MOTIFS = {
+  cuoi: '囍', hoi: '囍', thoinoi: '☁', sinhnhat: '✦', tangia: '◇', khaitruong: '✧',
+  congty: '✦', tatnien: '✦', tannien: '❋', sukien: '◇', tang: '◇', damgio: '◇'
+};
+const DRAFT_KEY = 'tgf-invitation-draft';
+const FIELDS = ['name1', 'name2', 'eventDate', 'eventTime', 'venue', 'address', 'message', 'hostName', 'guestName', 'contact', 'eventNotes'];
+const el = id => document.getElementById(id);
+const own = (record, key, fallback) => Object.hasOwn(record, key) ? key : fallback;
 
 const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
-const ORNAMENT_TOP = '<svg class="invite-card__ornament" viewBox="0 0 200 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 20 H74 M126 20 H200"/><circle cx="100" cy="20" r="13"/><path d="M100 9 V31 M89 20 H111" stroke-width="0.8" opacity="0.6"/></svg>';
-const ORNAMENT_BOTTOM = '<svg class="invite-card__ornament invite-card__ornament--bottom" viewBox="0 0 200 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 20 H74 M126 20 H200"/><circle cx="100" cy="20" r="6"/></svg>';
 const CORNER_FLOURISH = '<svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M2 2 V20 M2 2 H20"/><path d="M2 2 C 14 4, 20 10, 22 22" stroke-width="0.8" opacity="0.7"/><circle cx="9" cy="9" r="1.6" fill="currentColor" stroke="none"/></svg>';
 
-const MAX_PHOTO_DIM = 220;
+const MAX_PHOTO_DIM = 480;
 const PHOTO_QUALITY = 0.65;
-const AI_FREE_LIMIT = 3;
-const AI_COUNT_KEY = 'tgf_ai_generate_count';
 const PHOTO_DATA_RE = /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/;
 
 let currentType = 'cuoi';
 let currentPalette = 'ruby';
 let currentLayout = 'classic';
 let currentPhotoData = null;
-let currentAIBackground = null;
+let photoRequest = 0;
 let currentCategory = 'all';
 let demoTplId = null;
 
@@ -133,9 +140,10 @@ function isValidPhotoData(str) {
 }
 
 function formatDateVN(dateStr, timeStr) {
-  if (!dateStr) return '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return '';
+  if (timeStr && !/^([01]\d|2[0-3]):[0-5]\d$/.test(timeStr)) return '';
   const d = new Date(dateStr + 'T' + (timeStr || '00:00'));
-  if (isNaN(d)) return '';
+  if (isNaN(d) || new Intl.DateTimeFormat('sv-SE').format(d) !== dateStr) return '';
   const wd = WEEKDAYS[d.getDay()];
   const dd = String(d.getDate()).padStart(2, '0');
   const mm = String(d.getMonth() + 1).padStart(2, '0');
@@ -220,18 +228,18 @@ function renderCardHTML(data) {
 
   return `
     ${cornersHTML}
-    ${ORNAMENT_TOP}
+    <span class="invite-card__motif" aria-hidden="true">${EVENT_MOTIFS[data.type]}</span>
     ${photoHTML}
     <span class="invite-card__eyebrow">${escapeHtml(cfg.eyebrow)}</span>
     <h2 class="invite-card__title">${title}</h2>
+    ${data.guestName ? `<p class="invite-card__guest">Kính mời ${escapeHtml(data.guestName)}</p>` : ''}
     <p class="invite-card__message">${escapeHtml(msg)}</p>
     <div class="invite-card__divider" aria-hidden="true"></div>
     ${dateStr ? `<div class="invite-card__datetime">${escapeHtml(dateStr)}</div>` : ''}
     ${data.venue ? `<div class="invite-card__venue">${escapeHtml(data.venue)}</div>` : ''}
     ${data.address ? `<div class="invite-card__address">${escapeHtml(data.address)}</div>` : ''}
+    ${data.eventNotes ? `<p class="invite-card__notes">${escapeHtml(data.eventNotes)}</p>` : ''}
     ${host ? `<div class="invite-card__host">${escapeHtml(host)}</div>` : ''}
-    ${ORNAMENT_BOTTOM}
-    <div class="invite-card__brand">Thiệp được tạo bởi <a href="index.html" target="_blank" rel="noopener">Thiên Gia Food</a></div>
   `;
 }
 
@@ -247,17 +255,6 @@ function applyPaletteAndLayout(card, paletteKey, layoutKey) {
   card.classList.add(`layout-${layout}`);
 }
 
-function applyAIBackground(card) {
-  if (currentAIBackground) {
-    card.style.backgroundImage = `url(${currentAIBackground})`;
-    card.classList.add('has-ai-bg');
-  } else {
-    card.style.backgroundImage = '';
-    card.classList.remove('has-ai-bg');
-  }
-}
-
-/* ===== CARD RENDER (Canvas → tải ảnh) ===== */
 function drawGradientBg(ctx, th, W, H) {
   const grad = ctx.createLinearGradient(0, 0, W, H);
   grad.addColorStop(0, th.bgFrom);
@@ -266,168 +263,111 @@ function drawGradientBg(ctx, th, W, H) {
   ctx.fillRect(0, 0, W, H);
 }
 
-async function drawCardToCanvas(canvas, data, aiBg) {
-  if (document.fonts && document.fonts.ready) {
-    try { await document.fonts.ready; } catch (e) { /* ignore */ }
-  }
-  const cfg = EVENT_TYPES[data.type] || EVENT_TYPES.cuoi;
-  const th = COLOR_PALETTES[data.palette] || COLOR_PALETTES[cfg.palette] || COLOR_PALETTES.ruby;
-  const layout = data.layout || 'classic';
+async function drawCardToCanvas(canvas, data) {
+  await document.fonts.ready;
+  const cfg = EVENT_TYPES[data.type];
+  const palette = COLOR_PALETTES[data.palette];
   const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  ctx.clearRect(0, 0, W, H);
+  const width = canvas.width;
+  const rows = [];
+  const addText = (text, font, color, lineHeight, gap) => {
+    if (!text) return;
+    ctx.font = font;
+    const lines = String(text).split(/\r?\n/).flatMap(part => wrapText(ctx, part, width - 176));
+    if (lines.length) rows.push({ lines, font, color, lineHeight, gap });
+  };
+  addText(EVENT_MOTIFS[data.type], '60px Georgia, serif', palette.accent, 76, 25);
+  const photo = isValidPhotoData(data.photo) ? await loadImage(data.photo).catch(() => null) : null;
+  if (photo) rows.push({ photo, lineHeight: 216, gap: 36 });
+  addText(cfg.eyebrow, '700 24px "Be Vietnam Pro", sans-serif', palette.accent, 34, 22);
+  addText([data.name1, cfg.showName2 ? data.name2 : ''].filter(Boolean).join(' & '),
+    '700 70px "Playfair Display", serif', palette.text, 96, 26);
+  addText(data.guestName && `Kính mời ${data.guestName}`,
+    '600 30px "Be Vietnam Pro", sans-serif', palette.text, 44, 18);
+  addText(data.message || cfg.defaultMsg, '36px "Playfair Display", serif', palette.sub, 54, 32);
+  rows.push({ divider: true, lineHeight: 1, gap: 34 });
+  addText(formatDateVN(data.eventDate, data.eventTime), '700 32px "Be Vietnam Pro", sans-serif', palette.text, 48, 10);
+  addText(data.venue, '600 28px "Be Vietnam Pro", sans-serif', palette.text, 40, 6);
+  addText(data.address, '27px "Be Vietnam Pro", sans-serif', palette.sub, 41, 20);
+  addText(data.eventNotes, '25px "Be Vietnam Pro", sans-serif', palette.sub, 39, 18);
+  addText(data.hostName || cfg.defaultHost, '35px "Playfair Display", serif', palette.accent, 50, 0);
 
-  let usedAIBg = false;
-  if (aiBg) {
-    try {
-      const bgImg = await loadImage(aiBg);
-      drawImageCover(ctx, bgImg, 0, 0, W, H);
-      ctx.fillStyle = 'rgba(20,8,8,0.45)';
-      ctx.fillRect(0, 0, W, H);
-      usedAIBg = true;
-    } catch (e) {
-      drawGradientBg(ctx, th, W, H);
+  const rowHeight = row => (row.lines?.length || 1) * row.lineHeight + row.gap;
+  const contentHeight = rows.reduce((sum, row) => sum + rowHeight(row), 0);
+  canvas.height = Math.max(1400, contentHeight + 190);
+  drawGradientBg(ctx, palette, width, canvas.height);
+  ctx.strokeStyle = palette.accent;
+  ctx.lineWidth = data.layout === 'classic' ? 3 : 1;
+  ctx.strokeRect(30, 30, width - 60, canvas.height - 60);
+  if (data.layout === 'floral') {
+    ctx.lineWidth = 2;
+    for (const [x, cornerY, direction] of [[48, 48, 1], [width - 48, canvas.height - 48, -1]]) {
+      ctx.save();
+      ctx.translate(x, cornerY);
+      ctx.scale(direction, direction);
+      ctx.beginPath();
+      ctx.moveTo(0, 110);
+      ctx.quadraticCurveTo(9, 35, 110, 0);
+      ctx.moveTo(19, 57);
+      ctx.quadraticCurveTo(45, 52, 58, 19);
+      ctx.stroke();
+      ctx.restore();
     }
-  } else {
-    drawGradientBg(ctx, th, W, H);
   }
-
-  const textColor = usedAIBg ? '#fdf6ea' : th.text;
-  const subColor = usedAIBg ? 'rgba(253,246,234,0.88)' : th.sub;
-  const accentColor = usedAIBg ? '#f6e3a3' : th.accent;
-
-  if (layout !== 'minimal') {
-    ctx.strokeStyle = accentColor;
-    ctx.lineWidth = layout === 'floral' ? 1.5 : 3;
-    ctx.globalAlpha = layout === 'floral' ? 0.6 : 1;
-    ctx.strokeRect(40, 40, W - 80, H - 80);
-    ctx.globalAlpha = 1;
-    if (layout === 'classic') {
-      ctx.lineWidth = 1;
-      ctx.strokeRect(58, 58, W - 116, H - 116);
-    }
-  }
-
+  if (data.layout !== 'minimal') ctx.strokeRect(48, 48, width - 96, canvas.height - 96);
   ctx.textAlign = 'center';
-  let y = H * 0.13;
-
-  if (isValidPhotoData(data.photo)) {
-    try {
-      const photoImg = await loadImage(data.photo);
-      const r = 78;
-      const cx = W / 2, cy = y + r;
+  ctx.textBaseline = 'middle';
+  let y = (canvas.height - contentHeight) / 2;
+  for (const row of rows) {
+    if (row.photo) {
+      const size = row.lineHeight;
+      const left = (width - size) / 2;
       ctx.save();
       ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.closePath();
+      ctx.roundRect(left, y, size, size, [size / 2, size / 2, 12, 12]);
       ctx.clip();
-      drawImageCover(ctx, photoImg, cx - r, cy - r, r * 2, r * 2);
+      drawImageCover(ctx, row.photo, left, y, size, size);
       ctx.restore();
-      ctx.strokeStyle = accentColor;
-      ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-      y = cy + r + 46;
-    } catch (e) { /* ảnh lỗi, bỏ qua */ }
+    } else if (row.divider) {
+      ctx.fillStyle = palette.accent;
+      ctx.fillRect(width / 2 - 49, y, 98, 2);
+    } else {
+      ctx.font = row.font;
+      ctx.fillStyle = row.color;
+      row.lines.forEach((line, index) => ctx.fillText(line, width / 2, y + (index + 0.5) * row.lineHeight, width - 176));
+    }
+    y += rowHeight(row);
   }
-
-  ctx.fillStyle = accentColor;
-  ctx.font = '600 22px "Be Vietnam Pro", sans-serif';
-  ctx.fillText(cfg.eyebrow.split('').join('  '), W / 2, y);
-  y += 66;
-
-  const title = (cfg.showName2 && data.name2) ? `${data.name1 || '...'}   &   ${data.name2}` : (data.name1 || cfg.label);
-  ctx.fillStyle = textColor;
-  ctx.font = '800 56px "Playfair Display", serif';
-  wrapText(ctx, title, W - 180).forEach(line => { ctx.fillText(line, W / 2, y); y += 68; });
-  y += 20;
-
-  ctx.font = 'italic 400 25px "Playfair Display", serif';
-  ctx.fillStyle = subColor;
-  const msg = data.message || cfg.defaultMsg;
-  wrapText(ctx, msg, W - 240).forEach(line => { ctx.fillText(line, W / 2, y); y += 34; });
-  y += 28;
-
-  ctx.strokeStyle = accentColor;
-  ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(W / 2 - 60, y); ctx.lineTo(W / 2 + 60, y); ctx.stroke();
-  y += 50;
-
-  const dateStr = formatDateVN(data.eventDate, data.eventTime);
-  if (dateStr) {
-    ctx.font = '700 28px "Be Vietnam Pro", sans-serif';
-    ctx.fillStyle = textColor;
-    ctx.fillText(dateStr, W / 2, y);
-    y += 44;
-  }
-
-  if (data.venue) {
-    ctx.font = '600 24px "Be Vietnam Pro", sans-serif';
-    ctx.fillStyle = textColor;
-    ctx.fillText(data.venue, W / 2, y);
-    y += 36;
-  }
-
-  if (data.address) {
-    ctx.font = '400 21px "Be Vietnam Pro", sans-serif';
-    ctx.fillStyle = subColor;
-    wrapText(ctx, data.address, W - 220).forEach(line => { ctx.fillText(line, W / 2, y); y += 28; });
-    y += 6;
-  }
-
-  const host = data.hostName || cfg.defaultHost;
-  if (host) {
-    y += 20;
-    ctx.font = 'italic 400 23px "Playfair Display", serif';
-    ctx.fillStyle = accentColor;
-    ctx.fillText(host, W / 2, y);
-  }
-
-  ctx.font = '500 17px "Be Vietnam Pro", sans-serif';
-  ctx.fillStyle = subColor;
-  ctx.fillText('Được tạo bởi Thiên Gia Food · Đặt tiệc tại nhà trọn gói', W / 2, H - 60);
 }
 
-/* ===== FORM / STATE ===== */
 function collectFormData() {
-  const data = {
-    type: currentType,
-    palette: currentPalette,
-    layout: currentLayout,
-    name1: document.getElementById('name1').value.trim(),
-    name2: document.getElementById('name2').value.trim(),
-    eventDate: document.getElementById('eventDate').value,
-    eventTime: document.getElementById('eventTime').value,
-    venue: document.getElementById('venue').value.trim(),
-    address: document.getElementById('address').value.trim(),
-    message: document.getElementById('message').value.trim(),
-    hostName: document.getElementById('hostName').value.trim()
-  };
+  const data = { type: currentType, palette: currentPalette, layout: currentLayout };
+  for (const field of FIELDS) data[field] = el(field).value.trim();
   if (currentPhotoData) data.photo = currentPhotoData;
   return data;
 }
 
 function updatePreview() {
-  const data = collectFormData();
-  const card = document.getElementById('inviteCard');
-  card.innerHTML = renderCardHTML(data);
+  const card = el('inviteCard');
+  card.innerHTML = renderCardHTML(collectFormData());
   applyPaletteAndLayout(card);
-  applyAIBackground(card);
 }
 
-function buildTypeGrid() {
-  const grid = document.getElementById('typeGrid');
-  grid.innerHTML = Object.entries(EVENT_TYPES).map(([key, cfg]) =>
-    `<button type="button" class="invite-type-btn" data-type="${key}">${cfg.label}</button>`
-  ).join('');
-  grid.querySelectorAll('.invite-type-btn').forEach(btn => {
-    btn.addEventListener('click', () => selectType(btn.dataset.type));
-  });
+function saveDraft() {
+  updatePreview();
+  el('shareResult').hidden = true;
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(collectFormData()));
+    el('draftStatus').textContent = 'Bản nháp được lưu trên thiết bị này.';
+  } catch {
+    el('draftStatus').textContent = 'Trình duyệt không lưu được bản nháp.';
+  }
 }
 
 function buildPaletteGrid() {
   const grid = document.getElementById('paletteGrid');
   grid.innerHTML = Object.entries(COLOR_PALETTES).map(([key, pal]) =>
-    `<button type="button" class="invite-palette-btn" data-palette="${key}" title="${pal.name}" style="background:linear-gradient(135deg, ${pal.bgFrom}, ${pal.bgTo})"></button>`
+    `<button type="button" class="invite-palette-btn" data-palette="${key}" title="${pal.name}" aria-label="${pal.name}" style="background:linear-gradient(135deg, ${pal.bgFrom}, ${pal.bgTo})"></button>`
   ).join('');
   grid.querySelectorAll('.invite-palette-btn').forEach(btn => {
     btn.addEventListener('click', () => selectPalette(btn.dataset.palette));
@@ -444,75 +384,95 @@ function buildLayoutGrid() {
   });
 }
 
+function markSelected(selector, key, value) {
+  document.querySelectorAll(selector).forEach(button => {
+    const active = button.dataset[key] === value;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+
 function selectPalette(key) {
   currentPalette = key;
-  document.querySelectorAll('.invite-palette-btn').forEach(b => b.classList.toggle('is-active', b.dataset.palette === key));
-  updatePreview();
+  markSelected('.invite-palette-btn', 'palette', key);
+  saveDraft();
 }
 
 function selectLayout(key) {
   currentLayout = key;
-  document.querySelectorAll('.invite-layout-btn').forEach(b => b.classList.toggle('is-active', b.dataset.layout === key));
-  updatePreview();
+  markSelected('.invite-layout-btn', 'layout', key);
+  saveDraft();
 }
 
-function applyTypeUI(key) {
-  const cfg = EVENT_TYPES[key];
-  document.getElementById('name1Label').textContent = cfg.name1Label;
-  document.getElementById('name2Group').style.display = cfg.showName2 ? '' : 'none';
-  document.getElementById('message').placeholder = cfg.defaultMsg;
-  document.getElementById('hostName').placeholder = cfg.defaultHost || 'VD: Gia đình...';
-  document.getElementById('shareResult').hidden = true;
-  currentAIBackground = null;
-  document.getElementById('btnResetAI').hidden = true;
-  document.getElementById('aiStatus').textContent = '';
+function applySelections() {
+  const cfg = EVENT_TYPES[currentType];
+  el('eventType').value = currentType;
+  el('name1Label').textContent = cfg.name1Label;
+  el('name1').placeholder = cfg.name1Label;
+  el('name2Group').hidden = !cfg.showName2;
+  el('name2').required = Boolean(cfg.showName2);
+  el('name2').disabled = !cfg.showName2;
+  el('message').placeholder = cfg.defaultMsg;
+  el('hostName').placeholder = cfg.defaultHost || 'VD: Gia đình';
+  const noteLabels = {
+    tang: 'Thông tin lễ viếng hoặc lễ tiễn đưa',
+    damgio: 'Ngày âm lịch hoặc lưu ý',
+    cuoi: 'Lịch lễ cưới hoặc lưu ý',
+    hoi: 'Lịch lễ ăn hỏi hoặc lưu ý',
+    tatnien: 'Lịch chương trình hoặc lưu ý',
+    tannien: 'Lịch chương trình hoặc lưu ý',
+    congty: 'Lịch chương trình hoặc lưu ý',
+    sukien: 'Lịch chương trình hoặc lưu ý'
+  };
+  el('eventNotesLabel').textContent = `${noteLabels[currentType] || 'Ghi chú cho khách'} (tùy chọn)`;
+  markSelected('.invite-palette-btn', 'palette', currentPalette);
+  markSelected('.invite-layout-btn', 'layout', currentLayout);
 }
 
 function selectType(key) {
   currentType = key;
-  document.querySelectorAll('.invite-type-btn').forEach(b => b.classList.toggle('is-active', b.dataset.type === key));
-  applyTypeUI(key);
-  const cfg = EVENT_TYPES[key];
-  selectPalette(cfg.palette);
-  selectLayout('classic');
+  currentPalette = EVENT_TYPES[key].palette;
+  currentLayout = TEMPLATES.find(template => template.type === key)?.layout || 'classic';
+  applySelections();
 }
 
-/* ===== THƯ VIỆN MẪU (gallery) ===== */
 function buildCategoryPills() {
-  const wrap = document.getElementById('categoryPills');
-  wrap.innerHTML = CATEGORIES.map(c => `<button type="button" class="invite-pill" data-cat="${c.key}">${c.label}</button>`).join('');
-  wrap.querySelectorAll('.invite-pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      currentCategory = btn.dataset.cat;
-      wrap.querySelectorAll('.invite-pill').forEach(b => b.classList.toggle('is-active', b === btn));
-      renderGallery();
-    });
+  const wrap = el('categoryPills');
+  wrap.innerHTML = CATEGORIES.map(c =>
+    `<button type="button" class="invite-pill" data-cat="${c.key}">${c.label}</button>`
+  ).join('');
+  wrap.addEventListener('click', event => {
+    const button = event.target.closest('[data-cat]');
+    if (!button) return;
+    currentCategory = button.dataset.cat;
+    markSelected('.invite-pill', 'cat', currentCategory);
+    renderGallery();
   });
-  wrap.querySelector('[data-cat="all"]').classList.add('is-active');
+  markSelected('.invite-pill', 'cat', currentCategory);
 }
 
-function sampleDataFor(tpl) {
+function sampleDataFor(tpl, thumbnail = false) {
   return {
     type: tpl.type, palette: tpl.palette, layout: tpl.layout,
-    name1: tpl.sample1 || '', name2: tpl.sample2 || '',
-    eventDate: '', eventTime: '', venue: '', address: '', message: '', hostName: ''
+    name1: tpl.sample1, name2: tpl.sample2, eventDate: thumbnail ? '' : '2027-01-16',
+    eventTime: '18:00', venue: thumbnail ? '' : 'Địa điểm tổ chức', message: thumbnail ? ' ' : '',
+    hostName: thumbnail ? ' ' : ''
   };
 }
 
 function templateCardHTML(tpl) {
-  const cat = CATEGORIES.find(c => c.key === tpl.category);
-  const thumb = tpl.thumbnail
-    ? `<img class="template-card__thumb-img" src="${tpl.thumbnail}" alt="${escapeHtml(tpl.name)}">`
-    : `<div class="invite-card invite-card--thumb" data-thumb="${tpl.id}" aria-hidden="true"></div>`;
   return `
     <article class="template-card">
-      <div class="template-card__thumb-wrap">${thumb}</div>
-      <span class="template-card__badge">${escapeHtml(cat ? cat.short : '')}</span>
-      <h3 class="template-card__name">${escapeHtml(tpl.name)}</h3>
-      <p class="template-card__desc">${escapeHtml(tpl.desc)}</p>
+      <div class="template-card__thumb-wrap">
+        <div class="invite-card invite-card--thumb" data-thumb="${tpl.id}" inert aria-hidden="true"></div>
+      </div>
+      <div class="template-card__caption">
+        <h3 class="template-card__name">${tpl.name}</h3>
+        <p>${EVENT_TYPES[tpl.type].label}</p>
+      </div>
       <div class="template-card__actions">
-        <button type="button" class="btn btn--outline" data-demo="${tpl.id}">👁 Xem Demo</button>
-        <button type="button" class="btn btn--primary" data-use="${tpl.id}">Dùng Mẫu Này</button>
+        <button type="button" class="btn btn--outline" data-demo="${tpl.id}" aria-label="Xem mẫu ${tpl.name}">Xem mẫu</button>
+        <button type="button" class="btn btn--primary" data-use="${tpl.id}" aria-label="Dùng mẫu ${tpl.name}">Dùng mẫu</button>
       </div>
     </article>
   `;
@@ -524,10 +484,9 @@ function renderGallery() {
   grid.innerHTML = list.map(templateCardHTML).join('');
 
   list.forEach(tpl => {
-    if (tpl.thumbnail) return;
     const holder = grid.querySelector(`[data-thumb="${tpl.id}"]`);
     if (!holder) return;
-    holder.innerHTML = renderCardHTML(sampleDataFor(tpl));
+    holder.innerHTML = renderCardHTML(sampleDataFor(tpl, true));
     applyPaletteAndLayout(holder, tpl.palette, tpl.layout);
   });
 
@@ -539,16 +498,11 @@ function useTemplate(id) {
   const tpl = TEMPLATES.find(t => t.id === id);
   if (!tpl) return;
   currentType = tpl.type;
-  document.querySelectorAll('.invite-type-btn').forEach(b => b.classList.toggle('is-active', b.dataset.type === tpl.type));
-  applyTypeUI(tpl.type);
   currentPalette = tpl.palette;
   currentLayout = tpl.layout;
-  document.querySelectorAll('.invite-palette-btn').forEach(b => b.classList.toggle('is-active', b.dataset.palette === tpl.palette));
-  document.querySelectorAll('.invite-layout-btn').forEach(b => b.classList.toggle('is-active', b.dataset.layout === tpl.layout));
-  updatePreview();
+  applySelections();
   showCreateMode();
-  const n1 = document.getElementById('name1');
-  if (n1) n1.focus();
+  if (FIELDS.some(field => el(field).value) || currentPhotoData) saveDraft();
 }
 
 function showDemo(id) {
@@ -559,36 +513,47 @@ function showDemo(id) {
   card.innerHTML = renderCardHTML(sampleDataFor(tpl));
   card.className = 'invite-card invite-card--large';
   applyPaletteAndLayout(card, tpl.palette, tpl.layout);
-  document.getElementById('demoModal').hidden = false;
+  el('demoModal').showModal();
 }
 
 function closeDemo() {
-  document.getElementById('demoModal').hidden = true;
+  el('demoModal').close();
   demoTplId = null;
 }
 
 function showCreateMode() {
   document.getElementById('galleryMode').hidden = true;
   document.getElementById('createMode').hidden = false;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  updatePreview();
+  el('shareResult').hidden = true;
+  window.scrollTo(0, 0);
+  el('editorTitle').focus({ preventScroll: true });
 }
 
 function showGalleryMode() {
   document.getElementById('createMode').hidden = true;
   document.getElementById('galleryMode').hidden = false;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.body.classList.remove('invite-editor-page');
+  restoreResumeButton();
+  el('mau-thiep').scrollIntoView();
 }
 
 /* ===== ẢNH CÁ NHÂN ===== */
 function handlePhotoInput(e) {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
-  if (!file.type.startsWith('image/')) { showToast('Vui lòng chọn file ảnh.'); return; }
+  const request = ++photoRequest;
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 15 * 1024 * 1024) {
+    e.target.value = '';
+    showToast('Vui lòng chọn ảnh JPG, PNG hoặc WebP từ 15 MB trở xuống.');
+    return;
+  }
 
   const reader = new FileReader();
   reader.onload = (ev) => {
     const img = new Image();
     img.onload = () => {
+      if (request !== photoRequest) return;
       const canvas = document.createElement('canvas');
       let { width, height } = img;
       const scale = Math.min(1, MAX_PHOTO_DIM / Math.max(width, height));
@@ -597,13 +562,14 @@ function handlePhotoInput(e) {
       canvas.width = width; canvas.height = height;
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, width, height);
-      currentPhotoData = canvas.toDataURL('image/jpeg', PHOTO_QUALITY);
-
-      const preview = document.getElementById('photoPreview');
-      preview.style.backgroundImage = `url(${currentPhotoData})`;
-      preview.classList.add('has-photo');
-      document.getElementById('btnRemovePhoto').hidden = false;
-      updatePreview();
+      let photo = canvas.toDataURL('image/jpeg', PHOTO_QUALITY);
+      if (!isValidPhotoData(photo)) photo = canvas.toDataURL('image/jpeg', 0.48);
+      if (!isValidPhotoData(photo)) {
+        showToast('Vui lòng chọn ảnh nhỏ hơn.');
+        return;
+      }
+      setPhoto(photo);
+      saveDraft();
     };
     img.onerror = () => showToast('Không đọc được ảnh, vui lòng thử ảnh khác.');
     img.src = ev.target.result;
@@ -611,14 +577,19 @@ function handlePhotoInput(e) {
   reader.readAsDataURL(file);
 }
 
+function setPhoto(photo) {
+  currentPhotoData = isValidPhotoData(photo) ? photo : null;
+  const preview = el('photoPreview');
+  preview.style.backgroundImage = currentPhotoData ? `url(${currentPhotoData})` : '';
+  preview.classList.toggle('has-photo', Boolean(currentPhotoData));
+  el('btnRemovePhoto').hidden = !currentPhotoData;
+}
+
 function removePhoto() {
-  currentPhotoData = null;
-  const preview = document.getElementById('photoPreview');
-  preview.style.backgroundImage = '';
-  preview.classList.remove('has-photo');
-  document.getElementById('btnRemovePhoto').hidden = true;
-  document.getElementById('photoInput').value = '';
-  updatePreview();
+  photoRequest++;
+  setPhoto(null);
+  el('photoInput').value = '';
+  saveDraft();
 }
 
 /* ===== TOAST ===== */
@@ -632,160 +603,244 @@ function showToast(message) {
 }
 
 /* ===== CHIA SẺ / TẢI ẢNH ===== */
-function onShare() {
+function validatedData() {
+  const phone = el('contact');
+  const date = el('eventDate');
+  date.setCustomValidity(date.value && !formatDateVN(date.value, el('eventTime').value) ? 'Nhập ngày và giờ hợp lệ.' : '');
+  phone.setCustomValidity('');
+  for (const field of ['name1', 'name2']) el(field).value = el(field).value.trim();
   const data = collectFormData();
-  if (!data.name1 || !data.eventDate) {
-    showToast('Vui lòng nhập tối thiểu tên và ngày tổ chức.');
-    return;
+  const normalizedContact = data.contact.replace(/[ .()-]/g, '').replace(/^\+84/, '0');
+  if (data.contact && !/^0[35789]\d{8}$/.test(normalizedContact)) {
+    phone.setCustomValidity('Nhập số Zalo Việt Nam gồm 10 chữ số.');
+    phone.closest('details').open = true;
   }
-  const encoded = encodeData(data);
-  const url = `${location.origin}${location.pathname}?d=${encoded}`;
-  const shareLink = document.getElementById('shareLink');
-  shareLink.value = url;
-  document.getElementById('shareResult').hidden = false;
-  shareLink.select();
-  if (currentAIBackground) {
-    showToast('Lưu ý: link chia sẻ dùng mẫu nền gốc — nền AI chỉ có trong ảnh tải về.');
+  if (!el('inviteForm').reportValidity()) return null;
+  data.contact = normalizedContact;
+  return data;
+}
+
+function onShare() {
+  const data = validatedData();
+  if (!data) return;
+  el('sharePhotoNote').hidden = !data.photo;
+  delete data.photo;
+  if (!EVENT_TYPES[data.type].showName2) delete data.name2;
+  const url = new URL(location.pathname, location.origin);
+  const payload = Object.fromEntries(Object.entries(data).filter(([, value]) => value));
+  url.hash = `thiep=${encodeData(payload)}`;
+  el('shareLink').value = url.href;
+  el('openShare').href = url.href;
+  el('shareResult').hidden = false;
+  el('nativeShare').hidden = typeof navigator.share !== 'function';
+  el('shareLink').focus();
+  el('shareLink').select();
+}
+
+async function onCopy() {
+  const input = el('shareLink');
+  try {
+    await navigator.clipboard.writeText(input.value);
+    showToast('Đã sao chép link thiệp.');
+  } catch {
+    input.focus();
+    input.select();
+    showToast(document.execCommand('copy') ? 'Đã sao chép link thiệp.' : 'Bạn có thể sao chép link đã chọn.');
   }
 }
 
-function onCopy() {
-  const input = document.getElementById('shareLink');
-  input.select();
-  input.setSelectionRange(0, 99999);
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(input.value)
-      .then(() => showToast('Đã sao chép link thiệp!'))
-      .catch(legacyCopy);
-  } else {
-    legacyCopy();
+async function onNativeShare() {
+  try {
+    await navigator.share({ title: 'Thiệp mời', url: el('shareLink').value });
+  } catch (error) {
+    if (error.name !== 'AbortError') showToast('Bạn có thể sao chép link để gửi.');
   }
-  function legacyCopy() {
-    try { document.execCommand('copy'); showToast('Đã sao chép link thiệp!'); }
-    catch (e) { showToast('Không sao chép được, vui lòng copy thủ công.'); }
-  }
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
 async function onDownload() {
-  const data = collectFormData();
-  const canvas = document.getElementById('renderCanvas');
-  await drawCardToCanvas(canvas, data, currentAIBackground);
-  canvas.toBlob(blob => {
-    if (!blob) { showToast('Có lỗi khi tạo ảnh, vui lòng thử lại.'); return; }
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `thiep-moi-${data.type || 'thiep'}.png`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    showToast('Đã tải ảnh thiệp!');
-  }, 'image/png');
-}
-
-/* ===== THIẾT KẾ NỀN BẰNG AI (Gemini qua /api/generate-design) ===== */
-function getAICount() { return parseInt(localStorage.getItem(AI_COUNT_KEY) || '0', 10); }
-function incAICount() { localStorage.setItem(AI_COUNT_KEY, String(getAICount() + 1)); }
-
-async function onGenerateAI() {
-  const prompt = document.getElementById('aiPrompt').value.trim();
-  const phone = document.getElementById('aiPhone').value.trim();
-  const statusEl = document.getElementById('aiStatus');
-
-  if (!phone) { statusEl.textContent = 'Vui lòng nhập số điện thoại/Zalo để nhận lượt tạo miễn phí.'; return; }
-  if (!prompt) { statusEl.textContent = 'Vui lòng mô tả phong cách bạn muốn.'; return; }
-  if (getAICount() >= AI_FREE_LIMIT) {
-    statusEl.textContent = `Bạn đã dùng hết ${AI_FREE_LIMIT} lượt tạo AI miễn phí trên trình duyệt này. Liên hệ Zalo Thiên Gia Food để được hỗ trợ thêm.`;
-    return;
-  }
-
-  const btn = document.getElementById('btnGenerateAI');
-  const originalText = btn.textContent;
-  btn.disabled = true;
-  btn.textContent = 'Đang vẽ nền AI...';
-  statusEl.textContent = '';
-
+  const data = validatedData();
+  if (!data) return;
+  const button = el('btnDownload');
+  button.disabled = true;
   try {
-    const cfg = EVENT_TYPES[currentType] || EVENT_TYPES.cuoi;
-    const resp = await fetch('/api/generate-design', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt, eventLabel: cfg.label, phone })
-    });
-    const result = await resp.json().catch(() => ({}));
-
-    if (!resp.ok) {
-      if (result.error === 'not_configured') {
-        statusEl.textContent = 'Tính năng AI chưa được kích hoạt (chưa gắn API key Gemini). Vui lòng liên hệ quản trị viên web.';
-      } else {
-        statusEl.textContent = result.message || 'Có lỗi khi tạo ảnh, vui lòng thử lại.';
-      }
-      return;
-    }
-
-    currentAIBackground = result.image;
-    incAICount();
-    document.getElementById('btnResetAI').hidden = false;
-    statusEl.textContent = `Đã tạo nền AI thành công! (còn ${Math.max(0, AI_FREE_LIMIT - getAICount())} lượt miễn phí trên trình duyệt này)`;
-    updatePreview();
-  } catch (err) {
-    statusEl.textContent = 'Không kết nối được máy chủ AI, vui lòng thử lại sau.';
+    const canvas = el('renderCanvas');
+    await drawCardToCanvas(canvas, data);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('Unable to render invitation');
+    downloadBlob(blob, `thiep-moi-${data.type}.png`);
+  } catch {
+    showToast('Chưa tạo được ảnh. Bạn thử tải lại nhé.');
   } finally {
-    btn.disabled = false;
-    btn.textContent = originalText;
+    button.disabled = false;
   }
 }
 
-function onResetAI() {
-  currentAIBackground = null;
-  document.getElementById('btnResetAI').hidden = true;
-  document.getElementById('aiStatus').textContent = '';
+function normalizeData(raw) {
+  if (!raw || typeof raw !== 'object') throw new Error('Invalid invitation');
+  const type = own(EVENT_TYPES, raw.type, 'cuoi');
+  const data = {
+    type,
+    palette: own(COLOR_PALETTES, raw.palette, EVENT_TYPES[type].palette),
+    layout: own(LAYOUT_STYLES, raw.layout, 'classic'),
+    photo: isValidPhotoData(raw.photo) ? raw.photo : null
+  };
+  for (const field of FIELDS) {
+    const limit = el(field).maxLength > 0 ? el(field).maxLength : 32;
+    data[field] = typeof raw[field] === 'string' ? raw[field].trim().slice(0, limit) : '';
+  }
+  return data;
+}
+
+function readDraft() {
+  try {
+    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY));
+    return draft ? normalizeData(draft) : null;
+  } catch {
+    return null;
+  }
+}
+
+function restoreResumeButton() {
+  el('resumeDraft').hidden = !readDraft();
+}
+
+function openDraft() {
+  const data = readDraft();
+  if (!data) return;
+  currentType = data.type;
+  currentPalette = data.palette;
+  currentLayout = data.layout;
+  for (const field of FIELDS) el(field).value = data[field];
+  setPhoto(data.photo);
+  applySelections();
+  showCreateMode();
+  el('draftStatus').textContent = 'Đã mở bản nháp trên thiết bị này.';
+}
+
+function clearDraft() {
+  if (!window.confirm('Xóa nội dung và ảnh đã lưu trong bản nháp trên thiết bị này?')) return;
+  try { localStorage.removeItem(DRAFT_KEY); } catch {}
+  photoRequest++;
+  el('inviteForm').reset();
+  el('contact').setCustomValidity('');
+  el('eventDate').setCustomValidity('');
+  setPhoto(null);
+  applySelections();
   updatePreview();
+  el('shareResult').hidden = true;
+  el('draftStatus').textContent = 'Đã xóa bản nháp.';
 }
 
-/* ===== VIEW MODE (mở qua link chia sẻ) ===== */
-function showViewMode(data) {
-  document.getElementById('galleryMode').hidden = true;
-  document.getElementById('createMode').hidden = true;
-  document.getElementById('viewMode').hidden = false;
-  const cfg = EVENT_TYPES[data.type] || EVENT_TYPES.cuoi;
-  currentPalette = (data.palette && COLOR_PALETTES[data.palette]) ? data.palette : cfg.palette;
-  currentLayout = (data.layout && LAYOUT_STYLES[data.layout]) ? data.layout : 'classic';
-  const card = document.getElementById('viewCard');
+function eventTitle(data) {
+  return [data.name1, EVENT_TYPES[data.type].showName2 ? data.name2 : ''].filter(Boolean).join(' & ') ||
+    EVENT_TYPES[data.type].label;
+}
+
+function downloadCalendar(data) {
+  const formatStamp = date => date.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const date = data.eventDate.replace(/-/g, '');
+  const stamp = formatStamp(new Date());
+  const start = data.eventTime
+    ? `DTSTART:${formatStamp(new Date(`${data.eventDate}T${data.eventTime}:00+07:00`))}`
+    : `DTSTART;VALUE=DATE:${date}`;
+  const clean = value => value.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[;,]/g, '\\$&');
+  const body = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Thien Gia Food//Thiep moi//VI',
+    'BEGIN:VEVENT', `UID:${crypto.randomUUID()}@thiengiafood.com`, `DTSTAMP:${stamp}`,
+    start, `SUMMARY:${clean(eventTitle(data))}`,
+    `LOCATION:${clean([data.venue, data.address].filter(Boolean).join(', '))}`,
+    'END:VEVENT', 'END:VCALENDAR', ''
+  ].join('\r\n');
+  downloadBlob(new Blob([body], { type: 'text/calendar;charset=utf-8' }), 'lich-du-tiec.ics');
+}
+
+function showViewMode(raw) {
+  const data = normalizeData(raw);
+  el('galleryMode').hidden = true;
+  el('viewMode').hidden = false;
+  document.body.classList.add('invite-guest-page');
+  const card = el('viewCard');
   card.innerHTML = renderCardHTML(data);
-  applyPaletteAndLayout(card);
-  const titleName = (cfg.showName2 && data.name2) ? `${data.name1} & ${data.name2}` : (data.name1 || cfg.label);
-  document.title = `${titleName} — Thiệp Mời · Thiên Gia Food`;
+  applyPaletteAndLayout(card, data.palette, data.layout);
+  document.title = `${eventTitle(data)} | Thiệp mời`;
+
+  const tools = el('guestTools');
+  const addLink = (label, url) => {
+    const link = document.createElement('a');
+    link.className = 'btn btn--outline';
+    link.textContent = label;
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    tools.append(link);
+  };
+  const place = [data.venue, data.address].filter(Boolean).join(', ');
+  if (place) addLink('Mở bản đồ', `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`);
+  if (formatDateVN(data.eventDate, data.eventTime) && /^\d{4}-\d{2}-\d{2}$/.test(data.eventDate)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn btn--outline';
+    button.textContent = 'Thêm vào lịch';
+    button.addEventListener('click', () => downloadCalendar(data));
+    tools.append(button);
+  }
+  if (/^0[35789]\d{8}$/.test(data.contact)) addLink('Xác nhận qua Zalo', `https://zalo.me/${data.contact}`);
 }
 
-/* ===== INIT ===== */
-function initCreateMode() {
-  buildTypeGrid();
+function initEditor() {
+  const select = el('eventType');
+  for (const type of ['cuoi', 'hoi', 'sinhnhat', 'thoinoi', 'tangia', 'khaitruong', 'tatnien', 'tannien', 'congty', 'sukien', 'damgio', 'tang']) {
+    select.add(new Option(EVENT_TYPES[type].label, type));
+  }
+  select.addEventListener('change', () => {
+    selectType(select.value);
+    saveDraft();
+  });
   buildPaletteGrid();
   buildLayoutGrid();
   selectType('cuoi');
-  document.getElementById('inviteForm').addEventListener('input', updatePreview);
-  document.getElementById('btnShare').addEventListener('click', onShare);
-  document.getElementById('btnCopy').addEventListener('click', onCopy);
-  document.getElementById('btnDownload').addEventListener('click', onDownload);
-  document.getElementById('photoInput').addEventListener('change', handlePhotoInput);
-  document.getElementById('btnRemovePhoto').addEventListener('click', removePhoto);
-  document.getElementById('btnGenerateAI').addEventListener('click', onGenerateAI);
-  document.getElementById('btnResetAI').addEventListener('click', onResetAI);
-  document.getElementById('btnBackGallery').addEventListener('click', showGalleryMode);
+  el('inviteForm').addEventListener('input', event => {
+    if (event.target === select || event.target.id === 'photoInput') return;
+    el('contact').setCustomValidity('');
+    el('eventDate').setCustomValidity('');
+    saveDraft();
+  });
+  el('inviteForm').addEventListener('submit', event => { event.preventDefault(); onShare(); });
+  el('btnShare').addEventListener('click', onShare);
+  el('btnCopy').addEventListener('click', onCopy);
+  el('nativeShare').addEventListener('click', onNativeShare);
+  el('btnDownload').addEventListener('click', onDownload);
+  el('photoInput').addEventListener('change', handlePhotoInput);
+  el('btnRemovePhoto').addEventListener('click', removePhoto);
+  el('btnBackGallery').addEventListener('click', showGalleryMode);
+  el('clearDraft').addEventListener('click', clearDraft);
 }
 
 function initGallery() {
   buildCategoryPills();
   renderGallery();
-  document.getElementById('btnFreeDesign').addEventListener('click', () => {
+  restoreResumeButton();
+  el('resumeDraft').addEventListener('click', openDraft);
+  el('btnFreeDesign').addEventListener('click', () => {
     selectType('cuoi');
     showCreateMode();
   });
-  document.getElementById('demoClose').addEventListener('click', closeDemo);
-  document.getElementById('demoBackdrop').addEventListener('click', closeDemo);
-  document.getElementById('demoUseBtn').addEventListener('click', () => {
+  el('demoClose').addEventListener('click', closeDemo);
+  el('demoModal').addEventListener('click', event => {
+    if (event.target === el('demoModal')) closeDemo();
+  });
+  el('demoUseBtn').addEventListener('click', () => {
     const id = demoTplId;
     closeDemo();
     if (id) useTemplate(id);
@@ -793,17 +848,21 @@ function initGallery() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const params = new URLSearchParams(location.search);
-  const encoded = params.get('d');
+  const legacy = new URLSearchParams(location.search).get('d');
+  const encoded = location.hash.startsWith('#thiep=') ? location.hash.slice(7) : legacy;
   if (encoded) {
     try {
-      const data = decodeData(encoded);
-      showViewMode(data);
+      if (encoded.length > 300000) throw new Error('Invitation link is too long');
+      showViewMode(decodeData(encoded));
       return;
-    } catch (e) {
-      /* link lỗi/hỏng -> rơi về thư viện mẫu */
+    } catch {
+      showToast('Link thiệp chưa hợp lệ. Bạn có thể chọn mẫu mới bên dưới.');
     }
   }
-  initCreateMode();
+  initEditor();
   initGallery();
+});
+window.addEventListener('hashchange', event => {
+  const isInvitation = url => new URL(url).hash.startsWith('#thiep=');
+  if (isInvitation(event.newURL) || isInvitation(event.oldURL)) location.reload();
 });
