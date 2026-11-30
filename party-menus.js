@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const cardTemplate = menu => `
     <article class="party-menu-card" id="${menu.slug}">
       ${menu.image ? `<div class="party-menu-card__media">
-        <img src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="${key === 'man' ? 1210 : 800}" loading="lazy" decoding="async">
+        <img src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="1210" loading="lazy" decoding="async">
       </div>` : ''}
       <div class="party-menu-card__body">
         <div class="party-menu-card__heading"><h3>${menu.name}</h3><p class="party-menu-card__price">${priceLabel(menu)}</p></div>
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalTemplate = menu => {
     const dishTotal = menu.dishes.reduce((total, dish) => total + dish.dishPriceNumeric, 0);
     const hasDishPrices = menu.dishes.every(dish => dish.dishPriceNumeric != null);
-    return `${menu.image ? `<img class="menu-detail__image" src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="${key === 'man' ? 1210 : 800}" decoding="async">` : ''}
+    return `${menu.image ? `<img class="menu-detail__image" src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="1210" decoding="async">` : ''}
       <div class="menu-detail__body"><div class="menu-detail__head"><h2 id="modalTitle">${menu.name}</h2><p class="menu-detail__price">${priceLabel(menu)}</p></div>
       <ol class="menu-detail__dishes">${renderDishes(menu)}</ol>
       ${hasDishPrices ? `<p class="menu-detail__total"><span>Tổng giá món tính lại</span><span>${money(dishTotal)}</span></p>` : ''}
