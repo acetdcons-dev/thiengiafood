@@ -591,7 +591,10 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; color: var(
 
 /* ===== BOOKING ===== */
 .booking { padding: 90px 0; background: var(--maroon-950); position: relative; overflow: hidden; }
-.booking__inner { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; }
+.booking__inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px 56px; align-items: start; }
+.booking__heading { grid-column: 1 / -1; }
+.booking__heading h2 { margin-bottom: 0; color: var(--cream-100); }
+.booking__details { margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(168,31,38,.18); }
 .booking .section-label { color: var(--gold-400); }
 .booking__info h2 { color: var(--cream-100); }
 .booking__info p { color: rgba(251,244,230,0.78); margin-bottom: 18px; }
