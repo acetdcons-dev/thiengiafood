@@ -171,18 +171,16 @@
 
 <section class="booking" id="dat-tiec">
       <div class="container booking__inner">
-        <div class="booking__info"><span class="section-label">Nhận tư vấn</span><h2 class="section-title section-title--left">Để lại lời nhắn, cùng chuẩn bị bữa tiệc</h2><p>Chỉ cần tên và số điện thoại để bắt đầu. Các thông tin khác có thể bổ sung khi trao đổi:</p><ul class="booking__checklist"><li>Ngày tổ chức</li><li>Khu vực</li><li>Loại tiệc</li><li>Số bàn hoặc số khách</li></ul><div class="booking__contacts"><a id="bookingPhone" href="#"></a><a id="bookingZalo" href="#" target="_blank" rel="noopener">Chat Zalo</a><a id="bookingEmail" href="#"></a></div><p class="booking__areas" id="bookingAreas"></p></div>
+        <div class="booking__info"><span class="section-label">Nhận tư vấn</span><h2 class="section-title section-title--left">Để lại lời nhắn, cùng chuẩn bị bữa tiệc</h2><p>Khi trao đổi, bạn có thể cho biết các thông tin về buổi tiệc:</p><ul class="booking__checklist"><li>Ngày tổ chức</li><li>Khu vực</li><li>Loại tiệc</li><li>Số bàn hoặc số khách</li></ul><div class="booking__contacts"><a id="bookingPhone" href="#"></a><a id="bookingZalo" href="#" target="_blank" rel="noopener">Chat Zalo</a><a id="bookingEmail" href="#"></a></div><p class="booking__areas" id="bookingAreas"></p></div>
         <form class="booking__form" id="bookingForm" novalidate>
           <div class="form-row"><div class="form-group"><label for="bkName">Họ tên *</label><input id="bkName" name="name" autocomplete="name" required></div><div class="form-group"><label for="bkPhone">Số điện thoại *</label><input id="bkPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div></div>
-          <details class="form-extras"><summary>Bổ sung kế hoạch tiệc (không bắt buộc)</summary>
           <div class="form-row"><div class="form-group"><label for="bkDate">Ngày tổ chức (nếu đã có)</label><input id="bkDate" name="eventDate" type="date"></div><div class="form-group"><label for="bkArea">Khu vực (nếu đã có)</label><input id="bkArea" name="area" list="serviceAreaOptions" placeholder="Quận/huyện, tỉnh/thành"><datalist id="serviceAreaOptions"></datalist></div></div>
           <div class="form-row"><div class="form-group"><label for="bkType">Loại tiệc (nếu đã có)</label><select id="bkType" name="eventType"><option value="">Chọn loại tiệc</option></select></div><div class="form-group"><label for="bkGuests">Số bàn hoặc số khách (nếu đã có)</label><input id="bkGuests" name="guestCount" placeholder="Ví dụ: 8 bàn hoặc 60 khách"></div></div>
           <div class="form-group"><label for="bkBudget">Ngân sách dự kiến</label><input id="bkBudget" name="budget" placeholder="Khoảng ngân sách gia đình dự kiến"></div>
           <div class="form-group"><label for="bkNote">Ghi chú</label><textarea id="bkNote" name="note" rows="3" placeholder="Khẩu vị, món kiêng, không gian hoặc hạng mục cần trao đổi"></textarea></div>
-          </details>
           <div class="form-trap" aria-hidden="true"><label for="bkWebsite">Website</label><input id="bkWebsite" name="website" tabindex="-1" autocomplete="off"></div>
           <button type="submit" class="btn btn--primary btn--block" id="bookingSubmit">Gửi Yêu Cầu Tư Vấn</button>
-          <p class="booking__privacy" id="bookingStatus" role="status">Chỉ tên và số điện thoại là bắt buộc. Chưa rõ ngày hoặc số bàn? Bạn có thể bổ sung sau.</p>
+          <p class="booking__privacy" id="bookingStatus" role="status"></p>
         </form>
       </div>
     </section>

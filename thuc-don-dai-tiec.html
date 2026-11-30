@@ -64,19 +64,17 @@
 
     <section class="menu-consult" id="nhan-tu-van">
       <div class="container menu-consult__inner">
-        <div><span class="section-label">Nhận tư vấn</span><h2>Chọn Thực Đơn, Sau Đó Điều Chỉnh Theo Buổi Tiệc</h2><p>Để trao đổi nhanh hơn, bạn có thể bổ sung ngày tổ chức, khu vực và số bàn nếu đã có kế hoạch. Chỉ tên và số điện thoại là bắt buộc.</p></div>
+        <div><span class="section-label">Nhận tư vấn</span><h2>Chọn Thực Đơn, Sau Đó Điều Chỉnh Theo Buổi Tiệc</h2><p>Để trao đổi nhanh hơn, bạn có thể bổ sung ngày tổ chức, khu vực và số bàn nếu đã có kế hoạch.</p></div>
         <form class="booking__form" id="menuBookingForm" novalidate>
           <div class="form-row"><div class="form-group"><label for="mfName">Họ tên *</label><input id="mfName" name="name" autocomplete="name" required></div><div class="form-group"><label for="mfPhone">Số điện thoại *</label><input id="mfPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div></div>
           <div class="form-group"><label for="mfMenu">Thực đơn đã chọn</label><input id="mfMenu" name="selectedMenu" readonly placeholder="Chọn từ danh sách phía trên"></div>
-          <details class="form-extras"><summary>Bổ sung kế hoạch tiệc (không bắt buộc)</summary>
           <div class="form-row"><div class="form-group"><label for="mfDate">Ngày tổ chức (nếu đã có)</label><input id="mfDate" name="eventDate" type="date"></div><div class="form-group"><label for="mfArea">Khu vực (nếu đã có)</label><input id="mfArea" name="area" list="menuServiceAreas"><datalist id="menuServiceAreas"></datalist></div></div>
           <div class="form-row"><div class="form-group"><label for="mfType">Loại tiệc (nếu đã có)</label><select id="mfType" name="eventType"><option value="">Chọn loại tiệc</option></select></div><div class="form-group"><label for="mfTables">Số bàn (nếu đã có)</label><input id="mfTables" name="tableCount" placeholder="Ví dụ: 8 bàn"></div></div>
           <div class="form-group"><label for="mfChanges">Yêu cầu đổi món</label><textarea id="mfChanges" name="dishChanges" rows="3"></textarea></div>
           <div class="form-group"><label for="mfNote">Ghi chú</label><textarea id="mfNote" name="note" rows="3"></textarea></div>
-          </details>
           <div class="form-trap" aria-hidden="true"><label for="mfWebsite">Website</label><input id="mfWebsite" name="website" tabindex="-1" autocomplete="off"></div>
           <button class="btn btn--primary btn--block" id="menuBookingSubmit" type="submit">Nhận Menu &amp; Báo Giá</button>
-          <p class="booking__privacy" id="menuBookingStatus" role="status" aria-live="polite">Chỉ tên và số điện thoại là bắt buộc. Thông tin dùng để liên hệ tư vấn.</p>
+          <p class="booking__privacy" id="menuBookingStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
