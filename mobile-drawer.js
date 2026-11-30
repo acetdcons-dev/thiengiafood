@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!nav || !burger) return;
   const overlay = document.createElement('div');
   overlay.className = 'nav-overlay';
-  document.body.appendChild(overlay);
+  (document.getElementById("header") || nav.parentElement).appendChild(overlay);
   const close = document.createElement('button');
   close.type = 'button';
   close.className = 'nav__close';
