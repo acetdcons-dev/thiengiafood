@@ -1,5 +1,5 @@
 const SPREADSHEET_ID = '1IaS1Ex59MNrwg0y6Tk5Eiayp_zbiE2uS_75AMYtVPmw';
-const NOTIFICATION_EMAIL = 'thiengiafood@gmail.com';
+const NOTIFICATION_EMAIL = 'tiecthiengiafood@gmail.com';
 const SHEET_NAME = 'Leads';
 const HEADERS = ['Thời gian', 'Họ tên', 'Số điện thoại', 'Ngày tổ chức', 'Khu vực', 'Loại tiệc', 'Số bàn/khách', 'Ngân sách', 'Thực đơn đã chọn', 'Yêu cầu đổi món', 'Ghi chú', 'Trang gửi'];
 

@@ -7,7 +7,7 @@ window.THIEN_GIA_CONFIG = Object.freeze({
     phone: '0374665808',
     phoneDisplay: '0374 665 808',
     zaloUrl: 'https://zalo.me/0374665808',
-    email: 'thiengiafood@gmail.com',
+    email: 'tiecthiengiafood@gmail.com',
     address: '21 Hà Huy Giáp, An Phú Đông, Hồ Chí Minh',
     socialLinks: [
       { name: 'Facebook', url: 'https://www.facebook.com/thiengiafood' }
