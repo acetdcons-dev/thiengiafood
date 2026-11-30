@@ -60,6 +60,20 @@ body { font-size: 16px; }
 .home-menu-dishes li { margin-bottom: 5px; }
 .menu-scope { color: #655750; font-size: .83rem; line-height: 1.6; margin: 14px 0; }
 .gallery { background: #fffaf2; }
+.banquet-gallery { background: var(--cream-200); }
+.banquet-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 32px;
+}
+.banquet-gallery__grid figure { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-md); }
+.banquet-gallery__grid .banquet-gallery__featured { grid-area: span 2 / span 2; aspect-ratio: auto; }
+.banquet-gallery__grid img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 700px) {
+  .banquet-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+  .banquet-gallery__grid .banquet-gallery__featured { grid-area: auto / span 2; aspect-ratio: 4 / 3; }
+}
 .gallery__grid img { aspect-ratio: 3/2; }
 .gallery__grid figure a { display: block; }
 .gallery__grid figcaption { padding: 12px 2px 4px; margin: 0; }
