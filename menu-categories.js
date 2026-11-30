@@ -1,4 +1,4 @@
-﻿(function () {
+(function () {
   'use strict';
 
   const path = '/thuc-don-dai-tiec.html';
@@ -36,8 +36,8 @@
         dishes: dishes.map(([dishName, dishPriceNumeric]) => ({
           dishName, dishPriceNumeric, dishPrice: dishPriceNumeric ? money(dishPriceNumeric) : ''
         })),
-        image: number === 1 ? `/assets/images/menus/categories/${key}.webp` : '',
-        imageAlt: `Ảnh minh họa cách bày ${category.label.toLowerCase()} số 01`
+        image: `/assets/images/menus/categories/${key}${number === 1 ? '' : `-${pad}`}.webp`,
+        imageAlt: `Ảnh món tham khảo cho ${category.label.toLowerCase()} số ${pad}`
       };
     });
   }
