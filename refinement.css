@@ -84,6 +84,7 @@ body { font-size: 16px; }
 .booking__form { border-radius: 14px; box-shadow: none; }
 .booking__privacy { line-height: 1.65; }
 .booking__privacy:empty { margin-top: 0; }
+.booking__form .booking__details { margin-top: 0; }
 .form-group input, .form-group select, .form-group textarea { font-size: 16px; }
 .float-btn--call { animation: none; }
 .reveal { opacity: 1; transform: none; transition: none; }
@@ -108,17 +109,15 @@ body { font-size: 16px; }
 .compare-shortcut { position: fixed; right: 20px; bottom: 22px; z-index: 1200; box-shadow: 0 4px 18px rgba(54,25,22,.14); }
 .menus-hero { background: #3f0f15; }
 .menus-hero .section-label { color: #e9c26e; }
-.process__steps { grid-template-columns: repeat(5,minmax(0,1fr)); gap: 18px; align-items: stretch; }
+.process__steps { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; align-items: stretch; }
 .process__step { padding: 0; overflow: hidden; text-align: left; }
 .process__image { display: block; width: 100%; height: auto; aspect-ratio: 3/2; object-fit: cover; }
 .process__content { padding: 20px 18px 24px; }
 .process__content .process__num { float: none; width: 34px; height: 34px; font-size: .85rem; margin: 0 0 14px; }
 .process__content h3 { line-height: 1.45; font-size: 1rem; margin-bottom: 10px; }
 .process__content p { font-size: .85rem; line-height: 1.7; }
-@media (min-width:769px) and (max-width:1100px) {
-  .process__steps { grid-template-columns: repeat(6,minmax(0,1fr)); }
-  .process__step { grid-column: span 2; }
-  .process__step:nth-child(4) { grid-column: 2 / span 2; }
+@media (min-width:769px) and (max-width:960px) {
+  .process__steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 .menu-consult .btn--primary { background: #e9c26e; color: #2b0a0e; }
 @media (max-width:1100px) {
@@ -223,6 +222,29 @@ body { font-size: 16px; }
   font-size: .875rem;
 }
 .booking-feature__content p { margin-block: 12px 18px; }
+.booking-feature__notes { display: grid; gap: 16px; }
+.booking-feature__notes h3,
+.booking-feature__comparison h3 { color: #62131b; font-size: 1rem; line-height: 1.45; }
+.booking-feature__notes p { margin: 4px 0 0; line-height: 1.65; }
+.booking-feature__notes a { text-decoration: underline; text-underline-offset: 3px; }
+.booking-feature__comparison { margin-top: clamp(24px, 4vw, 44px); }
+.booking-feature__comparison > h3 { margin-bottom: 14px; font-size: 1.2rem; }
+.booking-feature__comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 12px;
+}
+.booking-feature__comparison-item {
+  border: 1px solid #e4d7c9;
+  border-radius: 12px;
+  background: #fffaf2;
+  padding: 16px;
+}
+.booking-feature__comparison-item h4 { margin: 0 0 8px; color: #62131b; }
+.booking-feature__comparison-item dl { margin: 0; display: grid; gap: 10px; font-size: .9rem; }
+.booking-feature__comparison-item dt { font-weight: 700; }
+.booking-feature__comparison-item dd { margin: 2px 0 0; line-height: 1.55; }
+.booking-feature__comparison > .booking-feature__notes { margin-top: 18px; gap: 0; }
 @media (min-width:769px) {
   .booking-feature--reverse .booking-feature__content {
     grid-column: 1;
