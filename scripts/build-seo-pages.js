@@ -479,6 +479,7 @@ function write(rel, content) {
 function buildSitemap(extra) {
   const base = [
     { loc: '/', priority: '1.0' },
+    { loc: '/thuc-don.html', priority: '0.9' },
     { loc: '/thuc-don-dai-tiec.html', priority: '0.9' },
     { loc: '/tin-tuc.html', priority: '0.6' },
     { loc: '/thiep-moi.html', priority: '0.5' },
