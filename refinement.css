@@ -199,8 +199,6 @@ body { font-size: 16px; }
   .booking-promotion__layout { grid-template-columns: 1fr; }
 }
 
-.about__img--team { aspect-ratio: auto; object-fit: contain; }
-
 .home-guide { --guide-wine: #611b25; --guide-dark: #44121a; --guide-text: #342520;
   --guide-paper: #fffdf8; --guide-cream: #f7eddd; --guide-line: #dfceba; color: var(--guide-text);
   background: var(--guide-paper); }
@@ -264,4 +262,34 @@ body { font-size: 16px; }
   .guide-compare tr > :last-child { padding-right: 0; }
   .guide-promises__card { padding: 20px 17px; }
   .guide-promises .guide-photo { margin-top: 15px; }
+}
+
+.about.about--concepts { background: #f7eddf; padding-block: clamp(36px, 6vw, 72px); }
+.about-concept { --concept-wine: #4c1921; position: relative; isolation: isolate;
+    display: grid; min-width: 0; overflow: hidden; min-height: 425px; border-radius: 14px; }
+.about-concept__copy { position: relative; z-index: 1; min-width: 0; padding: clamp(28px, 4.6vw, 68px); align-self: center; }
+.about-concept__brand { margin: 0 0 4px; font-weight: 700; }
+.about-concept__year { margin: 0 0 18px; font-size: .88rem; font-weight: 600; }
+.about-concept__title { display: block; margin: 0; color: inherit; font: 700 clamp(2.7rem, 5.35vw, 5rem)/1.04 var(--font-display, Georgia);
+    letter-spacing: -.036em; text-wrap: balance; }
+.about-concept__lead { margin: 18px 0 0; max-width: 41ch; font-size: clamp(.95rem, 1.43vw, 1.15rem); line-height: 1.6; }
+.about-concept img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.about-concept--bep { grid-template-columns: minmax(0, .94fr) minmax(0, 1.36fr);
+    background: #fffcf5; color: var(--concept-wine); border: 1px solid #decbb6; }
+.about-concept--bep .about-concept__year { color: #805019; }
+.about-concept--bep .about-concept__lead { color: #4c3028; }
+.about-concept--bep img { object-position: 53% 43%; }
+.about-concept-details { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start; gap: 17px clamp(24px, 5vw, 65px); padding-top: 21px; }
+.about-concept-details p { max-width: 68ch; }
+.about-concept-details .about__list { margin: 0 0 12px; padding-left: 0; list-style: none; }
+@media (max-width: 700px) {
+  .about-concept { min-height: auto; border-radius: 10px; }
+  .about-concept__copy { padding: 23px 21px 26px; }
+  .about-concept__title { font-size: clamp(2rem, 9vw, 3rem); }
+  .about-concept__year { margin-bottom: 11px; }
+  .about-concept__lead { margin-top: 11px; }
+  .about-concept--bep { grid-template-columns: 1fr; }
+  .about-concept--bep img { grid-row: 1; height: auto; aspect-ratio: 4/3; }
+  .about-concept-details { grid-template-columns: 1fr; padding-top: 16px; }
 }
