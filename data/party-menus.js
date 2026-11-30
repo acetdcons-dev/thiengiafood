@@ -90,7 +90,7 @@
       category: 'Thực đơn đãi tiệc',
       priceTier: tier(totalPriceNumeric),
       featured: featured.has(number),
-      image: `assets/images/source-menus/menu-${pad}-original.jpg`,
+      image: `assets/images/menus/menu-${pad}.webp`,
       imageAlt: `Hình ảnh món ăn trong thực đơn ${pad}: ${imageHighlights[number - 1]}`,
       sourceCheckedAt: checkedAt,
       status: 'normalized'

@@ -27,12 +27,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const cardTemplate = menu => `
     <article class="party-menu-card" id="${menu.slug}">
       <div class="party-menu-card__media">
-        <img src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="900" loading="lazy" decoding="async">
-        ${menu.featured ? '<span class="party-menu-card__badge">Nổi bật</span>' : ''}
+        <img src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="1210" loading="lazy" decoding="async">
       </div>
       <div class="party-menu-card__body">
         <div class="party-menu-card__heading"><h3>${menu.name}</h3><p class="party-menu-card__price">${menu.totalPrice}/bàn</p></div>
-        <p class="party-menu-card__meta">${menu.dishes.length} món · Bàn 10 khách · Chưa gồm VAT</p>
+        <p class="party-menu-card__meta">${menu.dishes.length} món · Bàn 10 khách · Chưa gồm VAT${menu.featured ? ' <span class="party-menu-card__badge">Nổi bật</span>' : ''}</p>
         <ol class="party-menu-card__dishes">${menu.dishes.map(dish => `<li><span>${publicDishName(dish.dishName)}</span><strong>${dish.dishPrice}</strong></li>`).join('')}</ol>
         <div class="party-menu-card__actions">
           <button class="btn btn--outline" type="button" data-detail="${menu.number}">Xem Chi Tiết</button>
@@ -65,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const modalTemplate = menu => {
     const dishTotal = menu.dishes.reduce((total, dish) => total + dish.dishPriceNumeric, 0);
-    return `<img class="menu-detail__image" src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="900" decoding="async">
+    return `<img class="menu-detail__image" src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="1210" decoding="async">
       <div class="menu-detail__body"><div class="menu-detail__head"><h2 id="modalTitle">${menu.name}</h2><p class="menu-detail__price">${menu.totalPrice}/bàn</p></div>
       <ol class="menu-detail__dishes">${menu.dishes.map(dish => `<li><span>${publicDishName(dish.dishName)}</span><strong>${dish.dishPrice}</strong></li>`).join('')}</ol>
       <p class="menu-detail__total"><span>Tổng giá món tính lại</span><span>${money(dishTotal)}</span></p>
