@@ -107,7 +107,7 @@ const SERVICES = [
     h1: 'Đặt tiệc tất niên tại công ty và tại nhà cuối năm 2026',
     description: 'Đặt tiệc tất niên công ty, year end party, tất niên gia đình tận nơi tại TP.HCM, Bình Dương, Đồng Nai. Tiệc bàn, buffet, BBQ từ 1.500.000đ/bàn, có bàn ghế, phục vụ, thu dọn.',
     img: '/assets/images/ai/services/service-corporate-buffet-ai-v1.webp',
-    alt: 'Tiệc tất niên công ty dạng buffet do Thiên Gia Food phục vụ',
+    alt: 'Nhân viên công ty dùng tiệc tất niên dạng buffet',
     lead: 'Cuối năm là mùa tiệc tất niên: công ty tổng kết, tri ân nhân viên, gia đình quây quần tiễn năm cũ. Thiên Gia Food mang tiệc đến tận văn phòng, nhà xưởng, sân vườn hay phòng khách nhà bạn, lo trọn món ăn, bàn ghế, phục vụ và thu dọn. Lịch cuối năm kín nhanh, nên giữ ngày sớm.',
     sections: [
       ['Tiệc tân niên tại công ty', '<p>Thiên Gia Food nhận chuẩn bị tiệc bàn, buffet hoặc BBQ cho buổi khai xuân và gặp mặt đầu năm tại văn phòng hoặc nhà xưởng. Khi hỏi thực đơn, bạn có thể gửi số khách, giờ khai tiệc và không gian dự kiến để được tư vấn cách phục vụ.</p>'],
@@ -132,7 +132,7 @@ const SERVICES = [
     h1: 'Nấu tiệc tại nhà trọn gói tại TP. Hồ Chí Minh',
     description: 'Dịch vụ nấu tiệc tại nhà TP.HCM trọn gói: 38 thực đơn từ 1.500.000đ/bàn, có bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn. Nhận từ 1 bàn. Gọi 0374 665 808.',
     img: '/assets/images/ai/services/service-family-party-ai-v1.webp',
-    alt: 'Gia đình dùng tiệc tại nhà do Thiên Gia Food phục vụ',
+    alt: 'Nhân viên bưng món ra bàn trong bữa tiệc gia đình tại nhà',
     lead: 'Thiên Gia Food nhận nấu tiệc tại nhà trọn gói cho gia đình ở TP. Hồ Chí Minh và các tỉnh lân cận: lên thực đơn, nấu món, mang bàn ghế, chén đĩa, cử nhân viên phục vụ và thu dọn sau tiệc. Chủ nhà chỉ cần chốt ngày, số khách và ngân sách.',
     sections: [
       ['Trọn gói gồm những gì?', '<ul><li><strong>Thực đơn:</strong> chọn trong 38 thực đơn có sẵn hoặc điều chỉnh món theo khẩu vị gia đình.</li><li><strong>Bàn ghế, chén đĩa:</strong> mang đến tận nơi, bày theo mặt bằng thực tế.</li><li><strong>Nhân viên phục vụ:</strong> ra món theo lượt, hỗ trợ khách trong suốt buổi tiệc.</li><li><strong>Thu dọn sau tiệc:</strong> dọn bàn, thu dụng cụ để gia đình nghỉ ngơi.</li></ul><p>Mọi hạng mục đều được liệt kê rõ trong báo giá trước khi chốt tiệc.</p>'],
@@ -154,7 +154,7 @@ const SERVICES = [
     h1: 'Nấu tiệc cưới hỏi tại nhà trọn gói',
     description: 'Nấu tiệc cưới, ăn hỏi tại nhà ở TP.HCM, Bình Dương, Đồng Nai: thực đơn theo ngân sách, bàn ghế, chén đĩa, nhân viên phục vụ, thu dọn. Nhận báo giá theo số khách.',
     img: '/assets/images/ai/services/service-wedding-ai-v1.webp',
-    alt: 'Tiệc cưới hỏi tại nhà do Thiên Gia Food phục vụ',
+    alt: 'Cô dâu mặc áo dài đỏ, chú rể mặc vest chào khách dưới rạp cưới tại nhà',
     lead: 'Tiệc cưới, ăn hỏi tại nhà giữ được không khí ấm cúng của hai gia đình mà không phải thuê nhà hàng. Thiên Gia Food lo phần món ăn, bàn ghế, phục vụ và thu dọn để gia đình tập trung vào nghi lễ và đón khách.',
     sections: [
       ['Ba thông tin cần chốt sớm nhất', '<p>Ngày tổ chức, số khách dự kiến và diện tích không gian. Từ đó mới chọn được thực đơn, số bàn và kế hoạch phục vụ phù hợp. Mỗi gia đình nên có một người đại diện thống nhất thay đổi với đơn vị tiệc.</p>'],
