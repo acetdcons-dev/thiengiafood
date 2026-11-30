@@ -4,9 +4,9 @@ window.THIEN_GIA_CONFIG = Object.freeze({
   siteUrl: 'https://www.thiengiafood.com',
   positioning: 'Tiệc tại nhà chỉn chu — chủ nhà thảnh thơi tiếp khách.',
   contact: {
-    phone: '0374665808',
-    phoneDisplay: '0374 665 808',
-    zaloUrl: 'https://zalo.me/0374665808',
+    phone: '0366398794',
+    phoneDisplay: '0366 398 794',
+    zaloUrl: 'https://zalo.me/0366398794',
     email: 'tiecthiengiafood@gmail.com',
     address: '21 Hà Huy Giáp, An Phú Đông, Hồ Chí Minh',
     socialLinks: [
