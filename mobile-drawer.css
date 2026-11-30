@@ -50,5 +50,8 @@
     transition: opacity .28s ease, visibility 0s linear .28s;
   }
   .nav-overlay.is-open { opacity: 1; visibility: visible; transition: opacity .28s ease; }
+  .header__inner { flex-direction: row; }
+  .header .burger { order: -1; margin-right: auto; }
+  .header .logo { order: 2; margin-left: auto; }
   body.nav-locked { overflow: hidden; }
 }
