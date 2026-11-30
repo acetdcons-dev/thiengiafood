@@ -983,3 +983,68 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   .footer--compact .footer__brand, .footer--compact .footer__col:last-child { grid-column: 1 / -1; }
   .footer--compact .footer__links a { padding: 5px 0; }
 }
+
+/* Cảm nhận minh họa trên trang chủ */
+.feedback-gallery {
+  padding: clamp(40px, 6vw, 80px) 0;
+  background: #f8f1e8;
+  scroll-margin-top: 90px;
+}
+.feedback-gallery .section-title { margin-bottom: 10px; }
+.feedback-gallery__note {
+  color: #685249;
+  margin: 0 auto 24px;
+  max-width: 56ch;
+  text-align: center;
+  font-size: .93rem;
+}
+.feedback-gallery__grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e9d8cd;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e9d8cd;
+}
+.feedback-gallery__grid > li { background: #fffdfa; }
+.feedback-gallery__card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 13px;
+  margin: 0;
+  padding: clamp(20px, 3vw, 38px);
+  text-align: center;
+}
+.feedback-gallery__card img {
+  width: 86px;
+  height: 86px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #f1e5da;
+}
+.feedback-gallery__card h3 {
+  color: #601d2a;
+  font: 700 clamp(1.15rem, 2vw, 1.4rem)/1.25 var(--font-display);
+}
+.feedback-gallery__card figcaption span { color: #765644; font-size: .75rem; }
+.feedback-gallery__card blockquote { margin: 0; color: #4b3833; }
+.feedback-gallery__card blockquote p {
+  font: 500 1.02rem/1.65 var(--font-display);
+  max-width: 33ch;
+  margin: 0;
+}
+.feedback-gallery__actions { margin-top: 24px; text-align: center; }
+@media (max-width: 900px) {
+  .feedback-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .feedback-gallery__grid { grid-template-columns: minmax(0, 1fr); }
+  .feedback-gallery__card { gap: 10px; }
+}
+.feedback-gallery__card figcaption { display: grid; justify-items: center; gap: 4px; }
+.feedback-gallery__card figcaption img { margin-bottom: 8px; }
