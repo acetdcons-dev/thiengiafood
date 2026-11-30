@@ -93,3 +93,17 @@ body.has-modal { overflow: hidden; }
   .party-menu-card__heading { align-items: flex-start; flex-direction: column; gap: 8px; }
   .party-menu-card__price { font-size: .9rem; }
 }
+
+.menu-category-links { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 24px; }
+.menu-category-links a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 6px;
+  border: 1px solid rgba(98,19,27,.2); background: var(--white); color: var(--maroon-900); font-size: .86rem; font-weight: 700;
+}
+.menu-category-links a:is(:hover, [aria-current="page"]) { background: var(--maroon-900); color: var(--white); }
+.menus-page--category .party-menu-card__media,
+.menus-page--category .menu-detail__image { aspect-ratio: 3 / 2; }
+.menus-page--category .party-menu-card:not(:has(.party-menu-card__media)) { border-top: 4px solid var(--maroon-900); }
+.menus-page--category .menu-detail__head { padding-right: 42px; }
+@media (max-width: 520px) {
+  .menus-page--category .party-menu-card__heading { flex-wrap: wrap; }
+}

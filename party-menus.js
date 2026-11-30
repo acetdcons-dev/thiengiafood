@@ -1,7 +1,7 @@
-/* Trang 38 thực đơn Thiên Gia Food. */
+/* Danh mục thực đơn Thiên Gia Food. */
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
-  const menus = window.PARTY_MENUS || [];
+  const { menus, key, category, menuPath, priceScope, menuDescription } = window.MENU_CATALOG;
   const config = window.THIEN_GIA_CONFIG;
   const grid = document.getElementById('menuGrid');
   const filters = document.getElementById('menuFilters');
@@ -19,6 +19,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const publicDishName = name => name.replace(/Naifood/gi, '[tên món chờ xác nhận]');
   const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+  const priceLabel = menu => `${menu.totalPrice}/${category.unit}`;
+  const priceNote = key === 'man' ? 'Bàn 10 khách · Chưa gồm VAT' : category.unit === 'bàn' ? 'Bàn 10 khách · Giá tham khảo' : 'Tính theo khách · Giá tham khảo';
+  const renderDishes = menu => menu.dishes.map(dish => `<li><span>${publicDishName(dish.dishName)}</span>${dish.dishPrice ? `<strong>${dish.dishPrice}</strong>` : ''}</li>`).join('');
   const money = value => `${value.toLocaleString('vi-VN')}đ`;
 
   [...new Set(menus.map(menu => menu.priceTier))].forEach(tier => priceFilter.add(new Option(tier, tier)));
@@ -26,13 +29,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const cardTemplate = menu => `
     <article class="party-menu-card" id="${menu.slug}">
-      <div class="party-menu-card__media">
-        <img src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="1210" loading="lazy" decoding="async">
-      </div>
+      ${menu.image ? `<div class="party-menu-card__media">
+        <img src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="${key === 'man' ? 1210 : 800}" loading="lazy" decoding="async">
+      </div>` : ''}
       <div class="party-menu-card__body">
-        <div class="party-menu-card__heading"><h3>${menu.name}</h3><p class="party-menu-card__price">${menu.totalPrice}/bàn</p></div>
-        <p class="party-menu-card__meta">${menu.dishes.length} món · Bàn 10 khách · Chưa gồm VAT${menu.featured ? ' <span class="party-menu-card__badge">Nổi bật</span>' : ''}</p>
-        <ol class="party-menu-card__dishes">${menu.dishes.map(dish => `<li><span>${publicDishName(dish.dishName)}</span><strong>${dish.dishPrice}</strong></li>`).join('')}</ol>
+        <div class="party-menu-card__heading"><h3>${menu.name}</h3><p class="party-menu-card__price">${priceLabel(menu)}</p></div>
+        <p class="party-menu-card__meta">${menu.dishes.length} món · ${priceNote}${menu.featured ? ' <span class="party-menu-card__badge">Nổi bật</span>' : ''}</p>
+        <ol class="party-menu-card__dishes">${renderDishes(menu)}</ol>
         <div class="party-menu-card__actions">
           <button class="btn btn--outline" type="button" data-detail="${menu.number}">Xem Chi Tiết</button>
           <button class="btn btn--primary" type="button" data-select="${menu.number}">Chọn Thực Đơn Này</button>
@@ -55,8 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const render = () => {
     const list = getFiltered();
     if (!grid.children.length) grid.innerHTML = menus.map(cardTemplate).join('');
-    const visibleIds = new Set(list.map(menu => menu.id));
-    [...grid.children].forEach(card => { card.hidden = !visibleIds.has(card.id.replace('thuc-don-', 'menu-')); });
+    const visibleIds = new Set(list.map(menu => menu.slug));
+    [...grid.children].forEach(card => { card.hidden = !visibleIds.has(card.id); });
     list.forEach(menu => grid.appendChild(document.getElementById(menu.slug)));
     resultCount.textContent = `${list.length} thực đơn được tìm thấy`;
     emptyState.hidden = list.length !== 0;
@@ -64,11 +67,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const modalTemplate = menu => {
     const dishTotal = menu.dishes.reduce((total, dish) => total + dish.dishPriceNumeric, 0);
-    return `<img class="menu-detail__image" src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="1210" decoding="async">
-      <div class="menu-detail__body"><div class="menu-detail__head"><h2 id="modalTitle">${menu.name}</h2><p class="menu-detail__price">${menu.totalPrice}/bàn</p></div>
-      <ol class="menu-detail__dishes">${menu.dishes.map(dish => `<li><span>${publicDishName(dish.dishName)}</span><strong>${dish.dishPrice}</strong></li>`).join('')}</ol>
-      <p class="menu-detail__total"><span>Tổng giá món tính lại</span><span>${money(dishTotal)}</span></p>
-      <p class="menu-detail__note">Có thể trao đổi điều chỉnh món theo nhu cầu thực tế. Giá chưa gồm VAT, giá chốt được ghi rõ trong báo giá trước khi đặt cọc.</p>
+    const hasDishPrices = menu.dishes.every(dish => dish.dishPriceNumeric != null);
+    return `${menu.image ? `<img class="menu-detail__image" src="${menu.image}" alt="${menu.imageAlt}" width="1200" height="${key === 'man' ? 1210 : 800}" decoding="async">` : ''}
+      <div class="menu-detail__body"><div class="menu-detail__head"><h2 id="modalTitle">${menu.name}</h2><p class="menu-detail__price">${priceLabel(menu)}</p></div>
+      <ol class="menu-detail__dishes">${renderDishes(menu)}</ol>
+      ${hasDishPrices ? `<p class="menu-detail__total"><span>Tổng giá món tính lại</span><span>${money(dishTotal)}</span></p>` : ''}
+      <p class="menu-detail__note">${priceScope}. Thiên Gia Food xác nhận giá và các món điều chỉnh trong báo giá.</p>
       <div class="menu-detail__actions"><button class="btn btn--primary" type="button" data-select="${menu.number}">Nhận Menu &amp; Báo Giá</button><button class="btn btn--outline" type="button" data-adjust="${menu.number}">Tư Vấn Điều Chỉnh Món</button></div></div>`;
   };
 
@@ -97,12 +101,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const menu = menus.find(item => item.number === Number(number));
     if (!menu) return;
     document.dispatchEvent(new CustomEvent('menu-selected', { detail: menu.number }));
-    document.getElementById('mfMenu').value = `${menu.name} - ${menu.totalPrice}/bàn`;
+    document.getElementById('mfMenu').value = menuDescription(menu);
     closeModal();
     document.getElementById('nhan-tu-van').scrollIntoView({ behavior: 'smooth' });
     if (adjust) {
-      document.getElementById('mfChanges').closest('details').open = true;
-      setTimeout(() => document.getElementById('mfChanges').focus(), 450);
+      const changes = document.getElementById('mfChanges');
+      const section = changes.closest('details');
+      if (section) section.open = true;
+      setTimeout(() => changes.focus({ preventScroll: true }), 450);
     }
   };
 
@@ -129,17 +135,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  const burger = document.getElementById('burger');
-  const nav = document.getElementById('nav');
-  const dropdowns = [...document.querySelectorAll('.nav__dropdown')];
-  burger.addEventListener('click', () => { const open = nav.classList.toggle('is-open'); burger.setAttribute('aria-expanded', String(open)); });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); }));
-  dropdowns.forEach(dropdown => dropdown.querySelector('.nav__dropdown-toggle').addEventListener('click', event => {
-    dropdowns.filter(item => item !== dropdown).forEach(item => { item.classList.remove('is-open'); item.querySelector('.nav__dropdown-toggle').setAttribute('aria-expanded', 'false'); });
-    const open = dropdown.classList.toggle('is-open');
-    event.currentTarget.setAttribute('aria-expanded', String(open));
-  }));
-
   document.getElementById('menuServiceAreas').innerHTML = config.serviceAreas.map(area => `<option value="${area}"></option>`).join('');
   document.getElementById('mfType').insertAdjacentHTML('beforeend', config.eventTypes.map(type => `<option>${type}</option>`).join(''));
   const setLink = (id, href, label) => { const link = document.getElementById(id); link.href = href; link.textContent = label; };
@@ -150,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('year').textContent = new Date().getFullYear();
 
   const canonical = document.getElementById('canonical');
-  if (config.siteUrl) canonical.href = `${config.siteUrl.replace(/\/$/, '')}/thuc-don-dai-tiec.html`; else canonical.remove();
+  if (config.siteUrl) canonical.href = new URL(menuPath, config.siteUrl).href; else canonical.remove();
 
   const form = document.getElementById('menuBookingForm');
   const submit = document.getElementById('menuBookingSubmit');
@@ -177,10 +172,17 @@ document.addEventListener('DOMContentLoaded', () => {
   render();
   document.dispatchEvent(new Event('menu-catalog-ready'));
   const directMenu = Number(new URLSearchParams(window.location.search).get('menu'));
-  if (directMenu >= 1 && directMenu <= 38) openModal(directMenu, false);
+  if (directMenu) openModal(directMenu, false);
 
   const itemList = document.createElement('script');
   itemList.type = 'application/ld+json';
-  itemList.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: menus.map(menu => ({ '@type': 'ListItem', position: menu.number, name: menu.name, ...(config.siteUrl ? { url: `${config.siteUrl.replace(/\/$/, '')}/thuc-don-dai-tiec.html?menu=${menu.number}` } : {}) })) });
+  itemList.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'ItemList',
+    itemListElement: menus.map(menu => {
+      const url = config.siteUrl && new URL(menuPath, config.siteUrl);
+      if (url) url.searchParams.set('menu', menu.number);
+      return { '@type': 'ListItem', position: menu.number, name: menu.name, ...(url ? { url: url.href } : {}) };
+    })
+  });
   document.head.appendChild(itemList);
 });
