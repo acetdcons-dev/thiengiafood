@@ -391,6 +391,85 @@ function buildNewsIndex() {
   write('tin-tuc.html', html);
 }
 
+const ABOUT_PAGES = [
+  {
+    slug: 'nhung-ly-do-nen-dat-tiec-tai-nha',
+    h1: 'Những lý do nên đặt tiệc tại nhà',
+    description: 'So sánh đặt tiệc tại nhà và tại nhà hàng về chi phí, không gian, thực đơn và cách phục vụ để chọn phương án phù hợp.',
+    image: '/assets/images/ai/services/service-family-party-ai-v1.webp',
+    alt: 'Nhân viên bưng món ra bàn trong bữa tiệc gia đình tại nhà',
+    sections: [
+      ['Dành thời gian tiếp khách', '<p>Khi đội nấu tiệc phụ trách chuẩn bị món, lên món và thu dọn theo thỏa thuận, gia chủ có thêm thời gian đón khách. Khách cũng có thể dùng tiệc ngay tại nhà, văn phòng hoặc địa điểm đã hẹn.</p>'],
+      ['Không gian quen thuộc, dễ sắp xếp', '<p>Tiệc sân nhà, dưới rạp hoặc tại văn phòng giúp chủ tiệc chủ động giờ đón khách và cách bố trí bàn. Không gian riêng phù hợp để người thân trò chuyện, trẻ nhỏ có chỗ ngồi cùng gia đình hoặc đồng nghiệp giao lưu theo chương trình của công ty.</p>'],
+      ['Chọn thực đơn và hạng mục theo ngân sách', '<p>Bạn có thể bắt đầu từ số khách, ngân sách mỗi bàn và khẩu vị. Hãy hỏi rõ món nào có thể đổi, số bàn tối thiểu và giá đã gồm bàn ghế, phục vụ, vận chuyển hay chưa. Nếu cần rạp che, trang trí hoặc thiết bị sự kiện, hãy đưa vào yêu cầu báo giá để bên tổ chức xác nhận.</p>'],
+      ['Đặt tiệc tại nhà hay tại nhà hàng?', `<table class="about-comparison">
+        <thead><tr><th scope="col">Tiêu chí</th><th scope="col">Tiệc tại nhà</th><th scope="col">Tiệc tại nhà hàng</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Chi phí</th><td>Chọn món và hạng mục theo ngân sách. Tính thêm vận chuyển, bàn ghế hoặc che mưa nếu cần.</td><td>Hỏi giá gói, phí phòng riêng, đồ uống và giờ sử dụng sảnh.</td></tr>
+          <tr><th scope="row">Không gian</th><td>Riêng tư và quen thuộc. Số bàn phụ thuộc diện tích và lối phục vụ.</td><td>Có sảnh, chỗ ngồi và cơ sở vật chất phù hợp với nhiều quy mô.</td></tr>
+          <tr><th scope="row">Chuẩn bị</th><td>Thống nhất chỗ nấu, lối giao nhận, điện nước và phương án che mưa từ trước.</td><td>Bếp, khu phục vụ và thiết bị thường có sẵn. Khách di chuyển đến địa điểm đã đặt.</td></tr>
+          <tr><th scope="row">Thực đơn</th><td>Có thể trao đổi cách phối món và khẩu vị theo từng bàn.</td><td>Thường chọn theo gói. Hỏi trước nếu muốn đổi món hoặc có khách ăn kiêng.</td></tr>
+          <tr><th scope="row">Không khí</th><td>Dễ tạo sự gần gũi cho tiệc gia đình, sinh nhật hoặc đám giỗ.</td><td>Phù hợp khi cần sảnh trang trọng, sân khấu lớn hoặc đón đông khách.</td></tr>
+        </tbody>
+      </table>`],
+      ['Nên chốt gì trước khi đặt?', '<p>Ước lượng số khách, kiểm tra khoảng trống để kê bàn và gửi địa chỉ cùng ngân sách dự kiến. Nếu chưa biết cần bao nhiêu bàn, xem <a href="/tin-tuc/tinh-so-ban.html">cách tính số bàn tiệc</a> hoặc tham khảo <a href="/thuc-don-dai-tiec.html">thực đơn và giá theo bàn</a>.</p>'],
+    ],
+  },
+  {
+    slug: 'ly-do-chon-thien-gia-food',
+    h1: 'Lý do chọn Thiên Gia Food',
+    description: 'Tìm hiểu cách Thiên Gia Food tư vấn thực đơn, chuẩn bị bàn ghế, phục vụ và thu dọn cho tiệc tại nhà từ một bàn.',
+    image: '/assets/images/process/04-chuan-bi-phuc-vu.webp',
+    alt: 'Nhân viên lên món trong buổi tiệc tại nhà',
+    size: [960, 640],
+    sections: [
+      ['Kinh nghiệm nấu tiệc tại nhà từ năm 2023', '<p>Thiên Gia Food nhận tiệc từ một bàn và phục vụ tại TP.HCM, Đồng Nai, Bình Dương, Bình Phước và Tây Ninh. Bạn có thể trao đổi kế hoạch cho tiệc gia đình, cưới hỏi, thôi nôi, tân gia, đám giỗ và các dịp gặp gỡ tại công ty.</p>'],
+      ['Có sẵn thực đơn và giá để tham khảo', '<p>Danh mục có 38 thực đơn bàn 10 khách. Bạn có thể xem thành phần từng bộ, so sánh và hỏi về món cần đổi theo khẩu vị, món kiêng hoặc ngân sách. Giá đã công bố là giá tham khảo và chưa gồm VAT.</p>'],
+      ['Một đầu mối cho món ăn, bàn ghế và phục vụ', '<p>Thiên Gia Food có thể chuẩn bị món ăn, bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn tại địa điểm tổ chức. Đội ngũ sẽ trao đổi cách kê bàn, giờ có mặt và lối giao nhận, sau đó ghi các hạng mục đã thống nhất vào báo giá.</p>'],
+      ['Biết trước những khoản cần dự trù', '<p>Thiên Gia Food xác nhận tiền món, phí vận chuyển, phụ phí tiệc ít bàn và các yêu cầu riêng theo địa điểm và quy mô. Nếu bạn cần thêm rạp che, trang trí, MC hoặc âm thanh, hãy báo từ đầu để kiểm tra khả năng đáp ứng và chi phí.</p>'],
+      ['Theo sát từ lúc tư vấn đến khi thu dọn', '<p>Quy trình gồm nhận nhu cầu, gợi ý thực đơn, xác nhận phương án, chuẩn bị và phục vụ, rồi thu dọn phần việc đã thỏa thuận. Bạn có thể xem <a href="/#quy-trinh">quy trình phục vụ</a> hoặc <a href="/thuc-don-dai-tiec.html">chọn một thực đơn để bắt đầu</a>.</p>'],
+    ],
+  },
+  {
+    slug: 'cam-ket-dat-tiec-tai-nha',
+    h1: 'Những cam kết khi sử dụng dịch vụ đặt tiệc tại nhà Thiên Gia Food',
+    description: 'Các cam kết của Thiên Gia Food về thực đơn, khẩu phần, thời gian phục vụ, báo giá và cách tiếp nhận phản hồi trong buổi tiệc.',
+    image: '/assets/images/ai/concepts/concept-buffet-setup-ai-v1.webp',
+    alt: 'Nhân viên chuẩn bị dụng cụ và bàn phục vụ trước giờ tiệc',
+    size: [1200, 800],
+    sections: [
+      ['Đúng món và đúng số lượng đã thống nhất', '<p>Đội bếp chuẩn bị món và khẩu phần theo số bàn, số khách đã xác nhận. Món cần đổi sẽ được trao đổi trước. Nhân viên bày món và lên món theo hình thức phục vụ đã thống nhất cho buổi tiệc.</p>'],
+      ['Chú trọng nguyên liệu và vệ sinh khi chế biến', '<p>Đội bếp chú trọng lựa chọn nguyên liệu, vệ sinh dụng cụ và khu vực sơ chế. Nếu khách có món kiêng hoặc dị ứng, hãy báo khi chốt thực đơn để đội bếp kiểm tra nguyên liệu, cách chế biến và khả năng đáp ứng.</p>'],
+      ['Chuẩn bị và phục vụ theo giờ đã hẹn', '<p>Thiên Gia Food xác nhận giờ đến, giờ khai tiệc và các đầu việc tại địa điểm. Nhân viên có mặt theo lịch đã chốt, hỗ trợ khách trong phạm vi phục vụ và thu dọn các hạng mục thuộc gói sau buổi tiệc.</p>'],
+      ['Báo giá rõ trước khi đặt cọc', '<p>Báo giá ghi thực đơn, số bàn, hạng mục phục vụ và các khoản phí áp dụng. Nếu yêu cầu hoặc điều kiện tại địa điểm thay đổi, phần điều chỉnh và chi phí liên quan sẽ được trao đổi để khách xác nhận.</p>'],
+      ['Tiếp nhận và xử lý phản hồi trong buổi tiệc', '<p>Nếu món ăn hoặc hạng mục phục vụ khác nội dung đã thống nhất, bạn có thể báo ngay cho đầu mối phụ trách để kiểm tra và xử lý. Việc đổi, điều chỉnh hoặc hoàn phần tương ứng căn cứ vào thỏa thuận và <a href="/chinh-sach.html#hoan-tien">chính sách đặt tiệc</a>.</p>'],
+    ],
+  },
+];
+
+function buildAboutPage(page) {
+  const loc = `/gioi-thieu/${page.slug}.html`;
+  const [width, height] = page.size || [1200, 900];
+  const bc = breadcrumb([{ name: 'Trang chủ', href: '/' }, { name: 'Về Thiên Gia Food', href: '/#uy-tin' }, { name: page.h1, href: loc }]);
+  const links = ABOUT_PAGES.filter(other => other !== page)
+    .map(other => `<li><a href="/gioi-thieu/${other.slug}.html">${esc(other.h1)}</a></li>`).join('');
+  const html = head({ title: `${page.h1} | Thiên Gia Food`, description: page.description, url: SITE + loc, image: SITE + page.image, extra: jsonld(bc.ld) }) + '\n' + header('gioi-thieu') + `
+  <main id="main-content" tabindex="-1">
+    <section class="news-hero"><div class="container">${bc.html}<h1>${esc(page.h1)}</h1><p>${esc(page.description)}</p></div></section>
+    <section class="articles"><div class="container"><article class="post">
+      <img class="post__cover" src="${page.image}" alt="${esc(page.alt)}" width="${width}" height="${height}" decoding="async">
+      <div class="article__content">
+        ${page.sections.map(([heading, body]) => `<h2>${esc(heading)}</h2>${body}`).join('\n        ')}
+        <nav aria-labelledby="about-related"><h2 id="about-related">Tìm hiểu thêm</h2><ul>${links}</ul></nav>
+      </div>
+    </article></div></section>
+    ${cta('Trao đổi kế hoạch buổi tiệc', 'Gửi địa điểm, ngày tổ chức và số khách dự kiến để Thiên Gia Food tư vấn.')}
+  </main>
+` + footer();
+  write(loc.slice(1), html);
+  return { loc, priority: '0.7' };
+}
+
 function write(rel, content) {
   const file = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -405,12 +484,12 @@ function buildSitemap(extra) {
     { loc: '/thiep-moi.html', priority: '0.5' },
     { loc: '/chinh-sach.html', priority: '0.3' }
   ];
-  const urls = [...base.slice(0, 2), ...extra.filter((e) => e.loc.startsWith('/dich-vu')), ...base.slice(2, 3), ...extra.filter((e) => e.loc.startsWith('/tin-tuc')), ...base.slice(3)];
+  const urls = [...base.slice(0, 2), ...extra.filter((e) => e.loc.startsWith('/dich-vu')), ...extra.filter((e) => e.loc.startsWith('/gioi-thieu')), ...base.slice(2, 3), ...extra.filter((e) => e.loc.startsWith('/tin-tuc')), ...base.slice(3)];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${TODAY}</lastmod><priority>${u.priority}</priority></url>`).join('\n')}\n</urlset>\n`;
   write('sitemap.xml', xml);
 }
 
-const pages = [...SERVICES.map(buildService), ...ARTICLES.map(buildArticle)];
+const pages = [...SERVICES.map(buildService), ...ARTICLES.map(buildArticle), ...ABOUT_PAGES.map(buildAboutPage)];
 buildNewsIndex();
 buildSitemap(pages);
 console.log(`Đã sinh ${pages.length} trang + tin-tuc.html + sitemap.xml`);

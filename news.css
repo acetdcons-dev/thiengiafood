@@ -31,6 +31,19 @@
 .article__content ul { list-style: disc; }
 .article__content ol { list-style: decimal; }
 .article__content li { line-height: 1.65; }
+.about-comparison { width: 100%; margin-top: 16px; border-collapse: collapse; table-layout: fixed; }
+.about-comparison th, .about-comparison td {
+  border: 1px solid rgba(98,19,27,.16);
+  padding: clamp(7px, 1.5vw, 14px);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.about-comparison th { color: var(--maroon-900); background: var(--cream-200); }
+.about-comparison thead th:first-child { width: 21%; }
+@media (max-width: 560px) {
+  .about-comparison { font-size: .83rem; line-height: 1.5; }
+}
 .article__cta { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 30px; padding: 20px 22px; background: var(--cream-200); border-left: 3px solid var(--gold-500); }
 .article__cta strong { color: var(--maroon-900); }
 .article__cta a { color: var(--maroon-700); font-weight: 800; }

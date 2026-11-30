@@ -348,6 +348,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; color: var(
 }
 .about__list { margin: 22px 0 28px; display: flex; flex-direction: column; gap: 10px; color: var(--ink-700); }
 .about__content p { color: var(--ink-700); margin-bottom: 6px; }
+.about__link { color: var(--maroon-800); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 
 /* ===== SERVICES ===== */
 .services { padding: 90px 0; background: var(--cream-100); }
