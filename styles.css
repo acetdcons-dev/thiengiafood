@@ -203,8 +203,9 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; color: var(
   font-family: var(--font-body); padding: 4px 0;
   display: flex; align-items: center; gap: 4px; white-space: nowrap;
 }
+.nav__dropdown-toggle::-webkit-details-marker { display: none; }
 .nav__caret { font-size: 0.7em; transition: transform 0.2s ease; }
-.nav__dropdown.is-open .nav__caret { transform: rotate(180deg); }
+.nav__dropdown:is(.is-open, [open]) .nav__caret { transform: rotate(180deg); }
 .nav__dropdown-menu {
   position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%);
   background: var(--white); border-radius: var(--radius-sm); box-shadow: var(--shadow-card);
@@ -213,7 +214,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; color: var(
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity 0.2s ease;
 }
-.nav__dropdown.is-open .nav__dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; }
+.nav__dropdown:is(.is-open, [open]) .nav__dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; }
 .nav__dropdown-menu a {
   color: var(--maroon-900); font-weight: 600; font-size: 0.88rem;
   padding: 10px 12px; border-radius: 8px; white-space: nowrap;
@@ -744,7 +745,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; color: var(
     pointer-events: auto;
     display: none;
   }
-  .nav.is-open .nav__dropdown.is-open .nav__dropdown-menu { display: flex; }
+  .nav.is-open .nav__dropdown:is(.is-open, [open]) .nav__dropdown-menu { display: flex; }
   .nav.is-open .nav__dropdown-menu a { color: var(--cream-100); }
 }
 
@@ -768,7 +769,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; color: var(
     position: static; transform: none; box-shadow: none; background: rgba(255,255,255,0.06);
     width: 100%; margin-top: 8px; opacity: 1; visibility: visible; pointer-events: auto; display: none;
   }
-  .nav.is-open .nav__dropdown.is-open .nav__dropdown-menu { display: flex; }
+  .nav.is-open .nav__dropdown:is(.is-open, [open]) .nav__dropdown-menu { display: flex; }
   .nav.is-open .nav__dropdown-menu a { color: var(--cream-100); }
   .nav.is-open .nav__dropdown-menu a:hover { background: rgba(255,255,255,0.12); }
   .hero { padding: 140px 0 70px; }

@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     burger.setAttribute('aria-expanded', String(open));
   });
   nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    link.closest('details')?.removeAttribute('open');
     nav.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
   }));

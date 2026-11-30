@@ -18,6 +18,12 @@ const EMAIL = 'thiengiafood@gmail.com';
 const ADDRESS = '21 Hà Huy Giáp, Phường An Phú Đông, TP. Hồ Chí Minh';
 const AREAS = 'TP. Hồ Chí Minh, Đồng Nai, Bình Dương, Bình Phước và Tây Ninh';
 const OG = `${SITE}/assets/images/og-thien-gia-food-logo.jpg`;
+const NEWS_TOPICS = [
+  { id: 'tiec-cong-ty-tat-nien', title: 'Tiệc công ty & tất niên', categories: ['Tiệc tất niên', 'Tiệc công ty'] },
+  { id: 'chuan-bi-tiec-tai-nha', title: 'Chuẩn bị tiệc tại nhà', categories: ['Kinh nghiệm đặt tiệc', 'Chuẩn bị không gian', 'Dịch vụ bàn ghế'] },
+  { id: 'cuoi-hoi', title: 'Cưới hỏi', categories: ['Cưới hỏi'] },
+  { id: 'thuc-don-mon-an', title: 'Thực đơn & món ăn', categories: ['Chọn thực đơn'] },
+];
 
 const esc = (s) => String(s).replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;').replace(/"/g, '&quot;');
 const strip = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
@@ -70,7 +76,7 @@ function header(current) {
   <a class="skip-link" href="#main-content">Bỏ qua menu, đến nội dung chính</a>
   <header class="header is-scrolled" id="header"><div class="container header__inner">
     <a href="/" class="logo" aria-label="Thiên Gia Food - Trang chủ"><span class="logo__mark" aria-hidden="true"><img src="/assets/logo/thiengiafood-icon.svg" alt="" width="44" height="44"></span><span class="logo__text">Thiên Gia <em>Food</em></span></a>
-    <nav class="nav" id="nav" aria-label="Điều hướng chính"><a href="/index.html#loai-tiec">Dịch vụ</a><a href="/thuc-don-dai-tiec.html">Thực đơn</a><a href="/index.html#tiec-thuc-te">Phong cách tiệc</a><a href="/index.html#uy-tin">Về chúng tôi</a><a href="/index.html#dat-tiec">Liên hệ</a><a href="/index.html#dat-tiec" class="nav__cta btn btn--primary">Nhận tư vấn</a></nav>
+    <nav class="nav" id="nav" aria-label="Điều hướng chính"><a href="/index.html#loai-tiec">Dịch vụ</a><a href="/thuc-don-dai-tiec.html">Thực đơn</a><a href="/index.html#tiec-thuc-te">Phong cách tiệc</a><details class="nav__dropdown"><summary class="nav__dropdown-toggle">Tin tức <span class="nav__caret" aria-hidden="true">▾</span></summary><div class="nav__dropdown-menu"><a href="/tin-tuc.html"${cur('tin-tuc')}>Tất cả bài viết</a>${NEWS_TOPICS.map(topic => `<a href="/tin-tuc.html#${topic.id}">${esc(topic.title)}</a>`).join('')}</div></details><a href="/index.html#uy-tin">Về chúng tôi</a><a href="/index.html#dat-tiec">Liên hệ</a><a href="/index.html#dat-tiec" class="nav__cta btn btn--primary">Nhận tư vấn</a></nav>
     <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div></header>`;
 }
@@ -294,7 +300,7 @@ function buildArticle(a) {
   const svc = SERVICES.find((s) => s.slug === RELATED_SERVICE[a.id]) || SERVICES[0];
   const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: desc, image: SITE + '/' + a.img, datePublished: '2026-11-29', dateModified: TODAY, inLanguage: 'vi', mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Thiên Gia Food', url: `${SITE}/` }, publisher: { '@type': 'Organization', name: 'Thiên Gia Food', logo: { '@type': 'ImageObject', url: `${SITE}/assets/logo/thiengiafood-icon-512.png` } } };
   const more = ARTICLES.filter((o) => o.id !== a.id).slice(0, 3).map((o) => `<li><a href="/tin-tuc/${o.id}.html">${o.title}</a></li>`).join('');
-  const html = head({ title, description: desc, url, image: SITE + '/' + a.img, type: 'article', extra: [jsonld(articleLd), jsonld(bc.ld)].join('\n  ') }) + '\n' + header('tin-tuc') + `
+  const html = head({ title, description: desc, url, image: SITE + '/' + a.img, type: 'article', extra: [jsonld(articleLd), jsonld(bc.ld)].join('\n  ') }) + '\n' + header('article') + `
   <main id="main-content" tabindex="-1">
     <section class="news-hero"><div class="container">${bc.html}<span class="section-label">${a.cat}</span><h1>${a.title}</h1></div></section>
     <section class="articles"><div class="container"><article class="post">
@@ -315,13 +321,31 @@ function buildArticle(a) {
 
 function buildNewsIndex() {
   const url = `${SITE}/tin-tuc.html`;
-  const listLd = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ARTICLES.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/tin-tuc/${a.id}.html`, name: a.title })) };
-  const cards = ARTICLES.map((a) => `<a class="article article--link" href="/tin-tuc/${a.id}.html"><span class="article__summary"><img src="/${a.img}" alt="${esc(a.alt)}" width="1200" height="900" loading="lazy" decoding="async"><span><small>${a.cat}</small><strong>${a.title}</strong><span class="article__excerpt">${strip(a.intro).slice(0, 140).replace(/\s\S*$/, '')}...</span><em>Đọc bài viết</em></span></span></a>`).join('\n      ');
-  const html = head({ title: 'Kinh Nghiệm Tổ Chức Tiệc Tại Nhà: Cẩm Nang Từ Thiên Gia Food', description: 'Cẩm nang tổ chức tiệc tại nhà: cách tính số bàn, phối thực đơn 6 món, chọn bàn ghế, chuẩn bị tiệc cưới và tiệc công ty từ Thiên Gia Food.', url, extra: jsonld(listLd) }) + '\n' + header('tin-tuc') + `
+  const topics = NEWS_TOPICS.map(topic => ({
+    ...topic,
+    articles: ARTICLES.filter(article => topic.categories.includes(article.cat)),
+  }));
+  const ordered = topics.flatMap(topic => topic.articles);
+  if (ordered.length !== ARTICLES.length || new Set(ordered).size !== ARTICLES.length) {
+    throw new Error('Mỗi bài viết cần thuộc đúng một chủ đề tin tức.');
+  }
+  const listLd = { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: ordered.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/tin-tuc/${a.id}.html`, name: a.title })) };
+  const topicLinks = topics.map(topic => `<a href="#${topic.id}">${esc(topic.title)}</a>`).join('');
+  const groups = topics.map(topic => {
+    const cards = topic.articles.map(a => `<a class="article article--link" href="/tin-tuc/${a.id}.html"><span class="article__summary"><img src="/${a.img}" alt="${esc(a.alt)}" width="1200" height="900" loading="lazy" decoding="async"><span><small>${esc(a.cat)}</small><strong>${esc(a.title)}</strong><span class="article__excerpt">${esc(strip(a.intro).slice(0, 140).replace(/\s\S*$/, ''))}...</span><em>Đọc bài viết</em></span></span></a>`).join('\n          ');
+    return `<section class="news-topic" id="${topic.id}" aria-labelledby="${topic.id}-title">
+        <h2 id="${topic.id}-title">${esc(topic.title)}</h2>
+        <div class="articles__list">
+          ${cards}
+        </div>
+      </section>`;
+  }).join('\n      ');
+  const html = head({ title: 'Tin tức & Cẩm nang tổ chức tiệc | Thiên Gia Food', description: 'Cẩm nang tổ chức tiệc tại nhà: cách tính số bàn, phối thực đơn 6 món, chọn bàn ghế, chuẩn bị tiệc cưới và tiệc công ty từ Thiên Gia Food.', url, extra: jsonld(listLd) }) + '\n' + header('tin-tuc') + `
   <main id="main-content" tabindex="-1">
-    <section class="news-hero"><div class="container"><span class="section-label">Cẩm nang tổ chức tiệc</span><h1>Kinh nghiệm tổ chức tiệc tại nhà</h1><p>Hướng dẫn thực tế giúp gia đình chuẩn bị buổi tiệc gọn gàng, đủ món và phù hợp ngân sách.</p></div></section>
-    <section class="articles"><div class="container articles__list">
-      ${cards}
+    <section class="news-hero"><div class="container"><h1>Tin tức &amp; cẩm nang đặt tiệc</h1><p>Kinh nghiệm chuẩn bị tiệc gia đình và công ty, từ tính số bàn đến chọn món và bố trí không gian.</p></div></section>
+    <section class="articles"><div class="container news-topics">
+      <nav class="news-topics__nav" aria-label="Chủ đề tin tức">${topicLinks}</nav>
+      ${groups}
     </div></section>
     ${cta('Cần gợi ý riêng cho buổi tiệc?', 'Gửi ngày tổ chức, khu vực và số khách để Thiên Gia Food tư vấn.')}
   </main>

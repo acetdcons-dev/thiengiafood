@@ -43,7 +43,7 @@
         <span class="logo__mark" aria-hidden="true"><img src="assets/logo/thiengiafood-icon.svg" alt="" width="44" height="44"></span>
         <span class="logo__text">Thiên Gia <em>Food</em></span>
       </a>
-      <nav class="nav" id="nav" aria-label="Điều hướng chính"><a href="/index.html#loai-tiec">Dịch vụ</a><a href="/thuc-don-dai-tiec.html">Thực đơn</a><a href="#uy-tin">Về chúng tôi</a><a href="/index.html#dat-tiec">Liên hệ</a><a href="/index.html#dat-tiec" class="nav__cta btn btn--primary">Nhận tư vấn</a></nav>
+      <nav class="nav" id="nav" aria-label="Điều hướng chính"><a href="/index.html#loai-tiec">Dịch vụ</a><a href="/thuc-don-dai-tiec.html">Thực đơn</a><details class="nav__dropdown"><summary class="nav__dropdown-toggle">Tin tức <span class="nav__caret" aria-hidden="true">▾</span></summary><div class="nav__dropdown-menu"><a href="/tin-tuc.html">Tất cả bài viết</a><a href="/tin-tuc.html#tiec-cong-ty-tat-nien">Tiệc công ty &amp; tất niên</a><a href="/tin-tuc.html#chuan-bi-tiec-tai-nha">Chuẩn bị tiệc tại nhà</a><a href="/tin-tuc.html#cuoi-hoi">Cưới hỏi</a><a href="/tin-tuc.html#thuc-don-mon-an">Thực đơn &amp; món ăn</a></div></details><a href="#uy-tin">Về chúng tôi</a><a href="/index.html#dat-tiec">Liên hệ</a><a href="/index.html#dat-tiec" class="nav__cta btn btn--primary">Nhận tư vấn</a></nav>
       <div class="header__actions"><a id="headerPhone" href="#" class="btn btn--ghost" hidden></a><a href="#dat-tiec" class="btn btn--primary">Nhận Menu &amp; Báo Giá</a></div>
       <button class="burger" id="burger" aria-label="Mở menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
@@ -184,6 +184,26 @@
           <button type="submit" class="btn btn--primary btn--block" id="bookingSubmit">Gửi Yêu Cầu Tư Vấn</button>
           <p class="booking__privacy" id="bookingStatus" role="status">Chỉ tên và số điện thoại là bắt buộc. Chưa rõ ngày hoặc số bàn? Bạn có thể bổ sung sau.</p>
         </form>
+      </div>
+    </section>
+    <section class="news" id="tin-tuc" aria-labelledby="home-news-title">
+      <div class="container">
+        <h2 class="section-title section-title--center" id="home-news-title">Tin tức &amp; cẩm nang đặt tiệc</h2>
+        <div class="news__grid">
+          <a class="news-card" href="/tin-tuc/to-chuc-tiec-tat-nien-cong-ty.html">
+            <div class="news-card__media"><img src="/assets/images/editorial/tat-nien-van-phong.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="news-card__body"><span>Tiệc công ty &amp; tất niên</span><h3>Kinh nghiệm tổ chức tiệc tất niên tại văn phòng</h3></div>
+          </a>
+          <a class="news-card" href="/tin-tuc/tinh-so-ban.html">
+            <div class="news-card__media"><img src="/assets/images/editorial/tinh-so-ban.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="news-card__body"><span>Chuẩn bị tiệc tại nhà</span><h3>Cách tính số bàn tiệc vừa đủ</h3></div>
+          </a>
+          <a class="news-card" href="/tin-tuc/tiec-cuoi-tai-nha.html">
+            <div class="news-card__media"><img src="/assets/images/ai/services/service-wedding-ai-v1.webp" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
+            <div class="news-card__body"><span>Cưới hỏi</span><h3>Lên kế hoạch tiệc cưới tại nhà bắt đầu từ đâu?</h3></div>
+          </a>
+        </div>
+        <div class="section-action"><a class="btn btn--primary" href="/tin-tuc.html">Xem tất cả bài viết</a></div>
       </div>
     </section>
 </main>

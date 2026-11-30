@@ -5,6 +5,15 @@
 .news-hero p { max-width: 760px; color: rgba(251,244,230,.82); }
 .articles { padding: 76px 0 90px; }
 .articles__list { display: grid; gap: 26px; max-width: 1040px; }
+.news-topics { max-width: 1040px; }
+.news-topics__nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 44px; }
+.news-topics__nav a {
+  padding: 10px 14px; border: 1px solid rgba(98,19,27,.2); border-radius: var(--radius-sm);
+  background: var(--white); color: var(--maroon-900); font-weight: 700;
+}
+.news-topics__nav a:hover { background: var(--cream-200); }
+.news-topic + .news-topic { margin-top: 48px; }
+.news-topic h2 { margin-bottom: 18px; color: var(--maroon-900); font-size: clamp(1.5rem, 3vw, 2rem); }
 .article { background: var(--white); border: 1px solid rgba(98,19,27,.1); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-soft); scroll-margin-top: 100px; transition: box-shadow .25s ease; }
 .article:hover, .article[open] { box-shadow: var(--shadow-card); }
 .article summary { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: center; cursor: pointer; list-style: none; }

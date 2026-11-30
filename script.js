@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const backToTop = document.getElementById('backToTop');
   const burger = document.getElementById('burger');
   const nav = document.getElementById('nav');
-  const navDropdowns = [...document.querySelectorAll('.nav__dropdown')];
+  const navDropdowns = [...document.querySelectorAll('.nav__dropdown:not(details)')];
 
   const setLink = (id, href, text) => {
     const element = document.getElementById(id);
