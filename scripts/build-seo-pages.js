@@ -16,7 +16,7 @@ const PHONE = '0907881898';
 const PHONE_DISPLAY = '0907 881 898';
 const EMAIL = 'tiecthiengiafood@gmail.com';
 const ADDRESS = '21 Hà Huy Giáp, Phường An Phú Đông, TP. Hồ Chí Minh';
-const AREAS = 'TP. Hồ Chí Minh, Đồng Nai, Bình Dương, Bình Phước và Tây Ninh';
+const AREAS = 'Bình Phước, Bình Dương, TP. Hồ Chí Minh, Đồng Nai và Tây Ninh';
 const OG = `${SITE}/assets/images/og-thien-gia-food-logo.jpg`;
 const NEWS_TOPICS = [
   { id: 'tiec-cong-ty-tat-nien', title: 'Tiệc công ty & tất niên', categories: ['Tiệc tất niên', 'Tiệc công ty'] },
@@ -149,9 +149,9 @@ const SERVICES = [
   {
     slug: 'tiec-tat-nien',
     short: 'Tiệc tất niên cuối năm',
-    title: 'Đặt Tiệc Tất Niên Tại Công Ty, Tại Nhà TP.HCM Cuối Năm 2026 | Thiên Gia Food',
+    title: 'Đặt Tiệc Tất Niên Bình Phước, Bình Dương | Thiên Gia Food',
     h1: 'Đặt tiệc tất niên tại công ty và tại nhà cuối năm 2026',
-    description: 'Đặt tiệc tất niên công ty, year end party, tất niên gia đình tận nơi tại TP.HCM, Bình Dương, Đồng Nai. Tiệc bàn, buffet, BBQ từ 1.500.000đ/bàn, có bàn ghế, phục vụ, thu dọn.',
+    description: 'Đặt tiệc tất niên công ty, year end party, tất niên gia đình tận nơi tại Bình Phước, Bình Dương, TP.HCM và Đồng Nai. Tiệc bàn, buffet, BBQ từ 1.500.000đ/bàn, có bàn ghế, phục vụ, thu dọn.',
     img: '/assets/images/ai/services/service-corporate-buffet-ai-v1.webp',
     alt: 'Nhân viên công ty dùng tiệc tất niên dạng buffet',
     lead: 'Cuối năm là mùa tiệc tất niên: công ty tổng kết, tri ân nhân viên, gia đình quây quần tiễn năm cũ. Thiên Gia Food mang tiệc đến tận văn phòng, nhà xưởng, sân vườn hay phòng khách nhà bạn, lo trọn món ăn, bàn ghế, phục vụ và thu dọn. Lịch cuối năm kín nhanh, nên giữ ngày sớm.',
@@ -166,20 +166,20 @@ const SERVICES = [
     ],
     faq: [
       ['Tiệc tất niên nên đặt trước bao lâu?', 'Thời gian đặt tối thiểu là 24 giờ tại TP. Hồ Chí Minh và 48 giờ ở tỉnh lân cận, nhưng mùa tất niên lịch kín nhanh nên đặt trước vài tuần để giữ ngày.'],
-      ['Có phục vụ tiệc tất niên tại văn phòng, nhà xưởng không?', 'Có, tại TP. Hồ Chí Minh, Đồng Nai, Bình Dương, Bình Phước và Tây Ninh. Gửi địa chỉ và số người để được tư vấn bố trí mặt bằng.'],
+      ['Có phục vụ tiệc tất niên tại văn phòng, nhà xưởng không?', 'Có, tại Bình Phước, Bình Dương, TP. Hồ Chí Minh, Đồng Nai và Tây Ninh. Gửi địa chỉ và số người để được tư vấn bố trí mặt bằng.'],
       ['Tiệc tất niên gia đình chỉ 1 bàn có nhận không?', 'Có. Thiên Gia Food nhận tiệc từ 1 bàn.'],
       ['Giá tiệc tất niên bao nhiêu một bàn?', 'Các thực đơn có giá từ 1.500.000đ đến 11.450.000đ một bàn tuỳ số món. Báo giá liệt kê rõ món, bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn.']
     ]
   },
   {
     slug: 'nau-tiec-tai-nha-tphcm',
-    short: 'Nấu tiệc tại nhà TP.HCM',
-    title: 'Nấu Tiệc Tại Nhà TP.HCM Trọn Gói, Từ 1 Bàn | Thiên Gia Food',
-    h1: 'Nấu tiệc tại nhà trọn gói tại TP. Hồ Chí Minh',
-    description: 'Dịch vụ nấu tiệc tại nhà TP.HCM trọn gói: 38 thực đơn từ 1.500.000đ/bàn, có bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn. Nhận từ 1 bàn. Gọi 0907 881 898.',
+    short: 'Nấu tiệc tại nhà',
+    title: 'Nấu Tiệc Tại Nhà Trọn Gói Ở Bình Phước, Bình Dương | Thiên Gia Food',
+    h1: 'Nấu tiệc tại nhà trọn gói ở Bình Phước và Bình Dương',
+    description: 'Nấu tiệc tại nhà trọn gói ở Bình Phước, Bình Dương từ 1 bàn. Có bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn. Gọi 0907 881 898.',
     img: '/assets/images/tiec-thuc-te/len-mon-ngoai-troi.webp',
     alt: 'Nhân viên bày các đĩa món trên bàn phục vụ tại buổi tiệc ngoài trời',
-    lead: 'Thiên Gia Food nhận nấu tiệc tại nhà trọn gói cho gia đình ở TP. Hồ Chí Minh và các tỉnh lân cận: lên thực đơn, nấu món, mang bàn ghế, chén đĩa, cử nhân viên phục vụ và thu dọn sau tiệc. Chủ nhà chỉ cần chốt ngày, số khách và ngân sách.',
+    lead: 'Thiên Gia Food nhận nấu tiệc tại nhà trọn gói chủ yếu ở Bình Phước và Bình Dương, đồng thời nhận tiệc tại TP.HCM, Đồng Nai và Tây Ninh: lên thực đơn, nấu món, mang bàn ghế, chén đĩa, cử nhân viên phục vụ và thu dọn sau tiệc. Chủ nhà chỉ cần chốt ngày, số khách và ngân sách.',
     sections: [
       ['Trọn gói gồm những gì?', '<ul><li><strong>Thực đơn:</strong> chọn trong 38 thực đơn có sẵn hoặc điều chỉnh món theo khẩu vị gia đình.</li><li><strong>Bàn ghế, chén đĩa:</strong> mang đến tận nơi, bày theo mặt bằng thực tế.</li><li><strong>Nhân viên phục vụ:</strong> ra món theo lượt, hỗ trợ khách trong suốt buổi tiệc.</li><li><strong>Thu dọn sau tiệc:</strong> dọn bàn, thu dụng cụ để gia đình nghỉ ngơi.</li></ul><p>Mọi hạng mục đều được liệt kê rõ trong báo giá trước khi chốt tiệc.</p>'],
       ['Giá nấu tiệc tại nhà bao nhiêu một bàn?', '<p>Các thực đơn đãi tiệc của Thiên Gia Food có giá từ <strong>1.500.000đ đến 11.450.000đ một bàn</strong>, tuỳ số món và nguyên liệu. Hơn một nửa số thực đơn nằm trong khoảng dưới 3.000.000đ/bàn, phù hợp tiệc gia đình. Xem chi tiết từng món và giá tại trang <a href="/thuc-don-dai-tiec.html">38 thực đơn đãi tiệc tại nhà</a>.</p>'],
@@ -196,9 +196,9 @@ const SERVICES = [
   {
     slug: 'tiec-cuoi-tai-nha',
     short: 'Tiệc cưới hỏi tại nhà',
-    title: 'Nấu Tiệc Cưới Hỏi Tại Nhà TP.HCM Trọn Gói | Thiên Gia Food',
+    title: 'Nấu Tiệc Cưới Tại Nhà Bình Phước, Bình Dương | Thiên Gia Food',
     h1: 'Nấu tiệc cưới hỏi tại nhà trọn gói',
-    description: 'Nấu tiệc cưới, ăn hỏi tại nhà ở TP.HCM, Bình Dương, Đồng Nai: thực đơn theo ngân sách, bàn ghế, chén đĩa, nhân viên phục vụ, thu dọn. Nhận báo giá theo số khách.',
+    description: 'Nấu tiệc cưới, ăn hỏi tại nhà ở Bình Phước, Bình Dương, TP.HCM và Đồng Nai: thực đơn theo ngân sách, bàn ghế, chén đĩa, nhân viên phục vụ, thu dọn. Nhận báo giá theo số khách.',
     img: '/assets/images/ai/services/service-wedding-ai-v1.webp',
     alt: 'Cô dâu mặc áo dài đỏ, chú rể mặc vest chào khách dưới rạp cưới tại nhà',
     lead: 'Tiệc cưới, ăn hỏi tại nhà giữ được không khí ấm cúng của hai gia đình mà không phải thuê nhà hàng. Thiên Gia Food lo phần món ăn, bàn ghế, phục vụ và thu dọn để gia đình tập trung vào nghi lễ và đón khách.',
@@ -217,9 +217,9 @@ const SERVICES = [
   {
     slug: 'tiec-tan-gia-khai-truong',
     short: 'Tiệc tân gia, khai trương',
-    title: 'Đặt Tiệc Tân Gia, Khai Trương Tại Nhà TP.HCM | Thiên Gia Food',
+    title: 'Đặt Tiệc Tân Gia, Khai Trương Bình Phước, Bình Dương | Thiên Gia Food',
     h1: 'Đặt tiệc tân gia, khai trương tại nhà',
-    description: 'Đặt tiệc tân gia, khai trương tại nhà ở TP.HCM và tỉnh lân cận: tiệc bàn hoặc buffet, từ 1 bàn, có bàn ghế, phục vụ và thu dọn. Thực đơn từ 1.500.000đ/bàn.',
+    description: 'Đặt tiệc tân gia, khai trương tại nhà ở Bình Phước, Bình Dương và khu vực lân cận: tiệc bàn hoặc buffet, từ 1 bàn, có bàn ghế, phục vụ và thu dọn. Thực đơn từ 1.500.000đ/bàn.',
     img: '/assets/images/ai/services/service-housewarming-ai-v1.webp',
     alt: 'Bàn tiệc tân gia tại sân nhà phố',
     lead: 'Ngày về nhà mới hay mở cửa hàng là dịp mời người thân, bạn bè và đối tác. Thiên Gia Food chuẩn bị tiệc bàn hoặc buffet ngay tại nhà, tại cửa hàng, để chủ nhà rảnh tay tiếp khách.',
@@ -237,9 +237,9 @@ const SERVICES = [
   {
     slug: 'nau-dam-gio-tai-nha',
     short: 'Nấu đám giỗ, ma chay',
-    title: 'Nấu Đám Giỗ, Cỗ Giỗ Tại Nhà TP.HCM | Thiên Gia Food',
+    title: 'Nấu Cỗ Giỗ Tại Nhà Bình Phước, Bình Dương | Thiên Gia Food',
     h1: 'Nấu đám giỗ, cỗ giỗ tại nhà',
-    description: 'Nấu đám giỗ, cỗ giỗ, ma chay tại nhà ở TP.HCM, Bình Dương, Đồng Nai: món theo nếp nhà, có bàn ghế, chén đĩa, phục vụ và thu dọn. Nhận từ 1 bàn.',
+    description: 'Nấu đám giỗ, cỗ giỗ, ma chay tại nhà ở Bình Phước, Bình Dương, TP.HCM và Đồng Nai: món theo nếp nhà, có bàn ghế, chén đĩa, phục vụ và thu dọn. Nhận từ 1 bàn.',
     img: '/assets/images/ai/services/service-memorial-ai-v1.webp',
     alt: 'Gia đình dùng bữa giỗ truyền thống tại nhà',
     lead: 'Đám giỗ là dịp con cháu sum họp, nhưng việc đi chợ, nấu nướng và dọn dẹp thường dồn lên vài người trong nhà. Thiên Gia Food nhận nấu cỗ giỗ, tiệc ma chay tại nhà, trao đổi kỹ món và cách phục vụ phù hợp nếp nhà.',
@@ -257,9 +257,9 @@ const SERVICES = [
   {
     slug: 'tiec-cong-ty-buffet-bbq',
     short: 'Tiệc công ty, buffet, BBQ',
-    title: 'Tiệc Công Ty, Tất Niên, Buffet, BBQ Tận Nơi TP.HCM | Thiên Gia Food',
+    title: 'Tiệc Công Ty, Buffet, BBQ Bình Phước, Bình Dương | Thiên Gia Food',
     h1: 'Tiệc công ty, buffet và BBQ tận nơi',
-    description: 'Đặt tiệc công ty, tiệc tất niên, buffet, BBQ tận nơi tại TP.HCM, Bình Dương, Đồng Nai. Tiệc bàn hoặc buffet, có nhân viên phục vụ, bàn ghế và thu dọn.',
+    description: 'Đặt tiệc công ty, tiệc tất niên, buffet, BBQ tận nơi tại Bình Phước, Bình Dương, TP.HCM và Đồng Nai. Tiệc bàn hoặc buffet, có nhân viên phục vụ, bàn ghế và thu dọn.',
     img: '/assets/images/tiec-thuc-te/tiec-trong-sanh.webp',
     alt: 'Khách dùng tiệc tại các bàn tròn trong sảnh có sân khấu',
     lead: 'Tiệc tổng kết, tất niên, sinh nhật công ty hay BBQ cuối tuần đều có thể tổ chức ngay tại văn phòng, nhà xưởng hoặc sân vườn. Thiên Gia Food chuẩn bị theo hình thức buffet hoặc tiệc bàn tuỳ chương trình.',
@@ -277,9 +277,9 @@ const SERVICES = [
   {
     slug: 'tiec-sinh-nhat-thoi-noi',
     short: 'Tiệc sinh nhật, thôi nôi',
-    title: 'Tổ Chức Tiệc Sinh Nhật, Thôi Nôi Tại Nhà TP.HCM | Thiên Gia Food',
+    title: 'Tiệc Sinh Nhật, Thôi Nôi Bình Phước, Bình Dương | Thiên Gia Food',
     h1: 'Tổ chức tiệc sinh nhật, thôi nôi tại nhà',
-    description: 'Tổ chức tiệc sinh nhật, thôi nôi, đầy tháng, kỷ niệm tại nhà ở TP.HCM và tỉnh lân cận. Từ 1 bàn, có bàn ghế, phục vụ, thu dọn. Tạo thiệp mời online miễn phí.',
+    description: 'Tổ chức tiệc sinh nhật, thôi nôi, đầy tháng, kỷ niệm tại nhà ở Bình Phước, Bình Dương và khu vực lân cận. Từ 1 bàn, có bàn ghế, phục vụ, thu dọn. Tạo thiệp mời online miễn phí.',
     img: '/assets/images/ai/services/service-birthday-ai-v1.webp',
     alt: 'Gia đình tổ chức sinh nhật tại nhà',
     lead: 'Sinh nhật, thôi nôi, đầy tháng hay kỷ niệm ngày cưới là những buổi tiệc nhỏ nhưng nhiều việc. Thiên Gia Food lo món ăn, bàn ghế, phục vụ và thu dọn ngay tại nhà, kể cả tiệc chỉ 1 bàn.',
@@ -304,7 +304,7 @@ const faqLd = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', 
 function buildService(s) {
   const url = `${SITE}/dich-vu/${s.slug}.html`;
   const bc = breadcrumb([{ name: 'Trang chủ', href: '/' }, { name: 'Dịch vụ', href: '/dich-vu/nau-tiec-tai-nha-tphcm.html' }, { name: s.short, href: `/dich-vu/${s.slug}.html` }]);
-  const serviceLd = { '@context': 'https://schema.org', '@type': 'Service', name: s.h1, serviceType: s.short, description: s.description, url, image: SITE + s.img, provider: BUSINESS, areaServed: ['TP. Hồ Chí Minh', 'Đồng Nai', 'Bình Dương', 'Bình Phước', 'Tây Ninh'].map((n) => ({ '@type': 'AdministrativeArea', name: n })), offers: { '@type': 'AggregateOffer', priceCurrency: 'VND', lowPrice: 1500000, highPrice: 11450000, unitText: 'bàn' } };
+  const serviceLd = { '@context': 'https://schema.org', '@type': 'Service', name: s.h1, serviceType: s.short, description: s.description, url, image: SITE + s.img, provider: BUSINESS, areaServed: ['Bình Phước', 'Bình Dương', 'TP. Hồ Chí Minh', 'Đồng Nai', 'Tây Ninh'].map((n) => ({ '@type': 'AdministrativeArea', name: n })), offers: { '@type': 'AggregateOffer', priceCurrency: 'VND', lowPrice: 1500000, highPrice: 11450000, unitText: 'bàn' } };
   const others = SERVICES.filter((o) => o.slug !== s.slug).map((o) => `<li><a href="/dich-vu/${o.slug}.html">${o.short}</a></li>`).join('');
   const html = head({ title: s.title, description: s.description, url, image: SITE + s.img, extra: [jsonld(serviceLd), jsonld(faqLd(s.faq)), jsonld(bc.ld)].join('\n  ') }) + '\n' + header('dich-vu') + `
   <main id="main-content" tabindex="-1">
@@ -425,7 +425,7 @@ const ABOUT_PAGES = [
     alt: 'Các đĩa món được bày sẵn trước khi mang ra bàn tiệc',
     size: [1200, 900],
     sections: [
-      ['Kinh nghiệm nấu tiệc tại nhà từ năm 2023', '<p>Thiên Gia Food nhận tiệc từ một bàn và phục vụ tại TP.HCM, Đồng Nai, Bình Dương, Bình Phước và Tây Ninh. Bạn có thể trao đổi kế hoạch cho tiệc gia đình, cưới hỏi, thôi nôi, tân gia, đám giỗ và các dịp gặp gỡ tại công ty.</p>'],
+      ['Kinh nghiệm nấu tiệc tại nhà từ năm 2023', '<p>Thiên Gia Food nhận tiệc từ một bàn và phục vụ tại Bình Phước, Bình Dương, TP.HCM, Đồng Nai và Tây Ninh. Bạn có thể trao đổi kế hoạch cho tiệc gia đình, cưới hỏi, thôi nôi, tân gia, đám giỗ và các dịp gặp gỡ tại công ty.</p>'],
       ['Có sẵn thực đơn và giá để tham khảo', '<p>Danh mục có 38 thực đơn bàn 10 khách. Bạn có thể xem thành phần từng bộ, so sánh và hỏi về món cần đổi theo khẩu vị, món kiêng hoặc ngân sách. Giá đã công bố là giá tham khảo và chưa gồm VAT.</p>'],
       ['Một đầu mối cho món ăn, bàn ghế và phục vụ', '<p>Thiên Gia Food có thể chuẩn bị món ăn, bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn tại địa điểm tổ chức. Đội ngũ sẽ trao đổi cách kê bàn, giờ có mặt và lối giao nhận, sau đó ghi các hạng mục đã thống nhất vào báo giá.</p>'],
       ['Biết trước những khoản cần dự trù', '<p>Thiên Gia Food xác nhận tiền món, phí vận chuyển, phụ phí tiệc ít bàn và các yêu cầu riêng theo địa điểm và quy mô. Nếu bạn cần thêm rạp che, trang trí, MC hoặc âm thanh, hãy báo từ đầu để kiểm tra khả năng đáp ứng và chi phí.</p>'],

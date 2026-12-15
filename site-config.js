@@ -13,7 +13,7 @@ window.THIEN_GIA_CONFIG = Object.freeze({
       { name: 'Facebook', url: 'https://www.facebook.com/thiengiafood' }
     ]
   },
-  serviceAreas: ['TP. Hồ Chí Minh', 'Đồng Nai', 'Bình Dương', 'Bình Phước', 'Tây Ninh'],
+  serviceAreas: ['Bình Phước', 'Bình Dương', 'TP. Hồ Chí Minh', 'Đồng Nai', 'Tây Ninh'],
   eventTypes: ['Tiệc cưới hỏi', 'Thôi nôi', 'Sinh nhật', 'BBQ', 'Tiệc công ty', 'Tiệc đám giỗ', 'Ma chay', 'Tiệc riêng tư tại nhà'],
   minimumOrder: 'Từ 1 bàn',
   advanceNotice: 'Tùy lịch tiệc đã nhận; Thiên Gia Food sẽ kiểm tra và tư vấn khi khách gửi ngày tổ chức.',
