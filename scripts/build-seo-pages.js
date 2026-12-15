@@ -12,8 +12,8 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://www.thiengiafood.com';
 const TODAY = new Date().toISOString().slice(0, 10);
-const PHONE = '0366398794';
-const PHONE_DISPLAY = '0366 398 794';
+const PHONE = '0907881898';
+const PHONE_DISPLAY = '0907 881 898';
 const EMAIL = 'tiecthiengiafood@gmail.com';
 const ADDRESS = '21 Hà Huy Giáp, Phường An Phú Đông, TP. Hồ Chí Minh';
 const AREAS = 'TP. Hồ Chí Minh, Đồng Nai, Bình Dương, Bình Phước và Tây Ninh';
@@ -34,7 +34,7 @@ const BUSINESS = {
   '@id': `${SITE}/#business`,
   name: 'Thiên Gia Food',
   url: `${SITE}/`,
-  telephone: '+84366398794',
+  telephone: '+84907881898',
   image: OG,
   priceRange: '1.500.000đ - 11.450.000đ / bàn',
   address: { '@type': 'PostalAddress', streetAddress: '21 Hà Huy Giáp', addressLocality: 'Phường An Phú Đông', addressRegion: 'TP. Hồ Chí Minh', addressCountry: 'VN' }
@@ -135,7 +135,7 @@ function footer() {
     <div class="footer__bottom"><div class="container">© <span id="year">${new Date().getFullYear()}</span> Thiên Gia Food</div></div>
   </footer>
   <script src="/page-nav.js" defer></script>
-<nav class="mobile-contact" aria-label="Liên hệ nhanh"><a href="tel:0366398794">Gọi tư vấn</a><a href="https://zalo.me/0366398794" target="_blank" rel="noopener">Nhắn Zalo</a><a class="mobile-contact__primary" href="/thuc-don-dai-tiec.html">Xem thực đơn</a></nav>
+<nav class="mobile-contact" aria-label="Liên hệ nhanh"><a href="tel:0907881898">Gọi tư vấn</a><a href="https://zalo.me/0907881898" target="_blank" rel="noopener">Nhắn Zalo</a><a class="mobile-contact__primary" href="/thuc-don-dai-tiec.html">Xem thực đơn</a></nav>
   <script src="/mobile-drawer.js?v=2" defer></script>
 </body>
 </html>
@@ -176,7 +176,7 @@ const SERVICES = [
     short: 'Nấu tiệc tại nhà TP.HCM',
     title: 'Nấu Tiệc Tại Nhà TP.HCM Trọn Gói, Từ 1 Bàn | Thiên Gia Food',
     h1: 'Nấu tiệc tại nhà trọn gói tại TP. Hồ Chí Minh',
-    description: 'Dịch vụ nấu tiệc tại nhà TP.HCM trọn gói: 38 thực đơn từ 1.500.000đ/bàn, có bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn. Nhận từ 1 bàn. Gọi 0366 398 794.',
+    description: 'Dịch vụ nấu tiệc tại nhà TP.HCM trọn gói: 38 thực đơn từ 1.500.000đ/bàn, có bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn. Nhận từ 1 bàn. Gọi 0907 881 898.',
     img: '/assets/images/tiec-thuc-te/len-mon-ngoai-troi.webp',
     alt: 'Nhân viên bày các đĩa món trên bàn phục vụ tại buổi tiệc ngoài trời',
     lead: 'Thiên Gia Food nhận nấu tiệc tại nhà trọn gói cho gia đình ở TP. Hồ Chí Minh và các tỉnh lân cận: lên thực đơn, nấu món, mang bàn ghế, chén đĩa, cử nhân viên phục vụ và thu dọn sau tiệc. Chủ nhà chỉ cần chốt ngày, số khách và ngân sách.',
