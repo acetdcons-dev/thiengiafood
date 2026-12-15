@@ -67,6 +67,7 @@ function head({ title, description, url, image = OG, type = 'website', extra = '
   <link rel="stylesheet" href="/refinement.css?v=20261129">
   <link rel="stylesheet" href="/news.css">
   ${extra}
+  <link rel="stylesheet" href="/mobile-drawer.css?v=2">
 </head>`;
 }
 
@@ -135,6 +136,7 @@ function footer() {
   </footer>
   <script src="/page-nav.js" defer></script>
 <nav class="mobile-contact" aria-label="Liên hệ nhanh"><a href="tel:0366398794">Gọi tư vấn</a><a href="https://zalo.me/0366398794" target="_blank" rel="noopener">Nhắn Zalo</a><a class="mobile-contact__primary" href="/thuc-don-dai-tiec.html">Xem thực đơn</a></nav>
+  <script src="/mobile-drawer.js?v=2" defer></script>
 </body>
 </html>
 `;
@@ -335,9 +337,9 @@ function buildArticle(a) {
   const desc = strip(a.intro).slice(0, 155).replace(/\s\S*$/, '') + '...';
   const title = `${a.title} | Thiên Gia Food`;
   const bc = breadcrumb([{ name: 'Trang chủ', href: '/' }, { name: 'Tin tức', href: '/tin-tuc.html' }, { name: a.title, href: `/tin-tuc/${a.id}.html` }]);
-  const svc = SERVICES.find((s) => s.slug === RELATED_SERVICE[a.id]) || SERVICES[0];
-  const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: desc, image: SITE + '/' + a.img, datePublished: '2026-11-29', dateModified: TODAY, inLanguage: 'vi', mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Thiên Gia Food', url: `${SITE}/` }, publisher: { '@type': 'Organization', name: 'Thiên Gia Food', logo: { '@type': 'ImageObject', url: `${SITE}/assets/logo/thiengiafood-icon-512.png` } } };
-  const more = ARTICLES.filter((o) => o.id !== a.id).slice(0, 3).map((o) => `<li><a href="/tin-tuc/${o.id}.html">${o.title}</a></li>`).join('');
+  const svc = SERVICES.find((s) => s.slug === (a.service || RELATED_SERVICE[a.id])) || SERVICES[0];
+  const articleLd = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: desc, image: SITE + '/' + a.img, datePublished: a.date || '2026-11-29', dateModified: TODAY, inLanguage: 'vi', mainEntityOfPage: url, author: { '@type': 'Organization', name: 'Thiên Gia Food', url: `${SITE}/` }, publisher: { '@type': 'Organization', name: 'Thiên Gia Food', logo: { '@type': 'ImageObject', url: `${SITE}/assets/logo/thiengiafood-icon-512.png` } } };
+  const more = ARTICLES.filter((o) => o.id !== a.id).sort((x, y) => (y.cat === a.cat) - (x.cat === a.cat)).slice(0, 3).map((o) => `<li><a href="/tin-tuc/${o.id}.html">${o.title}</a></li>`).join('');
   const html = head({ title, description: desc, url, image: SITE + '/' + a.img, type: 'article', extra: [jsonld(articleLd), jsonld(bc.ld)].join('\n  ') }) + '\n' + header('article') + `
   <main id="main-content" tabindex="-1">
     <section class="news-hero"><div class="container">${bc.html}<span class="section-label">${a.cat}</span><h1>${a.title}</h1></div></section>
@@ -354,7 +356,7 @@ function buildArticle(a) {
   </main>
 ` + footer();
   write(`tin-tuc/${a.id}.html`, html);
-  return { loc: `/tin-tuc/${a.id}.html`, priority: '0.6' };
+  return { loc: `/tin-tuc/${a.id}.html`, priority: '0.6', lastmod: a.date };
 }
 
 function buildNewsIndex() {
@@ -482,11 +484,16 @@ function buildSitemap(extra) {
     { loc: '/thuc-don.html', priority: '0.9' },
     { loc: '/thuc-don-dai-tiec.html', priority: '0.9' },
     { loc: '/tin-tuc.html', priority: '0.6' },
+    { loc: '/gioi-thieu/khach-hang-noi-gi.html', priority: '0.6' },
     { loc: '/thiep-moi.html', priority: '0.5' },
     { loc: '/chinh-sach.html', priority: '0.3' }
   ];
-  const urls = [...base.slice(0, 2), ...extra.filter((e) => e.loc.startsWith('/dich-vu')), ...extra.filter((e) => e.loc.startsWith('/gioi-thieu')), ...base.slice(2, 3), ...extra.filter((e) => e.loc.startsWith('/tin-tuc')), ...base.slice(3)];
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${TODAY}</lastmod><priority>${u.priority}</priority></url>`).join('\n')}\n</urlset>\n`;
+  const urls = [...base.slice(0, 2), ...extra.filter((e) => e.loc.startsWith('/dich-vu')), ...extra.filter((e) => e.loc.startsWith('/gioi-thieu')), ...base.slice(2, 4), ...extra.filter((e) => e.loc.startsWith('/tin-tuc')), ...base.slice(4)];
+  // Giữ lastmod cũ để Google không thấy mọi trang 'vừa sửa' mỗi lần dựng lại; bài viết dùng ngày đăng riêng.
+  const prev = {};
+  try { for (const m of fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)) prev[m[1].replace(SITE, '')] = m[2]; } catch (e) {}
+  const lastmod = (u) => u.lastmod || prev[u.loc] || TODAY;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u.loc}</loc><lastmod>${lastmod(u)}</lastmod><priority>${u.priority}</priority></url>`).join('\n')}\n</urlset>\n`;
   write('sitemap.xml', xml);
 }
 
