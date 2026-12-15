@@ -120,3 +120,9 @@
   border-radius: 16px 16px 4px 16px;
   background: #f2e2db;
 }
+
+/* Bảng trong bài viết tin tức: cuộn ngang trên điện thoại */
+.article__content table { display: block; overflow-x: auto; width: 100%; margin: 16px 0 24px; border-collapse: collapse; background: #fff; }
+.article__content th, .article__content td { padding: 10px 12px; border: 1px solid #e1d5c9; text-align: left; vertical-align: top; min-width: 130px; }
+.article__content th { color: var(--maroon-900, #62131b); background: var(--cream-200, #f7ecdc); }
+.article__content h3 { margin-top: 20px; }
