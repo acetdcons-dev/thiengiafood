@@ -434,9 +434,9 @@ const ABOUT_PAGES = [
     slug: 'cam-ket-dat-tiec-tai-nha',
     h1: 'Những cam kết khi sử dụng dịch vụ đặt tiệc tại nhà Thiên Gia Food',
     description: 'Các cam kết của Thiên Gia Food về thực đơn, khẩu phần, thời gian phục vụ, báo giá và cách tiếp nhận phản hồi trong buổi tiệc.',
-    image: '/assets/images/ai/concepts/concept-buffet-setup-ai-v1.webp',
-    alt: 'Nhân viên chuẩn bị dụng cụ và bàn phục vụ trước giờ tiệc',
-    size: [1200, 800],
+    image: '/assets/images/tiec-thuc-te/bay-khau-phan-truoc-gio-tiec.webp',
+    alt: 'Các món được chia và bày sẵn theo từng phần trước giờ phục vụ',
+    size: [1200, 900],
     sections: [
       ['Đúng món và đúng số lượng đã thống nhất', '<p>Đội bếp chuẩn bị món và khẩu phần theo số bàn, số khách đã xác nhận. Món cần đổi sẽ được trao đổi trước. Nhân viên bày món và lên món theo hình thức phục vụ đã thống nhất cho buổi tiệc.</p>'],
       ['Chú trọng nguyên liệu và vệ sinh khi chế biến', '<p>Đội bếp chú trọng lựa chọn nguyên liệu, vệ sinh dụng cụ và khu vực sơ chế. Nếu khách có món kiêng hoặc dị ứng, hãy báo khi chốt thực đơn để đội bếp kiểm tra nguyên liệu, cách chế biến và khả năng đáp ứng.</p>'],
