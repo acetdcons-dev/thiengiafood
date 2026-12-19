@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="/refinement.css?v=20261129">
-<link rel="stylesheet" href="invite.css?v=3">
+<link rel="stylesheet" href="invite.css?v=4">
 </head>
 <body class="invite-page">
 
@@ -39,7 +39,7 @@
         <div class="invite-hero__copy">
           <p class="invite-hero__free">Miễn phí · Không cần tài khoản</p>
           <h1>Tạo thiệp mời online</h1>
-          <p>Chọn mẫu cho dịp của bạn, thêm lời mời rồi tải ảnh hoặc gửi link riêng cho từng khách.</p>
+          <p>Chọn mẫu, thay ảnh và nhập thông tin buổi tiệc. Tải thiệp ảnh hoặc gửi link mời riêng cho từng khách.</p>
           <a class="btn invite-hero__action" href="#mau-thiep">Chọn mẫu thiệp</a>
           <button type="button" class="invite-resume" id="resumeDraft" hidden>Mở bản nháp</button>
         </div>
@@ -82,6 +82,22 @@
           </div>
           <section id="inviteDetails" data-step-panel="details">
           <h2>Thông tin buổi tiệc</h2>
+          <div class="invite-photo-field">
+            <div class="form-group">
+              <label for="photoInput">Ảnh chính của thiệp</label>
+              <div class="invite-photo-upload">
+                <div class="invite-photo-preview" id="photoPreview" aria-hidden="true"></div>
+                <div class="invite-photo-actions">
+                  <input aria-describedby="photoHint" type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
+                  <button type="button" class="btn btn--ghost-red btn--sm" id="btnRemovePhoto" hidden>Xóa ảnh</button>
+                </div>
+              </div>
+            </div>
+            <label id="photoCropGroup" hidden>Canh khung ảnh
+              <select id="photoCrop"><option value="center">Giữa ảnh</option><option value="top">Phần trên</option><option value="bottom">Phần dưới</option></select>
+            </label>
+            <small id="photoHint">JPG, PNG hoặc WebP. Ảnh lưu trên thiết bị này và đi cùng bản PNG.</small>
+          </div>
           <div class="form-group">
             <label for="eventType">Loại thiệp</label>
             <select id="eventType"></select>
@@ -145,7 +161,7 @@
             <button type="button" class="btn btn--primary invite-next" data-invite-step="design">Tiếp tục thiết kế</button>
           </section>
           <section id="inviteDesign" data-step-panel="design" hidden>
-            <h2>Màu sắc, bố cục và ảnh</h2>
+            <h2>Màu sắc và bố cục</h2>
             <div class="form-group">
               <label id="paletteLabel">Màu sắc</label>
               <div class="invite-palette-grid" id="paletteGrid" role="group" aria-labelledby="paletteLabel"></div>
@@ -156,18 +172,6 @@
               <div class="invite-layout-grid" id="layoutGrid" role="group" aria-labelledby="layoutLabel"></div>
             </div>
 
-            <div class="form-group">
-              <label for="photoInput">Ảnh cá nhân (tùy chọn)</label>
-              <div class="invite-photo-upload">
-                <div class="invite-photo-preview" id="photoPreview" aria-hidden="true"></div>
-                <div class="invite-photo-actions">
-                  <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
-                  <button type="button" class="btn btn--ghost-red btn--sm" id="btnRemovePhoto" hidden>Xóa ảnh</button>
-                </div>
-              </div>
-            </div>
-
-            <small>Ảnh cá nhân hiển thị trong bản xem trước và ảnh PNG.</small>
             <button type="button" class="btn btn--primary invite-next" data-invite-step="share">Tiếp tục gửi thiệp</button>
           </section>
           <section id="inviteShare" data-step-panel="share" hidden>
@@ -225,7 +229,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="invite.js?v=3"></script>
+<script src="invite.js?v=4"></script>
 <nav class="mobile-contact" aria-label="Liên hệ nhanh"><a href="tel:0907881898">Gọi tư vấn</a><a href="https://zalo.me/0907881898" target="_blank" rel="noopener">Nhắn Zalo</a><a class="mobile-contact__primary" href="/thuc-don-dai-tiec.html">Xem thực đơn</a></nav>
 </body>
 </html>

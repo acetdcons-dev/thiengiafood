@@ -1,6 +1,8 @@
 /* Thiên Gia Food - invite.js (Thiệp Mời Online) */
 
 const EVENT_TYPES = {
+  totnghiep: { palette: 'royal', label: 'Tốt nghiệp', eyebrow: 'LỄ TỐT NGHIỆP', name1Label: 'Họ tên người tốt nghiệp', defaultMsg: 'Thân mời bạn đến chung vui trong ngày tốt nghiệp.', defaultHost: '' },
+  kyniem: { palette: 'sage', label: 'Kỷ niệm', eyebrow: 'TIỆC KỶ NIỆM', name1Label: 'Tên buổi tiệc hoặc người tổ chức', defaultMsg: 'Thân mời bạn đến chung vui và cùng ôn lại những kỷ niệm đẹp.', defaultHost: '' },
   tatnien: { palette: 'noir', label: 'Tất niên', eyebrow: 'TIỆC TẤT NIÊN', name1Label: 'Tên công ty hoặc đơn vị', defaultMsg: 'Trân trọng kính mời quý anh chị đến dự buổi tiệc cuối năm.', defaultHost: 'Ban tổ chức' },
   tannien: { palette: 'ruby', label: 'Tân niên', eyebrow: 'TIỆC TÂN NIÊN', name1Label: 'Tên công ty hoặc đơn vị', defaultMsg: 'Trân trọng kính mời quý anh chị dự tiệc và cùng chúc một năm mới thuận lợi.', defaultHost: 'Ban tổ chức' },
   sukien: { palette: 'royal', label: 'Sự kiện', eyebrow: 'THƯ MỜI THAM DỰ', name1Label: 'Tên sự kiện', defaultMsg: 'Trân trọng kính mời quý khách đến tham dự chương trình.', defaultHost: 'Ban tổ chức' },
@@ -77,16 +79,30 @@ const LAYOUT_STYLES = {
   minimal: { name: 'Tối giản' },
   arch: { name: 'Khung vòm' },
   confetti: { name: 'Hoa giấy' },
-  ticket: { name: 'Thư mời sự kiện' }
+  ticket: { name: 'Thư mời sự kiện' },
+  cinema: { name: 'Ảnh bìa toàn khung', frame: [1000, 660, 0] },
+  portrait: { name: 'Ảnh vòm', frame: [520, 540, [260, 260, 20, 20]] },
+  print: { name: 'Khung ảnh giấy', frame: [590, 500, 8] }
 };
 
 const CATEGORIES = [
-  ['all', 'Tất cả'], ['cuoihoi', 'Cưới hỏi'], ['treem', 'Sinh nhật & thôi nôi'],
+  ['all', 'Tất cả'], ['photo', 'Có khung ảnh'], ['cuoihoi', 'Cưới hỏi'], ['treem', 'Sinh nhật & thôi nôi'],
   ['congty', 'Tất niên & tân niên'], ['sukien', 'Sự kiện & khai trương'],
-  ['giadinh', 'Tân gia'], ['tuongniem', 'Đám giỗ & ma chay']
+  ['giadinh', 'Tân gia & kỷ niệm'], ['totnghiep', 'Tốt nghiệp'], ['tuongniem', 'Đám giỗ & ma chay']
 ].map(([key, label]) => ({ key, label }));
 
 const TEMPLATES = [
+  ['vuon-le', 'cuoi', 'sage', 'portrait', 'cuoihoi', 'Vườn lễ', 'Minh Khang', 'Ngọc Anh', 'wedding'],
+  ['sinh-nhat-anh-phim', 'sinhnhat', 'pastel', 'print', 'treem', 'Sinh nhật ảnh phim', 'Bé Minh An', '', 'birthday'],
+  ['mot-chang-duong', 'totnghiep', 'royal', 'print', 'totnghiep', 'Một chặng đường', 'Hoàng Gia Hân', '', 'grad'],
+  ['anh-den-tiec-toi', 'tatnien', 'noir', 'cinema', 'congty', 'Ánh đèn tiệc tối', 'Công ty An Phúc', '', 'event'],
+  ['dau-son', 'cuoi', 'ruby', 'cinema', 'cuoihoi', 'Dấu son', 'Gia Huy', 'Minh Thư', 'wedding'],
+  ['nang-dau-doi', 'thoinoi', 'cloud', 'portrait', 'treem', 'Nắng đầu đời', 'Bé Khánh Linh', '', 'birthday'],
+  ['tan-nien-khai-loc', 'tannien', 'ruby', 'ticket', 'congty', 'Tân niên khai lộc', 'Công ty Minh An'],
+  ['dem-khai-man', 'khaitruong', 'royal', 'cinema', 'sukien', 'Đêm khai màn', 'Lễ khai trương', '', 'event'],
+  ['ngay-minh-nho', 'kyniem', 'ivory', 'print', 'giadinh', 'Ngày mình nhớ', 'Kỷ niệm ngày cưới', '', 'wedding'],
+  ['ngay-tuong-nho', 'damgio', 'paper', 'minimal', 'tuongniem', 'Ngày tưởng nhớ', 'Nguyễn Văn Minh'],
+  ['trang-nghiem', 'tang', 'solemn', 'classic', 'tuongniem', 'Trang nghiêm', 'Nguyễn Văn Minh'],
   ['hien-hoa', 'cuoi', 'ivory', 'arch', 'cuoihoi', 'Hiên hoa', 'Minh Khang', 'Ngọc Anh'],
   ['may-xanh', 'thoinoi', 'cloud', 'confetti', 'treem', 'Mây xanh', 'Bé Tiểu Vy'],
   ['dem-vang', 'tatnien', 'noir', 'ticket', 'congty', 'Đêm vàng', 'Công ty An Phúc'],
@@ -107,11 +123,20 @@ const TEMPLATES = [
   ['nang-hong', 'thoinoi', 'pastel', 'arch', 'treem', 'Nắng hồng', 'Bé An Nhiên'],
   ['da-tiec', 'sukien', 'ivory', 'ticket', 'sukien', 'Dạ tiệc', 'Đêm tri ân'],
   ['mai-hien', 'tangia', 'sage', 'floral', 'giadinh', 'Mái hiên', 'Gia đình anh Quân']
-].map(([id, type, palette, layout, category, name, sample1, sample2]) =>
-  ({ id, type, palette, layout, category, name, sample1, sample2 })
+].map(([id, type, palette, layout, category, name, sample1, sample2, demoPhoto]) =>
+  ({ id, type, palette, layout, category, name, sample1, sample2, demoPhoto })
 );
 
+const DEMO_PHOTOS = {
+  wedding: '/assets/images/invitations/wedding-demo.webp',
+  birthday: '/assets/images/invitations/birthday-demo.webp',
+  grad: '/assets/images/invitations/graduation-demo.webp',
+  event: '/assets/images/invitations/gala-demo.webp'
+};
+const PHOTO_POSITIONS = { top: 0.22, center: 0.5, bottom: 0.78 };
+
 const EVENT_MOTIFS = {
+  totnghiep: '✦', kyniem: '✧',
   cuoi: '囍', hoi: '囍', thoinoi: '☁', sinhnhat: '✦', tangia: '◇', khaitruong: '✧',
   congty: '✦', tatnien: '✦', tannien: '❋', sukien: '◇', tang: '◇', damgio: '◇'
 };
@@ -124,8 +149,8 @@ const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ N
 
 const CORNER_FLOURISH = '<svg viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M2 2 V20 M2 2 H20"/><path d="M2 2 C 14 4, 20 10, 22 22" stroke-width="0.8" opacity="0.7"/><circle cx="9" cy="9" r="1.6" fill="currentColor" stroke="none"/></svg>';
 
-const MAX_PHOTO_DIM = 480;
-const PHOTO_QUALITY = 0.65;
+const MAX_PHOTO_DIM = 1200;
+const PHOTO_QUALITY = 0.82;
 const PHOTO_DATA_RE = /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+/=]+$/;
 
 let currentType = 'cuoi';
@@ -144,7 +169,7 @@ function escapeHtml(str) {
 }
 
 function isValidPhotoData(str) {
-  return typeof str === 'string' && str.length < 200000 && PHOTO_DATA_RE.test(str);
+  return typeof str === 'string' && str.length < 850000 && PHOTO_DATA_RE.test(str);
 }
 
 function formatDateVN(dateStr, timeStr) {
@@ -205,14 +230,14 @@ function loadImage(src) {
   });
 }
 
-function drawImageCover(ctx, img, x, y, w, h) {
+function drawImageCover(ctx, img, x, y, w, h, position = 0.5) {
   const ir = img.width / img.height;
   const r = w / h;
   let sx, sy, sw, sh;
   if (ir > r) {
     sh = img.height; sw = sh * r; sx = (img.width - sw) / 2; sy = 0;
   } else {
-    sw = img.width; sh = sw / r; sx = 0; sy = (img.height - sh) / 2;
+    sw = img.width; sh = sw / r; sx = 0; sy = (img.height - sh) * position;
   }
   ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
@@ -227,17 +252,19 @@ function renderCardHTML(data) {
   const dateStr = formatDateVN(data.eventDate, data.eventTime);
   const msg = data.message || cfg.defaultMsg;
   const host = data.hostName || cfg.defaultHost;
-  const photoHTML = isValidPhotoData(data.photo)
-    ? `<img class="invite-card__photo" src="${data.photo}" alt="">`
-    : '';
+  const photoSrc = isValidPhotoData(data.photo) ? data.photo : DEMO_PHOTOS[own(DEMO_PHOTOS, data.demoPhoto, '')];
+  const largeFrame = Boolean(LAYOUT_STYLES[layout].frame);
+  const crop = PHOTO_POSITIONS[own(PHOTO_POSITIONS, data.photoCrop, 'center')] * 100;
+  const photoHTML = photoSrc ? `<img class="invite-card__photo" src="${photoSrc}" alt="" style="object-position:50% ${crop}%">` : '';
   const cornersHTML = layout === 'floral'
     ? `<span class="invite-card__corner invite-card__corner--tl">${CORNER_FLOURISH}</span><span class="invite-card__corner invite-card__corner--br">${CORNER_FLOURISH}</span>`
     : '';
 
   return `
     ${cornersHTML}
+    ${largeFrame && photoHTML ? `<div class="invite-photo-frame">${photoHTML}</div>` : ''}
     <span class="invite-card__motif" aria-hidden="true">${EVENT_MOTIFS[data.type]}</span>
-    ${photoHTML}
+    ${largeFrame ? '' : photoHTML}
     <span class="invite-card__eyebrow">${escapeHtml(cfg.eyebrow)}</span>
     <h2 class="invite-card__title">${title}</h2>
     ${data.guestName ? `<p class="invite-card__guest">Kính mời ${escapeHtml(data.guestName)}</p>` : ''}
@@ -284,9 +311,12 @@ async function drawCardToCanvas(canvas, data) {
     const lines = String(text).split(/\r?\n/).flatMap(part => wrapText(ctx, part, width - 176));
     if (lines.length) rows.push({ lines, font, color, lineHeight, gap });
   };
-  addText(EVENT_MOTIFS[data.type], '60px Georgia, serif', palette.accent, 76, 25);
   const photo = isValidPhotoData(data.photo) ? await loadImage(data.photo).catch(() => null) : null;
-  if (photo) rows.push({ photo, lineHeight: 216, gap: 36 });
+  const largeFrame = LAYOUT_STYLES[data.layout].frame;
+  const [frameWidth, frameHeight, frameRadius] = largeFrame || [216, 216, [108, 108, 12, 12]];
+  if (photo && largeFrame) rows.push({ photo, lineHeight: frameHeight, gap: 40 });
+  addText(EVENT_MOTIFS[data.type], '60px Georgia, serif', palette.accent, 76, 25);
+  if (photo && !largeFrame) rows.push({ photo, lineHeight: frameHeight, gap: 36 });
   addText(cfg.eyebrow, '700 24px "Be Vietnam Pro", sans-serif', palette.accent, 34, 22);
   addText([data.name1, cfg.showName2 ? data.name2 : ''].filter(Boolean).join(' & '),
     '700 70px "Playfair Display", serif', palette.text, 96, 26);
@@ -302,7 +332,8 @@ async function drawCardToCanvas(canvas, data) {
 
   const rowHeight = row => (row.lines?.length || 1) * row.lineHeight + row.gap;
   const contentHeight = rows.reduce((sum, row) => sum + rowHeight(row), 0);
-  canvas.height = Math.max(1400, contentHeight + 190);
+  const edgePhoto = photo && data.layout === 'cinema';
+  canvas.height = Math.max(1400, contentHeight + (edgePhoto ? 95 : 190));
   drawGradientBg(ctx, palette, width, canvas.height);
   ctx.strokeStyle = palette.accent;
   ctx.lineWidth = data.layout === 'classic' ? 3 : 1;
@@ -344,16 +375,19 @@ async function drawCardToCanvas(canvas, data) {
   if (['classic', 'floral'].includes(data.layout)) ctx.strokeRect(48, 48, width - 96, canvas.height - 96);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  let y = (canvas.height - contentHeight) / 2;
+  let y = edgePhoto ? 0 : (canvas.height - contentHeight) / 2;
   for (const row of rows) {
     if (row.photo) {
-      const size = row.lineHeight;
-      const left = (width - size) / 2;
+      const left = (width - frameWidth) / 2;
+      if (data.layout === 'print') {
+        ctx.fillStyle = '#fffdf5';
+        ctx.fillRect(left - 18, y - 18, frameWidth + 36, frameHeight + 48);
+      }
       ctx.save();
       ctx.beginPath();
-      ctx.roundRect(left, y, size, size, [size / 2, size / 2, 12, 12]);
+      ctx.roundRect(left, y, frameWidth, frameHeight, frameRadius);
       ctx.clip();
-      drawImageCover(ctx, row.photo, left, y, size, size);
+      drawImageCover(ctx, row.photo, left, y, frameWidth, frameHeight, PHOTO_POSITIONS[own(PHOTO_POSITIONS, data.photoCrop, 'center')]);
       ctx.restore();
     } else if (row.divider) {
       ctx.fillStyle = palette.accent;
@@ -371,7 +405,10 @@ async function drawCardToCanvas(canvas, data) {
 function collectFormData() {
   const data = { type: currentType, palette: currentPalette, layout: currentLayout };
   for (const field of FIELDS) data[field] = el(field).value.trim();
-  if (currentPhotoData) data.photo = currentPhotoData;
+  if (currentPhotoData) {
+    data.photo = currentPhotoData;
+    data.photoCrop = el('photoCrop').value;
+  }
   return data;
 }
 
@@ -484,7 +521,7 @@ function sampleDataFor(tpl, thumbnail = false) {
     type: tpl.type, palette: tpl.palette, layout: tpl.layout,
     name1: tpl.sample1, name2: tpl.sample2, eventDate: '2027-01-16',
     eventTime: thumbnail ? '' : '18:00', venue: thumbnail ? '' : 'Địa điểm tổ chức', message: thumbnail ? ' ' : '',
-    hostName: thumbnail ? ' ' : ''
+    hostName: thumbnail ? ' ' : '', demoPhoto: tpl.demoPhoto
   };
 }
 
@@ -496,7 +533,7 @@ function templateCardHTML(tpl) {
       </div>
       <div class="template-card__caption">
         <h3 class="template-card__name">${tpl.name}</h3>
-        <p>${EVENT_TYPES[tpl.type].label}</p>
+        <p>${EVENT_TYPES[tpl.type].label}${tpl.demoPhoto ? ' · Thay ảnh' : ''}</p>
       </div>
       <div class="template-card__actions">
         <button type="button" class="btn btn--outline" data-demo="${tpl.id}" aria-label="Xem mẫu ${tpl.name}">Xem mẫu</button>
@@ -508,7 +545,7 @@ function templateCardHTML(tpl) {
 
 function renderGallery() {
   const grid = document.getElementById('templateGrid');
-  const list = currentCategory === 'all' ? TEMPLATES : TEMPLATES.filter(t => t.category === currentCategory);
+  const list = TEMPLATES.filter(t => currentCategory === 'all' || t.category === currentCategory || (currentCategory === 'photo' && t.demoPhoto));
   el('templateCount').textContent = list.length + ' mẫu miễn phí';
   grid.innerHTML = list.map(templateCardHTML).join('');
 
@@ -622,6 +659,7 @@ function setPhoto(photo) {
   preview.style.backgroundImage = currentPhotoData ? `url(${currentPhotoData})` : '';
   preview.classList.toggle('has-photo', Boolean(currentPhotoData));
   el('btnRemovePhoto').hidden = !currentPhotoData;
+  el('photoCropGroup').hidden = !currentPhotoData;
 }
 
 function removePhoto() {
@@ -669,6 +707,7 @@ function onShare() {
   if (!data) return;
   el('sharePhotoNote').hidden = !data.photo;
   delete data.photo;
+  delete data.photoCrop;
   if (!EVENT_TYPES[data.type].showName2) delete data.name2;
   const url = new URL(location.pathname, location.origin);
   const payload = Object.fromEntries(Object.entries(data).filter(([, value]) => value));
@@ -737,7 +776,8 @@ function normalizeData(raw) {
     type,
     palette: own(COLOR_PALETTES, raw.palette, EVENT_TYPES[type].palette),
     layout: own(LAYOUT_STYLES, raw.layout, 'classic'),
-    photo: isValidPhotoData(raw.photo) ? raw.photo : null
+    photo: isValidPhotoData(raw.photo) ? raw.photo : null,
+    photoCrop: Object.hasOwn(PHOTO_POSITIONS, raw.photoCrop) ? raw.photoCrop : 'center'
   };
   for (const field of FIELDS) {
     const limit = el(field).maxLength > 0 ? el(field).maxLength : 32;
@@ -767,6 +807,7 @@ function openDraft() {
   currentLayout = data.layout;
   for (const field of FIELDS) el(field).value = data[field];
   setPhoto(data.photo);
+  el('photoCrop').value = data.photoCrop;
   applySelections();
   showCreateMode();
   el('draftStatus').textContent = 'Đã mở bản nháp trên thiết bị này.';
@@ -871,7 +912,7 @@ function initEditor() {
     if (button.classList.contains('invite-next')) active.scrollIntoView({ block: 'nearest' });
   });
   const select = el('eventType');
-  for (const type of ['cuoi', 'hoi', 'sinhnhat', 'thoinoi', 'tangia', 'khaitruong', 'tatnien', 'tannien', 'congty', 'sukien', 'damgio', 'tang']) {
+  for (const type of ['cuoi', 'hoi', 'sinhnhat', 'thoinoi', 'tangia', 'khaitruong', 'tatnien', 'tannien', 'congty', 'sukien', 'totnghiep', 'kyniem', 'damgio', 'tang']) {
     select.add(new Option(EVENT_TYPES[type].label, type));
   }
   select.addEventListener('change', () => {
