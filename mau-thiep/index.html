@@ -1,0 +1,236 @@
+﻿<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>12 mẫu thiệp tương tác · Thiên Gia Food</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--paper:#fbf5e9;--ink:#42191f;--accent:#a36c3d;--deep:#591d28;--soft:#ede0cb;--line:color-mix(in srgb,var(--accent) 35%,transparent);--display:"Playfair Display",Georgia,serif;--body:"Be Vietnam Pro",Arial,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.65 var(--body)}
+img{display:block;width:100%;object-fit:cover} h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--display);line-height:1.08;font-weight:600;overflow-wrap:anywhere}
+h2{font-size:clamp(2rem,6vw,4rem)}
+button,a,select,input,textarea{font:inherit}button,select{cursor:pointer}a{color:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;padding:12px max(20px,calc((100vw - 1140px)/2));background:var(--paper);border-bottom:1px solid var(--line)}
+.bar strong{font-family:var(--display);font-size:1.1rem}
+.bar-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar-tools select,.quiet{border:1px solid var(--line);border-radius:6px;color:inherit;background:transparent;padding:7px 10px;font-size:.77rem;min-height:40px}
+.bar-back{font-size:.8rem;font-weight:600;text-underline-offset:4px}
+.main{max-width:1200px;margin:auto;padding:24px 22px 0}
+.cover{border:1px solid var(--line);display:grid;grid-template-columns:1.02fr 1fr;min-height:640px;overflow:hidden}
+.cover-photo{position:relative;min-height:100%;background:var(--soft)}
+.cover-photo img{width:100%;height:100%;position:absolute;inset:0;object-position:center 38%}
+.cover-text{display:grid;align-content:center;justify-items:center;position:relative;isolation:isolate;text-align:center;gap:16px;padding:56px 36px;background:var(--deep);color:var(--paper)}
+.cover-text:before{content:"";position:absolute;inset:15px;pointer-events:none;border:1px solid color-mix(in srgb,var(--paper) 38%,transparent);z-index:-1}
+.seal{min-width:54px;min-height:42px;padding:4px 10px;border:1px solid currentColor;border-radius:32px;display:grid;place-items:center;font:italic 500 1rem var(--display);letter-spacing:.02em;white-space:nowrap}
+.kicker{font-size:.7rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+.cover h1{font-size:clamp(2.8rem,5.7vw,5.4rem);letter-spacing:-.055em}
+.cover h1 em{font-size:.63em;line-height:1.15;font-weight:500;display:block;letter-spacing:0}
+.cover time{font-size:.82rem;letter-spacing:.18em}
+.cta{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--deep);background:var(--deep);color:var(--paper);min-height:46px;padding:10px 19px;border-radius:5px;font-size:.87rem;font-weight:700}
+.cover .cta{background:var(--paper);color:var(--deep);border-color:var(--paper)}
+.secondary{background:transparent;color:var(--deep);border-color:var(--line)}
+main .cover-text .guest{font-family:var(--display);font-style:italic;font-size:1.08rem;max-width:34ch}
+.cover.no-photo{grid-template-columns:minmax(0,750px);justify-content:center;min-height:515px;border:0}
+.cover.no-photo .cover-text{min-height:515px}
+.cover.no-photo .cover-photo{display:none}
+.theme-baby .cover-photo img{object-position:center 38%}
+.theme-baby .cover-text{background:var(--soft);color:var(--ink)}
+.theme-baby .cover-text:before{border-color:var(--line);border-radius:36% 36% 2% 2% / 25% 25% 2% 2%}
+.theme-baby .cover .cta{background:var(--deep);color:var(--paper)}
+.theme-event .cover-text{text-align:left;justify-items:start}
+.theme-event .cover-photo{order:2}
+.theme-event .cover h1{letter-spacing:-.04em;font-size:clamp(2.6rem,5.7vw,5rem)}
+.theme-remembrance .cover h1{font-size:clamp(2.55rem,6vw,5rem);letter-spacing:-.025em}
+.reset{margin:0}
+.section{padding:clamp(46px,8vw,100px) 0;border-bottom:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,6vw,80px);align-items:start}
+.section .kicker{color:var(--accent);margin-bottom:10px}
+.message{font:500 clamp(1.2rem,2.5vw,1.6rem)/1.55 var(--display);max-width:42ch}
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:21px;max-width:54ch}
+.hosts p{font-size:.85rem}.hosts strong{display:block;margin-bottom:3px}
+.plan{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,6vw,80px)}
+.schedule{display:grid;gap:15px}
+.schedule article{border-top:1px solid var(--line);padding-top:16px}
+.schedule time{color:var(--accent);font-size:.86rem;font-weight:700}
+.schedule h3{font-size:1.5rem;margin:5px 0}
+.schedule p{font-size:.89rem}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.timer{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.timer span{min-width:51px;text-align:center;font-size:.68rem;padding:6px;border:1px solid var(--line)}
+.timer strong{display:block;font:600 1.4rem var(--display)}
+.gallery-head{margin-bottom:20px}
+.album{display:grid;grid-template-columns:1fr 1.17fr 1fr;gap:12px}
+.album.one{grid-template-columns:minmax(0,1fr)}
+.album button{padding:0;border:0;background:none;overflow:hidden;color:inherit}
+.album button img{aspect-ratio:4/5;transition:scale .25s ease}
+.album button:hover img{scale:1.04}
+.album.one button img{aspect-ratio:16/8;object-position:center 45%}
+.reply{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.reply p{margin-top:10px;font-size:.9rem}
+.form,.editor-form{display:grid;gap:11px}
+.form label,.editor-form label{display:grid;gap:4px;font-weight:600;font-size:.83rem}
+input,textarea,.form select{width:100%;min-height:44px;color:var(--ink);border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:9px}
+footer{text-align:center;padding:34px 12px;font:italic 500 1.2rem var(--display)}
+.sound{position:fixed;z-index:2;bottom:18px;right:18px;min-height:46px;min-width:110px;background:var(--paper);color:var(--deep);border:1px solid var(--accent);border-radius:26px;padding:8px 14px;font-weight:700;font-size:.79rem;box-shadow:0 6px 20px #25161b26}
+dialog{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);max-width:min(92vw,560px);max-height:90dvh}
+dialog::backdrop{background:#1e1418b5}
+dialog .close{display:block;margin:0 0 9px auto}
+dialog form{padding:4px 12px 12px}
+#lightbox img{max-height:76dvh;max-width:86vw;width:auto;object-fit:contain}
+@media(max-width:720px){
+.main{padding:12px 13px 0}.cover{grid-template-columns:1fr;min-height:0}.cover-photo{min-height:0;aspect-ratio:4/4.2}.cover-text{padding:34px 22px;gap:12px}.cover-text:before{inset:9px}.cover h1{font-size:clamp(2.55rem,11.4vw,4.6rem)}.seal{width:40px}.cover.no-photo,.cover.no-photo .cover-text{min-height:430px}.intro,.plan,.reply{grid-template-columns:1fr;gap:20px}.album{gap:6px}.album.one button img{aspect-ratio:4/5}.section{padding-inline:6px}.reply input,.reply select,.editor-form input{font-size:16px}.bar{padding:8px 13px}.bar-tools{gap:6px}.bar-tools select{max-width:56vw}footer{padding-bottom:75px}
+}
+@media(max-width:720px){.theme-event .cover-photo{order:0}.seal{min-width:40px;min-height:36px;font-size:.85rem}}
+
+.cover-heading,.cover-meta{display:grid;justify-items:inherit;gap:12px}
+.cover-heading h1{max-width:16ch}
+.cover-meta .cta{margin-top:3px}
+.cover-meta time{font-variant-numeric:tabular-nums}
+.cover{box-shadow:0 21px 58px #30211a19}
+.cover .kicker{line-height:1.35}
+.main{padding-bottom:42px}
+#story .section{scroll-margin-top:24px}
+#story .intro,#story .plan,#story .reply{padding-inline:clamp(10px,4vw,57px)}
+#story .plan{background:var(--soft)}
+#story .section:has(.album){padding-inline:clamp(10px,4vw,57px)}
+.schedule article{display:grid;grid-template-columns:minmax(62px, .28fr) 1fr;align-items:baseline;gap:12px}
+.album{grid-auto-rows:1fr}
+.album button img{height:100%;max-height:420px}
+.album button:only-child img{max-height:480px}
+
+.art-heirloom{--paper:#f8eedb;--deep:#661b2a}
+.art-heirloom .cover{background:#f8eedb;border:0;padding:21px;gap:0;grid-template-columns:1.05fr .95fr}
+.art-heirloom .cover-photo{order:2;margin:18px 18px 18px 0;min-height:0;isolation:isolate}
+.art-heirloom .cover-photo img{border-radius:47% 47% 2% 2% / 23% 23% 2% 2%;object-position:50% 38%}
+.art-heirloom .cover-photo{background:transparent}
+.art-heirloom .cover-text{background:transparent;color:#591b28;gap:25px;text-align:center}
+.art-heirloom .cover-text::before{inset:0;background:none;border-color:#9e61436d}
+.art-heirloom .cover-heading{gap:13px}
+.art-heirloom .cover h1{max-width:none;letter-spacing:-.057em}
+.art-heirloom .cover h1 em{color:#754238}
+.art-heirloom .seal,.art-letterpress .seal{border:0;padding:0;font:600 2.4rem/1 Georgia,serif;min-height:0}
+.art-heirloom .cover .cta,.art-letterpress .cover .cta{color:#fff7e9;background:#6b2030;border-color:#6b2030;border-radius:30px;min-width:132px}
+.art-heirloom .cover-meta time::before,.art-heirloom .cover-meta time::after{content:"";width:32px;height:1px;background:#a77050;display:inline-block;vertical-align:middle;margin:0 8px}
+.art-heirloom .album{grid-template-columns:1.42fr .82fr .82fr}
+.art-heirloom .album button:first-child img{object-position:52% center}
+
+.art-letterpress .cover{grid-template-columns:1fr 1.05fr;background:var(--paper)}
+.art-letterpress .cover-photo{margin:35px;min-height:0;transform:rotate(-3deg);border:8px solid #fffaf0;box-shadow:0 15px 33px #432b2140}
+.art-letterpress .cover-text{background:transparent;color:var(--ink)}
+.art-letterpress .cover-text::before{border:0;border-left:1px solid var(--line);inset:48px 0}
+.art-letterpress .cover h1{font-size:clamp(2.55rem,5.2vw,4.8rem)}
+
+.art-storybook .cover,.art-polaroid .cover{border:0;border-radius:22px;background:var(--soft);padding:24px;gap:14px;min-height:570px}
+.art-storybook .cover{background:radial-gradient(circle at 12% 21%,#fff 0 4px,transparent 5px),radial-gradient(circle at 56% 80%,#fff 0 3px,transparent 4px),linear-gradient(140deg,var(--soft),var(--paper));background-size:94px 95px,119px 115px,auto}
+.art-storybook .cover-photo,.art-polaroid .cover-photo{min-height:0}
+.art-storybook .cover-photo{margin:20px 26px;order:2;border:7px solid #f8fcff;border-radius:49% 49% 38% 38% / 47% 47% 33% 33%;overflow:hidden;box-shadow:0 10px 26px #39546628}
+.art-storybook .cover-text,.art-polaroid .cover-text{background:transparent}
+.art-storybook .cover-text::before,.art-polaroid .cover-text::before{display:none}
+.art-storybook .cover h1,.art-polaroid .cover h1{letter-spacing:-.04em}
+.art-storybook .seal{width:56px;height:56px;border-radius:50%;background:#fff;border-color:#abc2ce;font:600 1.35rem var(--display)}
+.art-polaroid .cover-photo{margin:24px 34px 24px 48px;border:10px solid #fffdf7;border-bottom-width:35px;transform:rotate(-4deg);box-shadow:0 12px 25px #48263735}
+
+.art-gala .cover{display:grid;grid-template:1fr / 1fr;background:#0e2523;min-height:660px;border:0}
+.art-gala .cover-photo,.art-gala .cover-text{grid-area:1/1;-webkit-order:0;order:0}
+.art-gala .cover-text{justify-items:start;text-align:left;padding-inline:clamp(27px,7vw,98px);background:linear-gradient(90deg,#112524fa 0%,#112524d9 36%,#11252440 74%,#11252414 100%);color:#fff7e6;z-index:1}
+.art-gala .cover-text::before{inset:18px;border-color:#ddbd7c80}
+.art-gala .cover h1{font-size:clamp(2.7rem,6.9vw,6.1rem);max-width:12ch}
+.art-gala .cover .cta{background:#f3d7a0;color:#1d2d28;border-color:#f3d7a0}
+.art-gala .seal,.art-festival .seal{border-radius:4px;font:600 .82rem var(--body);color:#f9dc9c}
+.art-festival .cover{background:#812a33;border:0;padding:15px;gap:15px;grid-template-columns:.85fr 1.15fr;min-height:560px}
+.art-festival .cover-photo{margin:14px;min-height:0;overflow:hidden;border-radius:50% 50% 1px 1px / 27% 27% 0 0}
+.art-festival .cover-text{background:transparent;color:#fff4db}
+.art-festival .cover-text::before{border-color:#e6bf7894;inset:0}
+.art-launch .cover{display:grid;grid-template-columns:1.3fr 1fr;background:#e8ded0;min-height:560px;border:0;padding:20px;gap:18px}
+.art-launch .cover-photo{margin:0;min-height:0;order:0}
+.art-launch .cover-text{color:#243431;background:#fbf6ed;padding:44px 32px}
+.art-launch .cover-text::before{border-color:#a4a893;inset:10px}
+.art-launch .cover h1{font-size:clamp(2.6rem,5.1vw,4.85rem)}
+.art-launch .cover .seal{border:0;background:#243431;color:#fff5df;width:48px;height:44px;border-radius:0;font:700 .85rem var(--body)}
+.art-launch .cover .cta{background:#243431;color:#fff5df;border-color:#243431}
+
+.art-ticket .cover{background:#f6f2e8;border:1px dashed #53667f;border-radius:12px;grid-template-columns:1fr .78fr;min-height:570px}
+.art-ticket .cover-photo{margin:24px;min-height:0;border-radius:6px;overflow:hidden}
+.art-ticket .cover-text{background:#243a56}
+.art-ticket .cover-text::before{border-style:dashed}
+.art-ticket .cover h1{letter-spacing:-.02em}
+.art-garden .cover{background:#e1e7d5;min-height:565px;border:0;padding:18px;gap:18px}
+.art-garden .cover-photo{order:2;min-height:0;border-radius:2px 90px 2px 2px;overflow:hidden}
+.art-garden .cover-text{background:#f7f4e7;color:#2b462e}
+.art-garden .cover-text:before{border-color:#8ca17b}
+.art-garden .cover h1{font-size:clamp(2.45rem,5vw,4.4rem)}
+.art-garden .cover .cta{background:#395641;color:#fffaf0}
+
+.art-remembrance .cover{padding:18px;min-height:500px;background:#eae4d6;grid-template-columns:.78fr 1fr}
+.art-remembrance .cover-photo{min-height:0}
+.art-remembrance .cover-text{background:#f9f5ec;color:#423e37}
+.art-remembrance .cover-text::before{border-color:#aaa091}
+.art-remembrance .cover h1{font-size:clamp(2.5rem,5.1vw,4.25rem)}
+.art-remembrance .cover .cta{background:#504940;color:#fff8eb}
+.art-obituary .cover.no-photo{min-height:460px;background:transparent;box-shadow:none}
+.art-obituary .cover.no-photo .cover-text{background:#292d2b;min-height:460px;border:8px double #e7e1d2}
+.art-obituary .cover-text::before{inset:17px}
+.art-obituary .seal,.art-remembrance .seal{font-size:.86rem;text-transform:uppercase;letter-spacing:.09em}
+@media(max-width:720px){
+  .cover-heading,.cover-meta{gap:8px}
+  .cover-heading h1{font-size:clamp(2.35rem,10vw,4rem)}
+  .cover-meta .cta{min-height:42px}
+  .art-heirloom .cover{display:grid;grid-template-columns:minmax(0,1fr);padding:14px 16px 16px;border:1px solid #b7846360;gap:10px}
+  .art-heirloom .cover-text{display:contents}
+  .art-heirloom .cover-heading{order:0;margin:0;justify-items:center;text-align:center;gap:5px}
+  .art-heirloom .cover-heading h1{font-size:clamp(2.45rem,11vw,4rem)}
+  .art-heirloom .seal,.art-letterpress .seal{width:auto;font-size:1.65rem}
+  .art-heirloom .cover-photo{order:1;margin:0 auto;width:min(75%,296px);aspect-ratio:1/1.06}
+  .art-heirloom .cover-meta{order:2;justify-items:center;text-align:center}
+  .art-heirloom .album{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:8px}
+  .art-heirloom .album button:first-child{grid-column:1/-1}
+  .art-heirloom .album button:first-child img{aspect-ratio:3/2}
+  .art-letterpress .cover,.art-storybook .cover,.art-polaroid .cover,.art-festival .cover,.art-ticket .cover,.art-garden .cover,.art-remembrance .cover{grid-template-columns:minmax(0,1fr);min-height:0;gap:6px;padding:12px}
+  .art-letterpress .cover-photo,.art-polaroid .cover-photo,.art-storybook .cover-photo,.art-festival .cover-photo,.art-ticket .cover-photo,.art-garden .cover-photo,.art-remembrance .cover-photo{margin:9px auto 0;aspect-ratio:5/4;width:min(76%,280px);order:0}
+  .art-letterpress .cover-text{padding:16px}.art-letterpress .cover-text::before{display:none}
+  .art-storybook .cover,.art-polaroid .cover{padding:16px}
+  .art-storybook .cover-text,.art-polaroid .cover-text{padding:16px 12px}
+  .art-storybook .seal{width:38px;height:38px}
+  .art-gala .cover{min-height:min(75dvh,520px)}
+  .art-gala .cover-photo{aspect-ratio:auto}
+  .art-gala .cover-text{padding:24px 29px;align-content:end;background:linear-gradient(0deg,#102522fa 4%,#102522d9 46%,#1025220d 100%)}
+  .art-gala .cover-photo img{object-position:48% center}
+  .art-gala .cover-text::before{inset:9px}
+  .art-garden .cover-photo,.art-ticket .cover-photo,.art-remembrance .cover-photo{width:100%}
+  .art-festival .cover-text,.art-ticket .cover-text,.art-garden .cover-text,.art-remembrance .cover-text{padding:23px 18px}
+  .art-launch .cover{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px;min-height:0}
+  .art-launch .cover-photo{aspect-ratio:16/9}
+  .art-launch .cover-text{padding:24px 22px;align-content:start}
+  .art-obituary .seal,.art-remembrance .seal{width:auto}
+  #story .intro,#story .plan,#story .reply,#story .section:has(.album){padding-inline:15px}
+  .art-obituary .cover.no-photo,.art-obituary .cover.no-photo .cover-text{min-height:360px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<header class="bar">
+<strong>Thiên Gia Food · Mẫu thiệp tương tác</strong>
+<div class="bar-tools"><label><select id="sample" aria-label="Chọn dịp để xem mẫu"></select></label><button class="quiet" id="edit" type="button">Thử sửa mẫu</button><a class="bar-back" href="/thiep-moi.html">Về trang tạo thiệp</a></div>
+</header>
+<main class="main" id="studio"></main>
+<button class="sound" id="sound" type="button" aria-pressed="false" hidden>♫ Bật nhạc</button>
+<audio id="music" src="./loi-hen.mp3" preload="none" loop></audio>
+<dialog id="lightbox" aria-label="Ảnh phóng to"><form method="dialog"><button class="quiet close">Đóng ảnh</button><img id="lightPhoto" alt=""></form></dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+<form id="editForm" class="editor-form" method="dialog">
+<button type="button" class="quiet close" id="closeEdit">Đóng</button>
+<h3 id="editTitle">Chỉnh thông tin thiệp</h3>
+<label>Tên trên thiệp<input id="editName" maxlength="85" required></label>
+<label>Tên thứ hai nếu có<input id="editPartner" maxlength="55"></label>
+<label>Khách mời<input id="editGuest" maxlength="85"></label>
+<label>Địa điểm<input id="editVenue" maxlength="100" required></label>
+<label>Thay ảnh bìa <input id="editPhoto" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<button class="cta" value="apply">Xem thiệp đã chỉnh</button>
+</form></dialog>
+<script src="./mau-thiep.js"></script>
+</html>

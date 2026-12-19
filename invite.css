@@ -19,6 +19,9 @@
 .invite-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .invite-hero .invite-hero__action { background: #f5e1bf; color: #41131c; border: 1px solid #f5e1bf; }
 .invite-hero .invite-hero__action:hover { background: #fff5db; color: #41131c; }
+.invite-interactive-link { display: table; margin-top: 13px; padding-block: 7px; color: #fff6e9; text-decoration: underline; text-underline-offset: 4px; font-size: .88rem; font-weight: 600; }
+.invite-interactive-link:hover { color: #f1cc92; }
+.invite-interactive-link span { margin-left: 3px; }
 .invite-resume {
   display: inline-block; background: none; border: 0; padding: 12px 0; color: #fff6e9;
   font: inherit; text-decoration: underline; cursor: pointer; margin-left: 12px;
