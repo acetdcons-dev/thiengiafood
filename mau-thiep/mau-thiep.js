@@ -35,7 +35,7 @@ const art = {
 };
 const el=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const img=file=>'./anh/'+file+'.webp';
+const img=file=>/^(data:image\/|blob:)/.test(file)?file:'./anh/'+file+'.webp';
 const detailDate=new Intl.DateTimeFormat('vi-VN',{dateStyle:'full',timeZone:'Asia/Ho_Chi_Minh'});
 const requested=samples.find(sample=>sample.id===location.hash.slice(1));
 let current={...(requested||samples[0])}, customPhoto='', opened=false, timer=0;
@@ -88,11 +88,11 @@ function render(){
  const cover=customPhoto||(photo?img(photo):''), date=new Date(s.date+'T12:00:00+07:00');
  const title=esc(s.name)+(s.partner?'<em>&amp; '+esc(s.partner)+'</em>':'');
  const names=[s.name,s.partner].filter(Boolean).join(' và ');
- const message=s.id==='cuoi'
+ const message=s.customMessage|| (s.id==='cuoi'
   ? 'Gia đình hai họ trân trọng kính mời bạn đến dự lễ thành hôn và dùng bữa cơm thân mật cùng '+names+'.'
-  : s.id==='an-hoi' ? 'Gia đình hai họ kính mời bạn đến dự lễ ăn hỏi và chung vui cùng '+names+'.' : s.message;
+  : s.id==='an-hoi' ? 'Gia đình hai họ kính mời bạn đến dự lễ ăn hỏi và chung vui cùng '+names+'.' : s.message);
  const mark=design.mark||s.mark;
- const archive=design.album||s.album||[];
+ const archive=s.customAlbum||design.album||s.album||[];
  const guest=s.guest||'Quý khách';
  document.body.className='theme-'+type+' art-'+design.style;
  ['paper','ink','deep','accent','soft'].forEach((key,i)=>document.documentElement.style.setProperty('--'+key,(s.colors||palettes[type])[i]));

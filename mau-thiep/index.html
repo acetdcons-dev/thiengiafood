@@ -212,10 +212,12 @@ dialog form{padding:4px 12px 12px}
   .art-obituary .cover.no-photo,.art-obituary .cover.no-photo .cover-text{min-height:360px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+#editor{width:min(560px,94vw);max-height:92dvh;padding:26px;border:1px solid #d9c7bd;border-radius:12px}#editor h3{font-size:28px}.editor-form input,.editor-form textarea{width:100%;padding:10px;border:1px solid #d9c7bd;border-radius:5px;background:#fffdf9;color:#42191f}.editor-form textarea{min-height:90px}.editor-form fieldset{border:0;padding:0;display:grid;gap:12px;margin:12px 0}.editor-form legend{font-weight:700;padding:10px 0}.editor-note{font-size:12px;line-height:1.6;color:#6b555b}.cover-photo[data-edit]{cursor:pointer}.bar-back{font-size:13px}#exportStatus{font-size:13px;padding:8px 20px;text-align:center}
 </style>
 <header class="bar">
 <strong>Thiên Gia Food · Mẫu thiệp tương tác</strong>
-<div class="bar-tools"><label><select id="sample" aria-label="Chọn dịp để xem mẫu"></select></label><button class="quiet" id="edit" type="button">Thử sửa mẫu</button><a class="bar-back" href="/thiep-moi.html">Về trang tạo thiệp</a></div>
+<div class="bar-tools"><label><select id="sample" aria-label="Chọn dịp để xem mẫu"></select></label><button class="quiet" id="edit" type="button">Chỉnh thiệp</button><a class="bar-back" href="/thiep-moi.html">Về trang tạo thiệp</a></div>
 </header>
 <main class="main" id="studio"></main>
 <button class="sound" id="sound" type="button" aria-pressed="false" hidden>♫ Bật nhạc</button>
@@ -233,5 +235,6 @@ dialog form{padding:4px 12px 12px}
 <button class="cta" value="apply">Xem thiệp đã chỉnh</button>
 </form></dialog>
 <script src="./mau-thiep.js"></script>
+<script src="./editor-pro.js"></script>
 <script>if(new URLSearchParams(location.search).has("edit"))document.getElementById("edit").click();</script>
 </html>
