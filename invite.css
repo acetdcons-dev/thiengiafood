@@ -242,3 +242,5 @@
   .invite-steps button span { display: none; }
   .template-card__actions { padding-inline: 9px; }
 }
+
+.interactive-thumb{display:block;position:relative;aspect-ratio:3/4;overflow:hidden;background:#532333}.interactive-thumb img{width:100%;height:100%;object-fit:cover;display:block}.interactive-thumb span{position:absolute;inset:auto 0 0;padding:45px 18px 24px;color:white;font:600 26px/1.2 Georgia,serif;background:linear-gradient(transparent,#28121bdd);text-align:center}.template-card__actions a{flex:1;text-align:center}

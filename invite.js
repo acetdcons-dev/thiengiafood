@@ -544,11 +544,13 @@ function templateCardHTML(tpl) {
   `;
 }
 
+const INTERACTIVE_CARDS = [["cuoi", "cuoihoi", "Hỷ duyên", "cuoi-do-v2"], ["an-hoi", "cuoihoi", "Lời hẹn hai nhà", "phong-bi"], ["thoi-noi", "treem", "Khu vườn tuổi thơ", "thoi-noi-vuon-v2"], ["sinh-nhat", "treem", "Sinh nhật ảnh giấy", "be"], ["tan-gia", "giadinh", "Nhà mới an vui", "nha-moi-v2"], ["tat-nien", "congty", "Dạ tiệc ánh kim", "gala-anh-kim-v2"], ["tan-nien", "congty", "Xuân sum vầy", "tan-nien-v2"], ["su-kien", "sukien", "Ngày ra mắt", "su-kien"], ["tot-nghiep", "totnghiep", "Dấu mốc trưởng thành", "tot-nghiep"], ["ky-niem", "giadinh", "Năm tháng bên nhau", "ban-tiec"], ["dam-gio", "tuongniem", "Tưởng nhớ", "tinh-lang-v2"], ["cao-pho", "tuongniem", "Lời kính báo", "tinh-lang-v2"]];
 function renderGallery() {
   const grid = document.getElementById('templateGrid');
   const list = TEMPLATES.filter(t => currentCategory === 'all' || t.category === currentCategory || (currentCategory === 'photo' && t.demoPhoto));
-  el('templateCount').textContent = list.length + ' mẫu miễn phí';
-  grid.innerHTML = list.map(templateCardHTML).join('');
+  const interactive = INTERACTIVE_CARDS.filter(t => currentCategory === 'all' || currentCategory === 'photo' || t[1] === currentCategory);
+  el('templateCount').textContent = (list.length + interactive.length) + ' mẫu miễn phí';
+  grid.innerHTML = interactive.map(([id, category, name, photo]) => `<article class="template-card"><a class="interactive-thumb" href="/mau-thiep/#${id}" aria-label="Xem mẫu ${name}"><img src="/mau-thiep/anh/${photo}.webp" alt="${name}" loading="lazy"><span>${name}</span></a><div class="template-card__caption"><h3 class="template-card__name">${name}</h3><p>Thiệp online · Album & nhạc theo dịp</p></div><div class="template-card__actions"><a class="btn btn--outline" href="/mau-thiep/#${id}">Xem mẫu</a><a class="btn btn--primary" href="/mau-thiep/?edit=1#${id}">Dùng mẫu</a></div></article>`).join('') + list.map(templateCardHTML).join('');
 
   list.forEach(tpl => {
     const holder = grid.querySelector(`[data-thumb="${tpl.id}"]`);
