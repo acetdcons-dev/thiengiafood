@@ -16,9 +16,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="/refinement.css?v=20261129">
-<link rel="stylesheet" href="invite.css?v=2">
+<link rel="stylesheet" href="invite.css?v=3">
 </head>
-<body>
+<body class="invite-page">
 
 <header class="header is-scrolled invite-header">
   <div class="container header__inner">
@@ -39,13 +39,13 @@
         <div class="invite-hero__copy">
           <p class="invite-hero__free">Miễn phí · Không cần tài khoản</p>
           <h1>Tạo thiệp mời online</h1>
-          <p>Thiệp cưới, thôi nôi, tiệc công ty và những dịp bạn muốn mời người thân. Chọn mẫu, điền thông tin rồi gửi thiệp.</p>
+          <p>Chọn mẫu cho dịp của bạn, thêm lời mời rồi tải ảnh hoặc gửi link riêng cho từng khách.</p>
           <a class="btn invite-hero__action" href="#mau-thiep">Chọn mẫu thiệp</a>
           <button type="button" class="invite-resume" id="resumeDraft" hidden>Mở bản nháp</button>
         </div>
-        <img src="assets/images/invite-stationery.webp" alt="" width="1100" height="733" fetchpriority="high">
+        <img src="assets/images/invite-hero-stationery.webp" alt="" width="1200" height="900" fetchpriority="high">
       </div>
-      <h2 class="invite-gallery-title" id="mau-thiep">Mẫu thiệp theo dịp</h2>
+      <div class="invite-gallery-heading"><h2 class="invite-gallery-title" id="mau-thiep">Chọn mẫu thiệp</h2><p id="templateCount" role="status"></p></div>
       <div class="invite-pills" id="categoryPills" role="group" aria-label="Lọc mẫu theo dịp"></div>
       <div class="template-grid" id="templateGrid"></div>
       <div class="invite-gallery-footer">
@@ -75,6 +75,12 @@
 
       <div class="invite-layout">
         <form class="invite-form" id="inviteForm">
+          <div class="invite-steps" role="group" aria-label="Các bước soạn thiệp">
+            <button type="button" data-invite-step="details" aria-controls="inviteDetails"><span>1</span> Nội dung</button>
+            <button type="button" data-invite-step="design" aria-controls="inviteDesign"><span>2</span> Thiết kế</button>
+            <button type="button" data-invite-step="share" aria-controls="inviteShare"><span>3</span> Gửi thiệp</button>
+          </div>
+          <section id="inviteDetails" data-step-panel="details">
           <h2>Thông tin buổi tiệc</h2>
           <div class="form-group">
             <label for="eventType">Loại thiệp</label>
@@ -136,8 +142,10 @@
                 <small>Số này sẽ xuất hiện dưới dạng nút liên hệ trên thiệp online.</small>
               </div>
           </details>
-          <details class="invite-options">
-            <summary>Màu sắc, bố cục và ảnh</summary>
+            <button type="button" class="btn btn--primary invite-next" data-invite-step="design">Tiếp tục thiết kế</button>
+          </section>
+          <section id="inviteDesign" data-step-panel="design" hidden>
+            <h2>Màu sắc, bố cục và ảnh</h2>
             <div class="form-group">
               <label id="paletteLabel">Màu sắc</label>
               <div class="invite-palette-grid" id="paletteGrid" role="group" aria-labelledby="paletteLabel"></div>
@@ -159,8 +167,12 @@
               </div>
             </div>
 
-              <small>Ảnh cá nhân hiển thị trong bản xem trước và ảnh PNG.</small>
-          </details>
+            <small>Ảnh cá nhân hiển thị trong bản xem trước và ảnh PNG.</small>
+            <button type="button" class="btn btn--primary invite-next" data-invite-step="share">Tiếp tục gửi thiệp</button>
+          </section>
+          <section id="inviteShare" data-step-panel="share" hidden>
+          <h2>Tải và chia sẻ thiệp</h2>
+          <p class="invite-share-intro">Tải ảnh để gửi trực tiếp hoặc tạo link để khách mở thiệp, xem chỉ đường và lưu lịch.</p>
           <div class="invite-actions">
             <button type="button" class="btn btn--outline" id="btnDownload">Tải ảnh PNG</button>
             <button type="button" class="btn btn--primary" id="btnShare">Tạo link chia sẻ</button>
@@ -178,6 +190,7 @@
             <small>Ai có link đều có thể xem thiệp. Nếu sửa nội dung, tạo link mới để gửi lại.</small>
             <small id="sharePhotoNote" hidden>Để gửi kèm ảnh cá nhân, hãy gửi thêm ảnh PNG.</small>
           </div>
+          </section>
           <button type="button" id="clearDraft" class="invite-clear">Xóa bản nháp trên thiết bị</button>
         </form>
 
@@ -194,7 +207,11 @@
       <div class="invite-view-card-wrap">
         <div class="invite-card invite-card--large" id="viewCard"></div>
       </div>
-      <div class="invite-view-tools" id="guestTools" aria-label="Thông tin dành cho khách mời"></div>
+      <section class="invite-guest-details" id="guestDetails" aria-labelledby="guestDetailsTitle" hidden>
+        <h2 id="guestDetailsTitle">Thông tin dành cho khách mời</h2>
+        <p id="guestCountdown" hidden></p>
+        <div class="invite-view-tools" id="guestTools"></div>
+      </section>
       <div class="invite-view-cta">
         <p>Thiệp được tạo miễn phí với <strong>Thiên Gia Food</strong>.</p>
         <a href="thiep-moi.html" class="btn btn--outline">Tạo thiệp của bạn</a>
@@ -208,7 +225,7 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="invite.js?v=2"></script>
+<script src="invite.js?v=3"></script>
 <nav class="mobile-contact" aria-label="Liên hệ nhanh"><a href="tel:0907881898">Gọi tư vấn</a><a href="https://zalo.me/0907881898" target="_blank" rel="noopener">Nhắn Zalo</a><a class="mobile-contact__primary" href="/thuc-don-dai-tiec.html">Xem thực đơn</a></nav>
 </body>
 </html>

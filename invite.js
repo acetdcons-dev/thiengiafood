@@ -56,6 +56,7 @@ const EVENT_TYPES = {
 };
 
 const COLOR_PALETTES = {
+  sage: { name: 'Xanh lá nhạt', bgFrom: '#f3f4e7', bgTo: '#d9e3ce', accent: '#4a684d', text: '#234637', sub: '#405548' },
   cloud: { name: 'Xanh mây', bgFrom: '#eff7fd', bgTo: '#dae9f6', accent: '#245370', text: '#173e58', sub: '#315975' },
   paper: { name: 'Trắng ngà', bgFrom: '#f8f5ee', bgTo: '#ebe6db', accent: '#494640', text: '#252520', sub: '#494640' },
   ruby:       { name: 'Đỏ Ruby',        bgFrom: '#3f0f15', bgTo: '#2b0a0e', accent: '#e9c26e', text: '#fdf6ea', sub: 'rgba(253,246,234,0.85)' },
@@ -73,7 +74,10 @@ const COLOR_PALETTES = {
 const LAYOUT_STYLES = {
   classic: { name: 'Cổ Điển' },
   floral:  { name: 'Hoa Văn' },
-  minimal: { name: 'Tối Giản' }
+  minimal: { name: 'Tối giản' },
+  arch: { name: 'Khung vòm' },
+  confetti: { name: 'Hoa giấy' },
+  ticket: { name: 'Thư mời sự kiện' }
 };
 
 const CATEGORIES = [
@@ -83,22 +87,26 @@ const CATEGORIES = [
 ].map(([key, label]) => ({ key, label }));
 
 const TEMPLATES = [
-  ['hien-hoa', 'cuoi', 'ivory', 'floral', 'cuoihoi', 'Hiên hoa', 'Minh Khang', 'Ngọc Anh'],
-  ['may-xanh', 'thoinoi', 'cloud', 'minimal', 'treem', 'Mây xanh', 'Bé Tiểu Vy'],
-  ['dem-vang', 'tatnien', 'noir', 'classic', 'congty', 'Đêm vàng', 'Công ty An Phúc'],
+  ['hien-hoa', 'cuoi', 'ivory', 'arch', 'cuoihoi', 'Hiên hoa', 'Minh Khang', 'Ngọc Anh'],
+  ['may-xanh', 'thoinoi', 'cloud', 'confetti', 'treem', 'Mây xanh', 'Bé Tiểu Vy'],
+  ['dem-vang', 'tatnien', 'noir', 'ticket', 'congty', 'Đêm vàng', 'Công ty An Phúc'],
   ['giay-nga', 'tang', 'paper', 'minimal', 'tuongniem', 'Giấy ngà', 'Nguyễn Văn Minh'],
   ['song-hy', 'cuoi', 'ruby', 'classic', 'cuoihoi', 'Song hỷ', 'Quốc Anh', 'Thảo Nguyên'],
   ['nang-dat', 'hoi', 'terracotta', 'floral', 'cuoihoi', 'Nắng đất', 'Gia Huy', 'Minh Thư'],
-  ['vuon-keo', 'sinhnhat', 'pastel', 'floral', 'treem', 'Vườn kẹo', 'Bé Khánh Linh'],
-  ['tiec-sao', 'sinhnhat', 'lavender', 'minimal', 'treem', 'Tiệc sao', 'Minh Khuê'],
+  ['vuon-keo', 'sinhnhat', 'pastel', 'confetti', 'treem', 'Vườn kẹo', 'Bé Khánh Linh'],
+  ['tiec-sao', 'sinhnhat', 'lavender', 'confetti', 'treem', 'Tiệc sao', 'Minh Khuê'],
   ['xuan-sang', 'tannien', 'ruby', 'floral', 'congty', 'Xuân sang', 'Công ty Bình An'],
-  ['xanh-dem', 'congty', 'royal', 'minimal', 'congty', 'Xanh đêm', 'Họp mặt công ty'],
-  ['anh-den', 'sukien', 'royal', 'classic', 'sukien', 'Ánh đèn', 'Lễ ra mắt sản phẩm'],
+  ['xanh-dem', 'congty', 'royal', 'ticket', 'congty', 'Xanh đêm', 'Họp mặt công ty'],
+  ['anh-den', 'sukien', 'royal', 'ticket', 'sukien', 'Ánh đèn', 'Lễ ra mắt sản phẩm'],
   ['ngay-moi', 'khaitruong', 'terracotta', 'minimal', 'sukien', 'Ngày mới', 'Lễ khai trương'],
   ['hien-nha', 'tangia', 'jade', 'classic', 'giadinh', 'Hiên nhà', 'Gia đình anh Khoa'],
   ['nha-moi', 'tangia', 'ivory', 'minimal', 'giadinh', 'Nhà mới', 'Gia đình chị Hạnh'],
   ['nho-ve', 'damgio', 'paper', 'classic', 'tuongniem', 'Nhớ về', 'Nguyễn Văn Minh'],
-  ['lang', 'damgio', 'solemn', 'minimal', 'tuongniem', 'Lặng', 'Trần Thị Hòa']
+  ['lang', 'damgio', 'solemn', 'minimal', 'tuongniem', 'Lặng', 'Trần Thị Hòa'],
+  ['vuon-xanh', 'cuoi', 'sage', 'arch', 'cuoihoi', 'Vườn xanh', 'Quang Duy', 'Mai Chi'],
+  ['nang-hong', 'thoinoi', 'pastel', 'arch', 'treem', 'Nắng hồng', 'Bé An Nhiên'],
+  ['da-tiec', 'sukien', 'ivory', 'ticket', 'sukien', 'Dạ tiệc', 'Đêm tri ân'],
+  ['mai-hien', 'tangia', 'sage', 'floral', 'giadinh', 'Mái hiên', 'Gia đình anh Quân']
 ].map(([id, type, palette, layout, category, name, sample1, sample2]) =>
   ({ id, type, palette, layout, category, name, sample1, sample2 })
 );
@@ -251,7 +259,7 @@ function applyPaletteAndLayout(card, paletteKey, layoutKey) {
   card.style.setProperty('--card-accent', pal.accent);
   card.style.setProperty('--card-text', pal.text);
   card.style.setProperty('--card-sub', pal.sub);
-  card.classList.remove('layout-classic', 'layout-floral', 'layout-minimal');
+  card.classList.remove(...Object.keys(LAYOUT_STYLES).map(key => 'layout-' + key));
   card.classList.add(`layout-${layout}`);
 }
 
@@ -298,7 +306,26 @@ async function drawCardToCanvas(canvas, data) {
   drawGradientBg(ctx, palette, width, canvas.height);
   ctx.strokeStyle = palette.accent;
   ctx.lineWidth = data.layout === 'classic' ? 3 : 1;
-  ctx.strokeRect(30, 30, width - 60, canvas.height - 60);
+  if (data.layout === 'arch') {
+    ctx.beginPath();
+    ctx.roundRect(30, 30, width - 60, canvas.height - 60, [410, 410, 24, 24]);
+    ctx.stroke();
+  } else if (data.layout === 'confetti') {
+    ctx.fillStyle = palette.accent;
+    ctx.globalAlpha = 0.36;
+    for (const [x, offset, size] of [[56, 68, 9], [92, 132, 5], [135, 54, 7], [846, 69, 7], [900, 126, 5], [942, 52, 9]]) {
+      for (const y of [offset, canvas.height - offset]) {
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  } else {
+    ctx.setLineDash(data.layout === 'ticket' ? [12, 8] : []);
+    ctx.strokeRect(30, 30, width - 60, canvas.height - 60);
+    ctx.setLineDash([]);
+  }
   if (data.layout === 'floral') {
     ctx.lineWidth = 2;
     for (const [x, cornerY, direction] of [[48, 48, 1], [width - 48, canvas.height - 48, -1]]) {
@@ -314,7 +341,7 @@ async function drawCardToCanvas(canvas, data) {
       ctx.restore();
     }
   }
-  if (data.layout !== 'minimal') ctx.strokeRect(48, 48, width - 96, canvas.height - 96);
+  if (['classic', 'floral'].includes(data.layout)) ctx.strokeRect(48, 48, width - 96, canvas.height - 96);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   let y = (canvas.height - contentHeight) / 2;
@@ -330,7 +357,8 @@ async function drawCardToCanvas(canvas, data) {
       ctx.restore();
     } else if (row.divider) {
       ctx.fillStyle = palette.accent;
-      ctx.fillRect(width / 2 - 49, y, 98, 2);
+      const dividerWidth = data.layout === 'ticket' ? width * 0.62 : 98;
+      ctx.fillRect((width - dividerWidth) / 2, y, dividerWidth, 2);
     } else {
       ctx.font = row.font;
       ctx.fillStyle = row.color;
@@ -454,8 +482,8 @@ function buildCategoryPills() {
 function sampleDataFor(tpl, thumbnail = false) {
   return {
     type: tpl.type, palette: tpl.palette, layout: tpl.layout,
-    name1: tpl.sample1, name2: tpl.sample2, eventDate: thumbnail ? '' : '2027-01-16',
-    eventTime: '18:00', venue: thumbnail ? '' : 'Địa điểm tổ chức', message: thumbnail ? ' ' : '',
+    name1: tpl.sample1, name2: tpl.sample2, eventDate: '2027-01-16',
+    eventTime: thumbnail ? '' : '18:00', venue: thumbnail ? '' : 'Địa điểm tổ chức', message: thumbnail ? ' ' : '',
     hostName: thumbnail ? ' ' : ''
   };
 }
@@ -481,6 +509,7 @@ function templateCardHTML(tpl) {
 function renderGallery() {
   const grid = document.getElementById('templateGrid');
   const list = currentCategory === 'all' ? TEMPLATES : TEMPLATES.filter(t => t.category === currentCategory);
+  el('templateCount').textContent = list.length + ' mẫu miễn phí';
   grid.innerHTML = list.map(templateCardHTML).join('');
 
   list.forEach(tpl => {
@@ -521,9 +550,20 @@ function closeDemo() {
   demoTplId = null;
 }
 
+function showEditorStep(step) {
+  for (const panel of document.querySelectorAll('[data-step-panel]')) {
+    panel.hidden = panel.dataset.stepPanel !== step;
+  }
+  for (const button of document.querySelectorAll('.invite-steps [data-invite-step]')) {
+    if (button.dataset.inviteStep === step) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  }
+}
+
 function showCreateMode() {
   document.getElementById('galleryMode').hidden = true;
   document.getElementById('createMode').hidden = false;
+  showEditorStep('details');
   updatePreview();
   el('shareResult').hidden = true;
   window.scrollTo(0, 0);
@@ -533,7 +573,6 @@ function showCreateMode() {
 function showGalleryMode() {
   document.getElementById('createMode').hidden = true;
   document.getElementById('galleryMode').hidden = false;
-  document.body.classList.remove('invite-editor-page');
   restoreResumeButton();
   el('mau-thiep').scrollIntoView();
 }
@@ -615,7 +654,12 @@ function validatedData() {
     phone.setCustomValidity('Nhập số Zalo Việt Nam gồm 10 chữ số.');
     phone.closest('details').open = true;
   }
-  if (!el('inviteForm').reportValidity()) return null;
+  if (!el('inviteForm').checkValidity()) {
+    showEditorStep('details');
+    el('inviteForm').reportValidity();
+    return null;
+  }
+  showEditorStep('share');
   data.contact = normalizedContact;
   return data;
 }
@@ -776,6 +820,24 @@ function showViewMode(raw) {
   document.title = `${eventTitle(data)} | Thiệp mời`;
 
   const tools = el('guestTools');
+  if (!['damgio', 'tang'].includes(data.type) && data.eventTime && formatDateVN(data.eventDate, data.eventTime)) {
+    const start = Date.parse(data.eventDate + 'T' + data.eventTime + ':00+07:00');
+    const countdown = el('guestCountdown');
+    const updateCountdown = () => {
+      const minutes = Math.ceil((start - Date.now()) / 60000);
+      countdown.hidden = minutes <= 0 || !Number.isFinite(minutes);
+      if (countdown.hidden) return false;
+      const days = Math.floor(minutes / 1440);
+      const hours = Math.floor(minutes % 1440 / 60);
+      const remaining = minutes % 60;
+      countdown.textContent = days ? 'Còn ' + days + ' ngày ' + hours + ' giờ' :
+        'Còn ' + (hours ? hours + ' giờ ' : '') + remaining + ' phút';
+      return true;
+    };
+    if (updateCountdown()) {
+      const timer = setInterval(() => { if (!updateCountdown()) clearInterval(timer); }, 60000);
+    }
+  }
   const addLink = (label, url) => {
     const link = document.createElement('a');
     link.className = 'btn btn--outline';
@@ -795,10 +857,19 @@ function showViewMode(raw) {
     button.addEventListener('click', () => downloadCalendar(data));
     tools.append(button);
   }
-  if (/^0[35789]\d{8}$/.test(data.contact)) addLink('Xác nhận qua Zalo', `https://zalo.me/${data.contact}`);
+  if (/^0[35789]\d{8}$/.test(data.contact)) addLink(['tang', 'damgio'].includes(data.type) ? 'Liên hệ gia đình qua Zalo' : 'Xác nhận qua Zalo', `https://zalo.me/${data.contact}`);
+  el('guestDetails').hidden = !tools.childElementCount;
 }
 
 function initEditor() {
+  el('inviteForm').addEventListener('click', event => {
+    const button = event.target.closest('[data-invite-step]');
+    if (!button) return;
+    showEditorStep(button.dataset.inviteStep);
+    const active = el('inviteForm').querySelector('[aria-current=step]');
+    active.focus({ preventScroll: true });
+    if (button.classList.contains('invite-next')) active.scrollIntoView({ block: 'nearest' });
+  });
   const select = el('eventType');
   for (const type of ['cuoi', 'hoi', 'sinhnhat', 'thoinoi', 'tangia', 'khaitruong', 'tatnien', 'tannien', 'congty', 'sukien', 'damgio', 'tang']) {
     select.add(new Option(EVENT_TYPES[type].label, type));
