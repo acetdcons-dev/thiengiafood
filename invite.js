@@ -530,6 +530,7 @@ function templateCardHTML(tpl) {
     <article class="template-card">
       <div class="template-card__thumb-wrap">
         <div class="invite-card invite-card--thumb" data-thumb="${tpl.id}" inert aria-hidden="true"></div>
+        <button type="button" class="template-card__cover" data-demo="${tpl.id}" tabindex="-1" aria-label="Xem mẫu ${tpl.name}"></button>
       </div>
       <div class="template-card__caption">
         <h3 class="template-card__name">${tpl.name}</h3>
