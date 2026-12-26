@@ -5,11 +5,11 @@ const path = require('node:path');
 const menus = require('../data/party-menus.js');
 
 const money = value => `${value.toLocaleString('vi-VN')}đ`;
-const expected = Array.from({ length: 38 }, (_, index) => index + 1);
+const expected = Array.from({ length: 30 }, (_, index) => index + 1);
 const numbers = menus.map(menu => menu.number);
 const errors = [];
 
-if (menus.length !== 38) errors.push(`Có ${menus.length} thực đơn, yêu cầu 38.`);
+if (menus.length !== 30) errors.push(`Có ${menus.length} thực đơn, yêu cầu 30.`);
 expected.filter(number => !numbers.includes(number)).forEach(number => errors.push(`Thiếu thực đơn ${number}.`));
 numbers.filter((number, index) => numbers.indexOf(number) !== index).forEach(number => errors.push(`Trùng thực đơn ${number}.`));
 
@@ -39,12 +39,12 @@ const rows = menus.map(menu => {
 
 const escapeCell = value => String(value).replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const report = [
-  '# Kiểm toán dữ liệu 38 thực đơn',
+  '# Kiểm toán dữ liệu 30 thực đơn',
   '',
-  `- Nguồn đối chiếu: https://naifood.com/thuc-don-dai-tiec/`,
+  `- Nguồn đối chiếu: Bảng thực đơn 01-30 và bảng món tự chọn do chủ chốt ngày 26/12/2026`,
   `- Ngày kiểm tra nguồn: ${menus[0]?.sourceCheckedAt || 'không xác định'}`,
   '- Dữ liệu đã được chuẩn hóa cách viết, khoảng trắng và tên riêng; mức giá công bố của từng thực đơn được giữ nguyên.',
-  '- Ảnh món ăn trên trang thực đơn được giữ theo mẫu nguồn; phần khung viền và giao diện thẻ do Thiên Gia Food thiết kế lại.',
+  '- Ảnh món ăn là ảnh minh họa dựng theo đúng danh sách món của từng thực đơn.',
   '',
   '| Menu | Giá công bố | Tổng giá món | Chênh lệch | Vấn đề | Đề xuất |',
   '|---|---:|---:|---:|---|---|',
@@ -55,10 +55,9 @@ const report = [
   '',
   '## Kết luận',
   '',
-  `- Đủ dải số 1-38: ${errors.length ? 'Không' : 'Có'}.`,
+  `- Đủ dải số 1-30: ${errors.length ? 'Không' : 'Có'}.`,
   `- Thực đơn cần duyệt do tổng tiền lệch: ${rows.filter(row => row.difference).map(row => row.menu.number).join(', ') || 'Không có'}.`,
   `- Thực đơn có ít nhất một vấn đề định dạng/cách viết: ${rows.filter(row => row.issues.length).map(row => row.menu.number).join(', ') || 'Không có'}.`,
-  '- Tên thương hiệu nguồn trong Thực đơn 16 được thay bằng tên Thiên Gia Food trong dữ liệu xuất bản.',
   ''
 ].join('\n');
 

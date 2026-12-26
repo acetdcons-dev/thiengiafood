@@ -36,7 +36,7 @@ const BUSINESS = {
   url: `${SITE}/`,
   telephone: '+84907881898',
   image: OG,
-  priceRange: '1.500.000đ - 11.450.000đ / bàn',
+  priceRange: '1.850.000đ - 6.850.000đ / bàn',
   address: { '@type': 'PostalAddress', streetAddress: '21 Hà Huy Giáp', addressLocality: 'Phường An Phú Đông', addressRegion: 'TP. Hồ Chí Minh', addressCountry: 'VN' }
 };
 
@@ -151,7 +151,7 @@ const SERVICES = [
     short: 'Tiệc tất niên cuối năm',
     title: 'Đặt Tiệc Tất Niên Bình Phước, Bình Dương | Thiên Gia Food',
     h1: 'Đặt tiệc tất niên tại công ty và tại nhà cuối năm 2026',
-    description: 'Đặt tiệc tất niên công ty, year end party, tất niên gia đình tận nơi tại Bình Phước, Bình Dương, TP.HCM và Đồng Nai. Tiệc bàn, buffet, BBQ từ 1.500.000đ/bàn, có bàn ghế, phục vụ, thu dọn.',
+    description: 'Đặt tiệc tất niên công ty, year end party, tất niên gia đình tận nơi tại Bình Phước, Bình Dương, TP.HCM và Đồng Nai. Tiệc bàn, buffet, BBQ từ 1.850.000đ/bàn, có bàn ghế, phục vụ, thu dọn.',
     img: '/assets/images/ai/services/service-corporate-buffet-ai-v1.webp',
     alt: 'Nhân viên công ty dùng tiệc tất niên dạng buffet',
     lead: 'Cuối năm là mùa tiệc tất niên: công ty tổng kết, tri ân nhân viên, gia đình quây quần tiễn năm cũ. Thiên Gia Food mang tiệc đến tận văn phòng, nhà xưởng, sân vườn hay phòng khách nhà bạn, lo trọn món ăn, bàn ghế, phục vụ và thu dọn. Lịch cuối năm kín nhanh, nên giữ ngày sớm.',
@@ -160,7 +160,7 @@ const SERVICES = [
       ['Tiệc tất niên tại công ty, văn phòng', '<p>Tổ chức ngay tại công ty giúp tiết kiệm thời gian di chuyển, nhân viên dễ tham gia và ban tổ chức chủ động chương trình. Thiên Gia Food phù hợp với:</p><ul><li><strong>Tất niên văn phòng:</strong> tiệc bàn hoặc buffet đặt tại sảnh, phòng họp, sân thượng.</li><li><strong>Tất niên nhà xưởng:</strong> tiệc bàn số đông, ra món đồng loạt theo giờ nghỉ ca.</li><li><strong>Year end party có sân khấu:</strong> tiệc bàn ra món theo lượt, xen giữa phần phát biểu, trao thưởng, văn nghệ.</li><li><strong>BBQ tất niên ngoài trời:</strong> cho nhóm nhỏ, team building cuối năm.</li></ul>'],
       ['Tiệc tất niên tại nhà cho gia đình', '<p>Tất niên tại nhà là dịp con cháu về sum họp trước Tết. Thay vì cả nhà vào bếp từ sáng, Thiên Gia Food nấu và phục vụ ngay tại nhà, kể cả tiệc chỉ 1 bàn. Có thể kết hợp mâm cúng tất niên theo nếp nhà nếu báo trước món bắt buộc. Đọc thêm: <a href="/tin-tuc/tiec-tat-nien-tai-nha.html">tiệc tất niên tại nhà chuẩn bị gì</a>.</p>'],
       ['Chọn tiệc bàn hay buffet cho tất niên?', '<p>Tiệc bàn trang trọng, dễ điều phối chương trình có phát biểu và bốc thăm. Buffet hợp khi khách đến nhiều khung giờ và cần giao lưu. Đọc so sánh chi tiết: <a href="/tin-tuc/tiec-cong-ty.html">Tiệc công ty nên chọn buffet hay tiệc bàn?</a></p>'],
-      ['Thực đơn và chi phí tiệc tất niên', '<p>Thiên Gia Food có <a href="/thuc-don-dai-tiec.html">38 thực đơn đãi tiệc</a> giá từ <strong>1.500.000đ đến 11.450.000đ một bàn</strong>; hơn một nửa dưới 3.000.000đ/bàn, phù hợp ngân sách tất niên của nhiều công ty. Có thể điều chỉnh món cho nhân sự ăn chay, dị ứng hoặc khẩu vị nhiều vùng miền.</p>'],
+      ['Thực đơn và chi phí tiệc tất niên', '<p>Thiên Gia Food có <a href="/thuc-don-dai-tiec.html">30 thực đơn đãi tiệc</a> giá từ <strong>1.850.000đ đến 6.850.000đ một bàn</strong>; hơn một nửa dưới 3.000.000đ/bàn, phù hợp ngân sách tất niên của nhiều công ty. Có thể điều chỉnh món cho nhân sự ăn chay, dị ứng hoặc khẩu vị nhiều vùng miền.</p>'],
       ['Lịch chuẩn bị tiệc tất niên', '<ol><li><strong>Trước 3 đến 4 tuần:</strong> chốt ngày, địa điểm, số người dự kiến, ngân sách; gửi yêu cầu báo giá.</li><li><strong>Trước 2 tuần:</strong> chốt thực đơn, hình thức tiệc, mặt bằng và đặt cọc.</li><li><strong>Trước 3 đến 5 ngày:</strong> xác nhận số người cuối cùng, giờ setup, giờ khai tiệc.</li><li><strong>Ngày tiệc:</strong> đội ngũ đến setup sớm, nấu, phục vụ và thu dọn sau tiệc.</li></ol><p>Chi tiết từng bước trong bài <a href="/tin-tuc/to-chuc-tiec-tat-nien-cong-ty.html">kinh nghiệm tổ chức tiệc tất niên công ty</a>.</p>'],
       ['Thông tin cần gửi để nhận báo giá tất niên', '<p>Ngày tổ chức, địa chỉ, số người, hình thức (tiệc bàn, buffet hay BBQ), ngân sách dự kiến và yêu cầu riêng. Chưa chốt hình thức thì có thể xin hai phương án để so sánh.</p>']
     ],
@@ -168,7 +168,7 @@ const SERVICES = [
       ['Tiệc tất niên nên đặt trước bao lâu?', 'Thời gian đặt tối thiểu là 24 giờ tại TP. Hồ Chí Minh và 48 giờ ở tỉnh lân cận, nhưng mùa tất niên lịch kín nhanh nên đặt trước vài tuần để giữ ngày.'],
       ['Có phục vụ tiệc tất niên tại văn phòng, nhà xưởng không?', 'Có, tại Bình Phước, Bình Dương, TP. Hồ Chí Minh, Đồng Nai và Tây Ninh. Gửi địa chỉ và số người để được tư vấn bố trí mặt bằng.'],
       ['Tiệc tất niên gia đình chỉ 1 bàn có nhận không?', 'Có. Thiên Gia Food nhận tiệc từ 1 bàn.'],
-      ['Giá tiệc tất niên bao nhiêu một bàn?', 'Các thực đơn có giá từ 1.500.000đ đến 11.450.000đ một bàn tuỳ số món. Báo giá liệt kê rõ món, bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn.']
+      ['Giá tiệc tất niên bao nhiêu một bàn?', 'Các thực đơn có giá từ 1.850.000đ đến 6.850.000đ một bàn tuỳ số món. Báo giá liệt kê rõ món, bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn.']
     ]
   },
   {
@@ -181,8 +181,8 @@ const SERVICES = [
     alt: 'Nhân viên bày các đĩa món trên bàn phục vụ tại buổi tiệc ngoài trời',
     lead: 'Thiên Gia Food nhận nấu tiệc tại nhà trọn gói chủ yếu ở Bình Phước và Bình Dương, đồng thời nhận tiệc tại TP.HCM, Đồng Nai và Tây Ninh: lên thực đơn, nấu món, mang bàn ghế, chén đĩa, cử nhân viên phục vụ và thu dọn sau tiệc. Chủ nhà chỉ cần chốt ngày, số khách và ngân sách.',
     sections: [
-      ['Trọn gói gồm những gì?', '<ul><li><strong>Thực đơn:</strong> chọn trong 38 thực đơn có sẵn hoặc điều chỉnh món theo khẩu vị gia đình.</li><li><strong>Bàn ghế, chén đĩa:</strong> mang đến tận nơi, bày theo mặt bằng thực tế.</li><li><strong>Nhân viên phục vụ:</strong> ra món theo lượt, hỗ trợ khách trong suốt buổi tiệc.</li><li><strong>Thu dọn sau tiệc:</strong> dọn bàn, thu dụng cụ để gia đình nghỉ ngơi.</li></ul><p>Mọi hạng mục đều được liệt kê rõ trong báo giá trước khi chốt tiệc.</p>'],
-      ['Giá nấu tiệc tại nhà bao nhiêu một bàn?', '<p>Các thực đơn đãi tiệc của Thiên Gia Food có giá từ <strong>1.500.000đ đến 11.450.000đ một bàn</strong>, tuỳ số món và nguyên liệu. Hơn một nửa số thực đơn nằm trong khoảng dưới 3.000.000đ/bàn, phù hợp tiệc gia đình. Xem chi tiết từng món và giá tại trang <a href="/thuc-don-dai-tiec.html">38 thực đơn đãi tiệc tại nhà</a>.</p>'],
+      ['Trọn gói gồm những gì?', '<ul><li><strong>Thực đơn:</strong> chọn trong 30 thực đơn có sẵn hoặc điều chỉnh món theo khẩu vị gia đình.</li><li><strong>Bàn ghế, chén đĩa:</strong> mang đến tận nơi, bày theo mặt bằng thực tế.</li><li><strong>Nhân viên phục vụ:</strong> ra món theo lượt, hỗ trợ khách trong suốt buổi tiệc.</li><li><strong>Thu dọn sau tiệc:</strong> dọn bàn, thu dụng cụ để gia đình nghỉ ngơi.</li></ul><p>Mọi hạng mục đều được liệt kê rõ trong báo giá trước khi chốt tiệc.</p>'],
+      ['Giá nấu tiệc tại nhà bao nhiêu một bàn?', '<p>Các thực đơn đãi tiệc của Thiên Gia Food có giá từ <strong>1.850.000đ đến 6.850.000đ một bàn</strong>, tuỳ số món và nguyên liệu. Hơn một nửa số thực đơn nằm trong khoảng dưới 3.000.000đ/bàn, phù hợp tiệc gia đình. Xem chi tiết từng món và giá tại trang <a href="/thuc-don-dai-tiec.html">30 thực đơn đãi tiệc tại nhà</a>.</p>'],
       ['Khu vực phục vụ', `<p>Thiên Gia Food phục vụ tại ${AREAS}. Tiệc ở TP. Hồ Chí Minh nên đặt trước ít nhất 24 giờ, tiệc ở tỉnh lân cận ít nhất 48 giờ. Tiệc cưới và tiệc đông khách nên đặt sớm hơn để giữ lịch.</p>`],
       ['Quy trình đặt tiệc 4 bước', '<ol><li>Gửi ngày tổ chức, khu vực, loại tiệc và số khách.</li><li>Nhận thực đơn gợi ý cùng báo giá chi tiết từng hạng mục.</li><li>Chốt món, số bàn, giờ setup và đặt cọc theo <a href="/chinh-sach.html">chính sách đặt tiệc</a>.</li><li>Đội ngũ đến setup, nấu, phục vụ và thu dọn đúng hẹn.</li></ol>'],
       ['Loại tiệc nhận nấu tại nhà', '<p>Tiệc tất niên, tiệc gia đình, cưới hỏi, tân gia, khai trương, đám giỗ, ma chay, thôi nôi, sinh nhật, BBQ và tiệc công ty. Mỗi loại tiệc có cách chọn món và phục vụ riêng, xem các trang dịch vụ bên dưới.</p>']
@@ -204,7 +204,7 @@ const SERVICES = [
     lead: 'Tiệc cưới, ăn hỏi tại nhà giữ được không khí ấm cúng của hai gia đình mà không phải thuê nhà hàng. Thiên Gia Food lo phần món ăn, bàn ghế, phục vụ và thu dọn để gia đình tập trung vào nghi lễ và đón khách.',
     sections: [
       ['Ba thông tin cần chốt sớm nhất', '<p>Ngày tổ chức, số khách dự kiến và diện tích không gian. Từ đó mới chọn được thực đơn, số bàn và kế hoạch phục vụ phù hợp. Mỗi gia đình nên có một người đại diện thống nhất thay đổi với đơn vị tiệc.</p>'],
-      ['Chọn thực đơn cho hai gia đình', '<p>Nếu khách đến từ nhiều vùng miền, nên chọn vị trung hoà và có món quen thuộc. Yêu cầu ăn chay, dị ứng hoặc kiêng nguyên liệu cần báo sớm. Tham khảo <a href="/thuc-don-dai-tiec.html">38 thực đơn đãi tiệc</a> theo nhiều mức ngân sách, có thể điều chỉnh món.</p>'],
+      ['Chọn thực đơn cho hai gia đình', '<p>Nếu khách đến từ nhiều vùng miền, nên chọn vị trung hoà và có món quen thuộc. Yêu cầu ăn chay, dị ứng hoặc kiêng nguyên liệu cần báo sớm. Tham khảo <a href="/thuc-don-dai-tiec.html">30 thực đơn đãi tiệc</a> theo nhiều mức ngân sách, có thể điều chỉnh món.</p>'],
       ['Hạng mục Thiên Gia Food lo trọn', '<ul><li>Nấu và ra món theo giờ làm lễ.</li><li>Bàn ghế, chén đĩa đồng bộ.</li><li>Nhân viên phục vụ trong suốt buổi tiệc.</li><li>Thu dọn sau tiệc.</li></ul>'],
       ['Đặt lịch sớm để giữ ngày đẹp', '<p>Ngày cưới hỏi thường trùng mùa cưới và ngày đẹp, nên đặt sớm để giữ lịch. Đọc thêm: <a href="/tin-tuc/tiec-cuoi-tai-nha.html">Lên kế hoạch tiệc cưới tại nhà bắt đầu từ đâu?</a></p>'],
       ['Tiện ích miễn phí cho cô dâu chú rể', '<p>Tạo <a href="/thiep-moi.html">thiệp mời online miễn phí</a> và gửi link qua Zalo, Messenger cho khách mời.</p>']
@@ -219,14 +219,14 @@ const SERVICES = [
     short: 'Tiệc tân gia, khai trương',
     title: 'Đặt Tiệc Tân Gia, Khai Trương Bình Phước, Bình Dương | Thiên Gia Food',
     h1: 'Đặt tiệc tân gia, khai trương tại nhà',
-    description: 'Đặt tiệc tân gia, khai trương tại nhà ở Bình Phước, Bình Dương và khu vực lân cận: tiệc bàn hoặc buffet, từ 1 bàn, có bàn ghế, phục vụ và thu dọn. Thực đơn từ 1.500.000đ/bàn.',
+    description: 'Đặt tiệc tân gia, khai trương tại nhà ở Bình Phước, Bình Dương và khu vực lân cận: tiệc bàn hoặc buffet, từ 1 bàn, có bàn ghế, phục vụ và thu dọn. Thực đơn từ 1.850.000đ/bàn.',
     img: '/assets/images/ai/services/service-housewarming-ai-v1.webp',
     alt: 'Bàn tiệc tân gia tại sân nhà phố',
     lead: 'Ngày về nhà mới hay mở cửa hàng là dịp mời người thân, bạn bè và đối tác. Thiên Gia Food chuẩn bị tiệc bàn hoặc buffet ngay tại nhà, tại cửa hàng, để chủ nhà rảnh tay tiếp khách.',
     sections: [
       ['Tiệc bàn hay buffet?', '<p>Tiệc bàn hợp với khách là gia đình, họ hàng và cần sự trang trọng. Buffet hợp khi khách đến nhiều khung giờ, cần đi lại giao lưu. Mặt bằng hẹp nên đo trước để chọn hình thức và số bàn.</p>'],
       ['5 việc cần kiểm tra trước ngày tiệc', '<p>Lối giao nhận, diện tích đặt bàn, khu vực sơ chế, nguồn điện nước và phương án che mưa. Chi tiết trong bài <a href="/tin-tuc/kiem-tra-truoc-tiec.html">5 việc cần kiểm tra trước ngày tổ chức tiệc</a>.</p>'],
-      ['Chọn món hợp dịp mừng', '<p>Xem <a href="/thuc-don-dai-tiec.html">38 thực đơn đãi tiệc</a> từ 1.500.000đ/bàn. Với tiệc khai trương có khách đối tác, nên chọn món dễ dùng, ít thao tác chia phần.</p>'],
+      ['Chọn món hợp dịp mừng', '<p>Xem <a href="/thuc-don-dai-tiec.html">30 thực đơn đãi tiệc</a> từ 1.850.000đ/bàn. Với tiệc khai trương có khách đối tác, nên chọn món dễ dùng, ít thao tác chia phần.</p>'],
       ['Đã gồm gì trong báo giá', '<p>Bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn sau tiệc, liệt kê rõ từng hạng mục.</p>']
     ],
     faq: [
@@ -245,7 +245,7 @@ const SERVICES = [
     lead: 'Đám giỗ là dịp con cháu sum họp, nhưng việc đi chợ, nấu nướng và dọn dẹp thường dồn lên vài người trong nhà. Thiên Gia Food nhận nấu cỗ giỗ, tiệc ma chay tại nhà, trao đổi kỹ món và cách phục vụ phù hợp nếp nhà.',
     sections: [
       ['Trao đổi món theo nếp nhà', '<p>Mỗi gia đình có món cúng và món đãi riêng. Hãy báo trước món bắt buộc trên mâm cúng, món kiêng và số mâm cần dọn cúng để Thiên Gia Food chuẩn bị đúng.</p>'],
-      ['Chọn thực đơn cho khách nhiều thế hệ', '<p>Khách đám giỗ thường có người lớn tuổi và trẻ nhỏ, nên ưu tiên món mềm, vị vừa. Tham khảo <a href="/thuc-don-dai-tiec.html">38 thực đơn đãi tiệc</a> và cách <a href="/tin-tuc/menu-6-mon.html">phối một bàn tiệc 6 món</a>.</p>'],
+      ['Chọn thực đơn cho khách nhiều thế hệ', '<p>Khách đám giỗ thường có người lớn tuổi và trẻ nhỏ, nên ưu tiên món mềm, vị vừa. Tham khảo <a href="/thuc-don-dai-tiec.html">30 thực đơn đãi tiệc</a> và cách <a href="/tin-tuc/menu-6-mon.html">phối một bàn tiệc 6 món</a>.</p>'],
       ['Tính số bàn vừa đủ', '<p>Chia khách thành nhóm chắc chắn đến và đang chờ xác nhận, rồi chốt lại vài ngày trước giỗ. Xem <a href="/tin-tuc/tinh-so-ban.html">cách tính số bàn tiệc hạn chế lãng phí</a>.</p>'],
       ['Gồm những gì', '<p>Nấu món, bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn sau tiệc.</p>']
     ],
@@ -267,7 +267,7 @@ const SERVICES = [
       ['Buffet hay tiệc bàn?', '<p>Đang lên kế hoạch cuối năm? Xem trang riêng <a href="/dich-vu/tiec-tat-nien.html">đặt tiệc tất niên tại công ty</a>.</p><ul><li><strong>Buffet:</strong> hợp chương trình giao lưu, khách đến nhiều khung giờ, cần chỗ cho quầy món.</li><li><strong>Tiệc bàn:</strong> hợp lễ tổng kết, tri ân, có sân khấu và lịch trình rõ.</li></ul><p>So sánh chi tiết trong bài <a href="/tin-tuc/tiec-cong-ty.html">Tiệc công ty nên chọn buffet hay tiệc bàn?</a></p>'],
       ['BBQ ngoài trời', '<p>Tiệc BBQ cần mặt bằng thoáng, nguồn điện và phương án che mưa. Gửi ảnh hoặc kích thước mặt bằng để được tư vấn cách bố trí.</p>'],
       ['Thông tin cần gửi khi xin báo giá', '<p>Ngày, địa điểm, số khách, thời lượng chương trình, hình thức mong muốn và ngân sách dự kiến. Chưa quyết buffet hay tiệc bàn thì có thể yêu cầu hai phương án để so sánh.</p>'],
-      ['Thực đơn', '<p>Xem <a href="/thuc-don-dai-tiec.html">38 thực đơn đãi tiệc</a> từ 1.500.000đ/bàn, có thể điều chỉnh cho số đông và nhân sự ăn chay.</p>']
+      ['Thực đơn', '<p>Xem <a href="/thuc-don-dai-tiec.html">30 thực đơn đãi tiệc</a> từ 1.850.000đ/bàn, có thể điều chỉnh cho số đông và nhân sự ăn chay.</p>']
     ],
     faq: [
       ['Chưa biết chọn buffet hay tiệc bàn thì sao?', 'Có thể yêu cầu hai phương án báo giá trên cùng phạm vi dịch vụ để so sánh.'],
@@ -284,7 +284,7 @@ const SERVICES = [
     alt: 'Gia đình tổ chức sinh nhật tại nhà',
     lead: 'Sinh nhật, thôi nôi, đầy tháng hay kỷ niệm ngày cưới là những buổi tiệc nhỏ nhưng nhiều việc. Thiên Gia Food lo món ăn, bàn ghế, phục vụ và thu dọn ngay tại nhà, kể cả tiệc chỉ 1 bàn.',
     sections: [
-      ['Chọn món theo độ tuổi khách', '<p>Tiệc có nhiều trẻ nhỏ nên có món mềm, ít cay, dễ ăn; tiệc người lớn có thể chọn lẩu hoặc món nướng. Xem <a href="/thuc-don-dai-tiec.html">38 thực đơn đãi tiệc</a> và cách <a href="/tin-tuc/menu-6-mon.html">phối một bàn 6 món cân bằng</a>.</p>'],
+      ['Chọn món theo độ tuổi khách', '<p>Tiệc có nhiều trẻ nhỏ nên có món mềm, ít cay, dễ ăn; tiệc người lớn có thể chọn lẩu hoặc món nướng. Xem <a href="/thuc-don-dai-tiec.html">30 thực đơn đãi tiệc</a> và cách <a href="/tin-tuc/menu-6-mon.html">phối một bàn 6 món cân bằng</a>.</p>'],
       ['Không gian và bàn ghế', '<p>Bàn tròn dễ trò chuyện, bàn dài tận dụng không gian hẹp. Đọc thêm <a href="/tin-tuc/chon-ban-ghe.html">chọn bàn ghế tiệc theo không gian và số khách</a>.</p>'],
       ['Thiệp mời online miễn phí', '<p>Tạo <a href="/thiep-moi.html">thiệp mời sinh nhật, thôi nôi online</a> và gửi link qua Zalo, Messenger.</p>'],
       ['Gồm những gì', '<p>Nấu món, bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn sau tiệc.</p>']
@@ -304,7 +304,7 @@ const faqLd = (faq) => ({ '@context': 'https://schema.org', '@type': 'FAQPage', 
 function buildService(s) {
   const url = `${SITE}/dich-vu/${s.slug}.html`;
   const bc = breadcrumb([{ name: 'Trang chủ', href: '/' }, { name: 'Dịch vụ', href: '/dich-vu/nau-tiec-tai-nha-tphcm.html' }, { name: s.short, href: `/dich-vu/${s.slug}.html` }]);
-  const serviceLd = { '@context': 'https://schema.org', '@type': 'Service', name: s.h1, serviceType: s.short, description: s.description, url, image: SITE + s.img, provider: BUSINESS, areaServed: ['Bình Phước', 'Bình Dương', 'TP. Hồ Chí Minh', 'Đồng Nai', 'Tây Ninh'].map((n) => ({ '@type': 'AdministrativeArea', name: n })), offers: { '@type': 'AggregateOffer', priceCurrency: 'VND', lowPrice: 1500000, highPrice: 11450000, unitText: 'bàn' } };
+  const serviceLd = { '@context': 'https://schema.org', '@type': 'Service', name: s.h1, serviceType: s.short, description: s.description, url, image: SITE + s.img, provider: BUSINESS, areaServed: ['Bình Phước', 'Bình Dương', 'TP. Hồ Chí Minh', 'Đồng Nai', 'Tây Ninh'].map((n) => ({ '@type': 'AdministrativeArea', name: n })), offers: { '@type': 'AggregateOffer', priceCurrency: 'VND', lowPrice: 1850000, highPrice: 6850000, unitText: 'bàn' } };
   const others = SERVICES.filter((o) => o.slug !== s.slug).map((o) => `<li><a href="/dich-vu/${o.slug}.html">${o.short}</a></li>`).join('');
   const html = head({ title: s.title, description: s.description, url, image: SITE + s.img, extra: [jsonld(serviceLd), jsonld(faqLd(s.faq)), jsonld(bc.ld)].join('\n  ') }) + '\n' + header('dich-vu') + `
   <main id="main-content" tabindex="-1">
@@ -348,7 +348,7 @@ function buildArticle(a) {
       <div class="article__content">
         ${fixLinks(a.intro)}
         ${fixLinks(a.more)}
-        <p>Xem dịch vụ liên quan: <a href="/dich-vu/${svc.slug}.html">${svc.short}</a> và <a href="/thuc-don-dai-tiec.html">38 thực đơn đãi tiệc tại nhà</a>.</p>
+        <p>Xem dịch vụ liên quan: <a href="/dich-vu/${svc.slug}.html">${svc.short}</a> và <a href="/thuc-don-dai-tiec.html">30 thực đơn đãi tiệc tại nhà</a>.</p>
         <h2>Bài viết khác</h2><ul>${more}</ul>
       </div>
     </article></div></section>
@@ -426,7 +426,7 @@ const ABOUT_PAGES = [
     size: [1200, 900],
     sections: [
       ['Kinh nghiệm nấu tiệc tại nhà từ năm 2023', '<p>Thiên Gia Food nhận tiệc từ một bàn và phục vụ tại Bình Phước, Bình Dương, TP.HCM, Đồng Nai và Tây Ninh. Bạn có thể trao đổi kế hoạch cho tiệc gia đình, cưới hỏi, thôi nôi, tân gia, đám giỗ và các dịp gặp gỡ tại công ty.</p>'],
-      ['Có sẵn thực đơn và giá để tham khảo', '<p>Danh mục có 38 thực đơn bàn 10 khách. Bạn có thể xem thành phần từng bộ, so sánh và hỏi về món cần đổi theo khẩu vị, món kiêng hoặc ngân sách. Giá đã công bố là giá tham khảo và chưa gồm VAT.</p>'],
+      ['Có sẵn thực đơn và giá để tham khảo', '<p>Danh mục có 30 thực đơn bàn 10 khách. Bạn có thể xem thành phần từng bộ, so sánh và hỏi về món cần đổi theo khẩu vị, món kiêng hoặc ngân sách. Giá đã công bố là giá tham khảo và chưa gồm VAT.</p>'],
       ['Một đầu mối cho món ăn, bàn ghế và phục vụ', '<p>Thiên Gia Food có thể chuẩn bị món ăn, bàn ghế, chén đĩa, nhân viên phục vụ và thu dọn tại địa điểm tổ chức. Đội ngũ sẽ trao đổi cách kê bàn, giờ có mặt và lối giao nhận, sau đó ghi các hạng mục đã thống nhất vào báo giá.</p>'],
       ['Biết trước những khoản cần dự trù', '<p>Thiên Gia Food xác nhận tiền món, phí vận chuyển, phụ phí tiệc ít bàn và các yêu cầu riêng theo địa điểm và quy mô. Nếu bạn cần thêm rạp che, trang trí, MC hoặc âm thanh, hãy báo từ đầu để kiểm tra khả năng đáp ứng và chi phí.</p>'],
       ['Theo sát từ lúc tư vấn đến khi thu dọn', '<p>Quy trình gồm nhận nhu cầu, gợi ý thực đơn, xác nhận phương án, chuẩn bị và phục vụ, rồi thu dọn phần việc đã thỏa thuận. Bạn có thể xem <a href="/#quy-trinh">quy trình phục vụ</a> hoặc <a href="/thuc-don-dai-tiec.html">chọn một thực đơn để bắt đầu</a>.</p>'],
