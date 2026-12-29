@@ -101,7 +101,7 @@
       category: 'Thực đơn đãi tiệc',
       priceTier: tier(totalPriceNumeric),
       featured: featured.has(number),
-      image: `assets/images/menus/menu-${pad}.webp?v=${number === 5 ? '20261227-v7' : '2027b'}`,
+      image: `assets/images/menus/menu-${pad}.webp?v=20261229-v8`,
       imageAlt: `Hình ảnh món ăn trong thực đơn ${pad}: ${imageHighlights[number - 1]}`,
       sourceCheckedAt: checkedAt,
       status: 'normalized'
